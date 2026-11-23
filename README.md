@@ -13,7 +13,7 @@ spec.json ──► timing (Google TTS | ElevenLabs | your mp3 | estimate) ─�
 ```bash
 pip install -r requirements.txt     # Pillow, pytest
 # ffmpeg + ffprobe must be on PATH
-python -m pytest -q                 # 33 tests
+python -m pytest -q                 # 46 tests
 ```
 
 ## Commands
@@ -67,6 +67,39 @@ python -m wcs upload out/d07_price_99                # private + publishAt from 
 Every upload first checks the signed-in channel ID equals `YT_CHANNEL_ID` and
 stops if not. Scheduled uploads also stop if a video with the same title is
 already on the channel, so re-running a workflow never double-posts (`--force` overrides). In GitHub: **Actions → Publish Short → Run workflow**.
+
+## Autopilot (daily, no manual work)
+
+`.github/workflows/daily.yml` runs every day at 13:07 UTC (18:37 Sri Lanka) and
+schedules the **next day's** Shorts at 05:30 and 22:30 Sri Lanka time:
+
+1. **Plan**: code rotates theme, topic area and hook style (least recently used),
+   so videos don't look templated.
+2. **Write**: Gemini (`gemini-3.8-flash`, falls back to `gemini-3.6-flash`) returns
+   the script and scenes as JSON.
+3. **Check**: word counts, hook length, cue words exist in their scene, no banned
+   money claims or tickers, not similar to any past title on the channel, scene
+   order differs from recent videos, layout QA on sampled frames.
+4. **Review**: a second Gemini pass checks maths/facts, advice wording and hook
+   strength (must score 7/10+). Problems go back for a rewrite, up to 4 rounds.
+   If nothing passes, that slot publishes **nothing** and the run is marked failed
+   (GitHub emails you).
+5. **Voice, render, upload**: Google TTS → video → scheduled upload (channel
+   safety check + duplicate-title guard).
+6. **Remember**: the script goes to `specs/auto/`, the topic to `data/history.json`.
+
+A slot is skipped if any video is already scheduled within 90 minutes of it, so
+hand-made videos always win.
+
+```bash
+python -m wcs daily --mode test        # one private video, no publish date, nothing recorded
+python -m wcs daily                    # tomorrow 05:30 + 22:30 (Asia/Colombo)
+python -m wcs daily --slots 07:00 --days-ahead 2
+```
+
+Secrets: `GEMINI_API_KEY` (optional - falls back to `GOOGLE_TTS_API_KEY` if that
+key is also allowed to use the Generative Language API), `GOOGLE_TTS_API_KEY`,
+and the four `YT_*` secrets. Override the model with the `GEMINI_MODEL` env var.
 
 ## The spec
 
@@ -125,4 +158,5 @@ Themes: `navy_gold`, `paper`, `mint`, `alert`, `dusk`. Tones: accent, good, bad,
 ## Roadmap
 1. ✅ Engine: spec → timed, captioned, QA'd video (this step)
 2. ✅ YouTube upload (scheduled, channel safety check) · Facebook Reels next
-3. Scheduler: GitHub Actions daily run + weekly analytics → topic picking
+3. ✅ Autopilot: AI-written scripts, 2 Shorts/day
+4. Weekly analytics → feed winning topics/hooks back into planning
