@@ -13,7 +13,7 @@ spec.json ──► timing (Google TTS | ElevenLabs | your mp3 | estimate) ─�
 ```bash
 pip install -r requirements.txt     # Pillow, pytest
 # ffmpeg + ffprobe must be on PATH
-python -m pytest -q                 # 65 tests
+python -m pytest -q                 # 71 tests
 ```
 
 ## Commands
@@ -104,6 +104,18 @@ python -m wcs daily --slots 07:00 --days-ahead 2
 Secrets: `GEMINI_API_KEY` (optional - falls back to `GOOGLE_TTS_API_KEY` if that
 key is also allowed to use the Generative Language API), `GOOGLE_TTS_API_KEY`,
 and the four `YT_*` secrets. Override the model with the `GEMINI_MODEL` env var.
+
+## Music and sound effects
+
+Every voiced render gets a background track and sound effects, both **synthesised in code**
+(`wcs/audio.py`) - nothing downloaded, so no licences or Content ID claims.
+
+* Music: soft lo-fi loop (electric piano, sub bass, light drums). Key, tempo, chords and drum pattern
+  are picked from the video id, so videos don't all sound the same. It dips under the voice
+  (-33 dBFS while words are spoken, -25 dBFS in pauses) and fades in/out.
+* Effects follow the animation cues: whoosh on scene changes, thud on stamps, pop on cards/overlays,
+  rising dings on checklist ticks, riser on counters/charts, cash on totals, coins on flows.
+* Turn off per video with `"music": false` in the spec, or `--no-music` on the command line.
 
 ## The spec
 
