@@ -34,9 +34,10 @@ def test_title_too_long_rejected():
 
 
 class FakeGoogle:
-    def __init__(self, channel_id="UCgood"):
+    def __init__(self, channel_id="UCgood", existing=()):
         self.calls = []
         self.channel_id = channel_id
+        self.existing = existing
 
     def __call__(self, method, url, headers=None, data=None, timeout=120):
         self.calls.append((method, url, headers, data))
@@ -45,6 +46,10 @@ class FakeGoogle:
         if "/channels" in url:
             assert headers["Authorization"] == "Bearer AT"
             return 200, {}, json.dumps({"items": [{"id": self.channel_id, "snippet": {"title": "The Wealth Code"}}]}).encode()
+        if "/playlistItems" in url:
+            assert "playlistId=UUgood" in url
+            items = [{"snippet": {"title": t, "resourceId": {"videoId": "OLD1"}}} for t in self.existing]
+            return 200, {}, json.dumps({"items": items}).encode()
         if url == youtube.UPLOAD_URL:
             body = json.loads(data)
             assert body["status"]["publishAt"] == "2026-11-25T00:00:00Z"
@@ -131,3 +136,16 @@ def test_secrets_with_line_breaks_are_cleaned(tmp_path):
     res = youtube.publish_dir(_outdir(tmp_path), env=env, _req=fake, now=NOW)
     sent = [c for c in fake.calls if c[1] == youtube.TOKEN_URL][0][3].decode()
     assert "refresh_token=1%2F%2F0abcdef" in sent and res["video_id"] == "VID123"
+
+
+def test_duplicate_title_is_not_uploaded_twice(tmp_path):
+    fake = FakeGoogle(existing=["Old video", "why prices end in  .99"])
+    with pytest.raises(youtube.YouTubeError, match="DUPLICATE"):
+        youtube.publish_dir(_outdir(tmp_path), env=ENV, _req=fake, now=NOW)
+    assert not any(c[1] == youtube.UPLOAD_URL for c in fake.calls)
+
+
+def test_force_skips_duplicate_check(tmp_path):
+    fake = FakeGoogle(existing=["Why Prices End in .99"])
+    res = youtube.publish_dir(_outdir(tmp_path), env=ENV, _req=fake, now=NOW, force=True)
+    assert res["video_id"] == "VID123"
