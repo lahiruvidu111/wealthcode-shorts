@@ -87,3 +87,39 @@ def test_dry_run_sends_nothing(tmp_path):
     fake = FakeGoogle()
     res = youtube.publish_dir(_outdir(tmp_path), env={}, _req=fake, now=NOW, dry_run=True)
     assert res["dry_run"] and fake.calls == []
+
+
+def test_manual_auth_paste_flow():
+    import urllib.parse
+    seen = {}
+
+    def fake_input(prompt):
+        # pretend the user approved: build the address the browser would show
+        url = seen["url"]
+        q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(url).query))
+        return f"{q['redirect_uri']}/?state={q['state']}&code=CODE123&scope=x"
+
+    def fake_req(method, url, headers=None, data=None, timeout=120):
+        f = dict(urllib.parse.parse_qsl(data.decode()))
+        assert f["code"] == "CODE123" and f["redirect_uri"] == "http://127.0.0.1:8765" and f["code_verifier"]
+        return 200, {}, json.dumps({"access_token": "AT", "refresh_token": "RT"}).encode()
+
+    import builtins
+    real_print = builtins.print
+
+    def capture_print(*a, **k):
+        for x in a:
+            if isinstance(x, str) and "accounts.google.com" in x:
+                seen["url"] = x.strip().splitlines()[-1]
+    builtins.print = capture_print
+    try:
+        tok = youtube.manual_auth("cid", "sec", _input=fake_input, _req=fake_req)
+    finally:
+        builtins.print = real_print
+    assert tok["refresh_token"] == "RT"
+
+
+def test_manual_auth_rejects_wrong_state():
+    with pytest.raises(youtube.YouTubeError):
+        youtube.manual_auth("cid", "sec", _input=lambda p: "http://127.0.0.1:8765/?state=bad&code=X",
+                            _req=lambda *a, **k: (200, {}, b"{}"))
