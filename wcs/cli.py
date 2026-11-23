@@ -13,8 +13,6 @@ import os
 import sys
 import time
 
-from . import qa, spec as specmod, timing
-from .render import Composer, render_video
 
 DISCLAIMER = "Not financial advice. For educational purposes only."
 
@@ -37,6 +35,7 @@ def build_meta(sp):
 
 
 def get_timeline(sp, args, outdir):
+    from . import timing
     if args.elevenlabs:
         key = os.environ.get("ELEVENLABS_API_KEY")
         if not key:
@@ -61,7 +60,39 @@ def main(argv=None):
         p.add_argument("--out", default="out")
         p.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2)))
         p.add_argument("--strict", action="store_true", help="exit non-zero on QA warnings too")
+    pa = sub.add_parser("auth-youtube", help="one-time Google sign-in; prints the refresh token")
+    pa.add_argument("client_json", help="the OAuth client JSON downloaded from Google Cloud")
+    pa.add_argument("--no-browser", action="store_true")
+    pu = sub.add_parser("upload", help="upload out/<id>/video.mp4 to YouTube, scheduled from meta.json")
+    pu.add_argument("outdir")
+    pu.add_argument("--dry-run", action="store_true", help="show what would be sent, upload nothing")
+    pu.add_argument("--unscheduled", action="store_true", help="upload as private with no publish time (tests)")
     args = ap.parse_args(argv)
+
+    if args.cmd == "auth-youtube":
+        from . import youtube
+        cid, secret = youtube.load_client(args.client_json)
+        tok = youtube.interactive_auth(cid, secret, open_browser=not args.no_browser)
+        ch_id, ch_title = youtube.my_channel(tok["access_token"])
+        print("\n" + "=" * 70)
+        print(f"Signed in for channel: {ch_title}   (id {ch_id})")
+        if ch_id != "UCSGhES16XB6TXuM0KfzjU1Q":
+            print("WARNING: this is NOT The Wealth Code. Run this again and pick The Wealth Code.")
+        print("\nAdd these as GitHub repository secrets (Settings > Secrets and variables > Actions):")
+        print(f"  YT_CLIENT_ID      = {cid}")
+        print("  YT_CLIENT_SECRET  = (the client_secret value inside your JSON file)")
+        print(f"  YT_REFRESH_TOKEN  = {tok['refresh_token']}")
+        print(f"  YT_CHANNEL_ID     = {ch_id}")
+        print("=" * 70)
+        return 0
+    if args.cmd == "upload":
+        from . import youtube
+        res = youtube.publish_dir(args.outdir, dry_run=args.dry_run, unscheduled=args.unscheduled)
+        print(json.dumps(res, indent=1, ensure_ascii=False))
+        return 0
+
+    from . import qa, spec as specmod, timing  # heavy imports only for render/check
+    from .render import Composer, render_video
 
     sp = specmod.load(args.spec)
     outdir = os.path.join(args.out, sp.id)
