@@ -13,7 +13,7 @@ spec.json ──► timing (Google TTS | ElevenLabs | your mp3 | estimate) ─�
 ```bash
 pip install -r requirements.txt     # Pillow, pytest
 # ffmpeg + ffprobe must be on PATH
-python -m pytest -q                 # 55 tests
+python -m pytest -q                 # 61 tests
 ```
 
 ## Commands
@@ -161,4 +161,6 @@ Themes: `navy_gold`, `paper`, `mint`, `alert`, `dusk`. Tones: accent, good, bad,
 1. ✅ Engine: spec → timed, captioned, QA'd video (this step)
 2. ✅ YouTube upload (scheduled, channel safety check) · Facebook Reels next
 3. ✅ Autopilot: AI-written scripts, 2 Shorts/day
-4. Weekly analytics → feed winning topics/hooks back into planning
+4. ✅ Weekly report (Mondays): YouTube numbers emailed as an issue + `data/performance.json`;
+   the planner favours hook styles / topic areas / looks with the best % viewed (60%), and keeps
+   rotating the rest of the time so new ideas are still tested
