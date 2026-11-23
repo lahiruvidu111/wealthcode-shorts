@@ -191,3 +191,16 @@ def test_daily_safety_stop_on_wrong_channel(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     with pytest.raises(youtube.YouTubeError, match="SAFETY STOP"):
         daily.run(FakeGem([]), env=dict(ENV, YT_CHANNEL_ID="UCother"), now=NOW, _req=fake_youtube(None))
+
+
+def test_gemini_402_tries_next_model_then_explains():
+    seen = []
+
+    def post(url, headers, body):
+        seen.append(url.split("/models/")[1].split(":")[0])
+        return 402, {"error": {"message": "Your prepayment credits are depleted."}}
+
+    g = gemini.Gemini("K", ["a", "b"], _post=post, sleep=lambda s: None)
+    with pytest.raises(gemini.GeminiError, match="free tier"):
+        g.ask("hi")
+    assert seen == ["a", "b"]
