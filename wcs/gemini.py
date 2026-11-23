@@ -137,6 +137,8 @@ class Gemini:
                         attempt += 1
                         continue
                     break  # slow or unreachable twice -> next model
+                if status == 429 and "quota" in msg.lower():
+                    break  # this model's free quota is used up for today -> next model, no point waiting
                 if status in (429, 500, 502, 503, 504):
                     if attempt < retries:
                         attempt += 1

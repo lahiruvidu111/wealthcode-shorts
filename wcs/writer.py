@@ -136,6 +136,8 @@ SCRIPT RULES
 - Use round, realistic example numbers in US dollars and say they are examples where it matters.
 - Educational only: explain how money works. Never tell the viewer to buy/sell a specific stock, coin or product,
   never promise returns, never say "guaranteed". No real company is accused of anything.
+- Don't overgeneralise: fees and practices vary, so say "some banks", "many stores", "a typical card" -
+  never imply every bank or company does it. Example fee amounts must be realistic for the US.
 - Last scene is type "cta" with a question that invites comments.
 - Use varied scene types; no two consecutive scenes of the same type.
 
@@ -164,7 +166,8 @@ ON-SCREEN CONTENT (JSON):
 {scenes}
 
 Check:
-1. Every number and calculation is correct and realistic; nothing misleading.
+1. Every number and calculation is correct and realistic; nothing misleading or overgeneralised
+   (practices that vary must be framed as "some/many", not "all").
 2. Educational framing only: no personal advice, no named stock/coin/product to buy, no promised returns.
 3. Scene 1 hooks in the first 2 seconds; the story flows and pays off; ends with a comment question.
 4. What's on screen matches what's said in that scene.
@@ -213,6 +216,43 @@ def _cues(obj, path=""):
     elif isinstance(obj, list):
         for i, v in enumerate(obj):
             yield from _cues(v, f"{path}{i}.")
+
+
+def _cue_ok(tok, spoken):
+    word = norm(tok[1:].split("#")[0])
+    return word in ("end", "start") or any(w == word or (len(word) >= 4 and w.startswith(word)) for w in spoken)
+
+
+def fix_cues(raw_spec, log=None):
+    """Drop cue fields whose word isn't spoken in their scene (the element then appears at its
+    default time) instead of paying for a full rewrite. Returns the number removed."""
+    removed = 0
+
+    def walk(obj, spoken):
+        nonlocal removed
+        if isinstance(obj, dict):
+            for k in list(obj):
+                v = obj[k]
+                if isinstance(v, str) and CUE_KEYS.search(k) and v.strip().startswith("@") \
+                        and not _cue_ok(v.strip(), spoken):
+                    del obj[k]
+                    removed += 1
+                else:
+                    walk(v, spoken)
+        elif isinstance(obj, list):
+            for v in obj:
+                walk(v, spoken)
+
+    for s in raw_spec.get("scenes") or []:
+        if not isinstance(s, dict):
+            continue
+        spoken = [norm(w) for w in str(s.get("say", "")).split()]
+        for key in ("params", "overlays", "character"):
+            if s.get(key):
+                walk(s[key], spoken)
+    if removed and log:
+        log(f"auto-fixed {removed} cue(s) that pointed at words not spoken in their scene")
+    return removed
 
 
 def to_spec(draft, p, spec_id, publish=None, voice=None):
@@ -349,6 +389,7 @@ def write(gem, history, spec_id, publish=None, attempts=4, rng=None, slot_index=
             log(f"attempt {n}: not JSON")
             continue
         raw = to_spec(draft, p, spec_id, publish)
+        fix_cues(raw, log)
         issues = check(raw, history)
         if not issues:
             issues = review(gem, raw)
