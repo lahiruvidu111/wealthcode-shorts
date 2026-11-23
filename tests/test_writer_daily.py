@@ -13,8 +13,21 @@ D07 = json.load(open(os.path.join(ROOT, "specs", "d07_price_99.json"), encoding=
 
 
 def good_draft(title="The Coffee Math Nobody Does", topic="daily coffee cost"):
+    """A full-length (8 scenes, ~120 words) draft built from the Day 7 scenes."""
     d = {k: copy.deepcopy(D07["meta"][k]) for k in ("description", "tags", "fb_caption")}
-    d.update(title=title, topic=topic, emphasis=["nine"], scenes=copy.deepcopy(D07["scenes"]))
+    sc = copy.deepcopy(D07["scenes"])
+    sc[1]["say"] += " Your eyes see the nine first, and your brain files the price under nine dollars."
+    extra_story = {"type": "story_text",
+                   "say": "Stores know this. That is why almost every shelf tag ends in ninety-nine, not a round number.",
+                   "params": {"lines": [{"text": "Stores know this.", "size": 80},
+                                        {"text": "So tags end in .99", "tone": "accent", "size": 80, "at": "@shelf"}]}}
+    talk = {"type": "talk",
+            "say": "Over a year of weekly shopping, those tiny illusions can quietly cost you hundreds of extra dollars.",
+            "params": {"mood": "unsure", "mood_after": "shock", "mood_at": "@hundreds",
+                       "bubble": "Hundreds a year?!", "bubble_at": "@hundreds"}}
+    sc[4]["say"] += " Before you buy, say the real number out loud."
+    d.update(title=title, topic=topic, emphasis=["nine"],
+             scenes=[sc[0], sc[1], sc[2], extra_story, sc[3], talk, sc[4], sc[5]])
     return d
 
 
@@ -288,3 +301,25 @@ def test_gemini_does_not_wait_when_failure_is_permanent():
     with pytest.raises(gemini.GeminiError):
         g.ask("x")
     assert sleeps == []
+
+
+def test_render_revoices_faster_when_over_a_minute(tmp_path, monkeypatch):
+    from wcs import render, timing, tts_google
+    raw = writer.to_spec(good_draft(), writer.plan([]), "long")
+    rates = []
+
+    def fake_tts(sp, key, mp3):
+        rates.append(sp.voice["google"].get("rate"))
+        tl = timing.estimate(sp)
+        if len(rates) == 1:  # first voice is too long
+            tl.duration = 63.0
+        return tl
+
+    monkeypatch.setattr(tts_google, "google_tts", fake_tts)
+    monkeypatch.setattr(render, "render_video", lambda *a, **k: None)
+    monkeypatch.setattr(daily, "MAX_SECONDS", 58.5)
+    import wcs.qa as qa
+    monkeypatch.setattr(qa, "contact_sheet", lambda *a, **k: None)
+    daily.render_spec(raw, str(tmp_path), log=lambda m: None)
+    assert rates[0] is None and 1.05 < rates[1] <= 1.2
+    assert raw["voice"]["google"]["rate"] == rates[1]
