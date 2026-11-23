@@ -240,3 +240,20 @@ def test_real_post_turns_timeouts_into_network_status(monkeypatch):
     monkeypatch.setattr(gemini.urllib.request, "urlopen", boom)
     status, data = gemini._post("https://x", {}, {})
     assert status == gemini.NETWORK and "timed out" in data["error"]["message"]
+
+
+def test_gemini_remembers_the_model_that_worked():
+    seen = []
+
+    def post(url, headers, body):
+        m = url.split("/models/")[1].split(":")[0]
+        seen.append(m)
+        if m == "busy":
+            return 503, {"error": {"message": "high demand"}}
+        return 200, {"candidates": [{"content": {"parts": [{"text": "ok"}]}}]}
+
+    g = gemini.Gemini("K", ["busy", "ok"], _post=post, sleep=lambda s: None, log=lambda m: None)
+    g.ask("1")
+    seen.clear()
+    g.ask("2")
+    assert seen == ["ok"]
