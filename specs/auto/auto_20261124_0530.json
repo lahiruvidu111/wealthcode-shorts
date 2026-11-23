@@ -1,19 +1,21 @@
 {
  "id": "auto_20261124_0530",
- "theme": "dusk",
+ "theme": "navy_gold",
  "voice": {
   "google": {
    "name": "en-US-Chirp3-HD-Charon",
-   "gap": 0.18
+   "gap": 0.25
   }
  },
+ "tail": 1.6,
  "emphasis": [
-  "ten",
-  "thousand",
-  "zero",
-  "lifestyle",
-  "creep",
-  "first"
+  "free",
+  "myth",
+  "fifty",
+  "inactivity",
+  "twelve",
+  "overdraft",
+  "close"
  ],
  "publish": {
   "date": "2026-11-24",
@@ -21,41 +23,39 @@
   "tz": "Asia/Colombo"
  },
  "meta": {
-  "title": "The Raise Trap Destroying Your Wealth 📈",
-  "description": "When Alex got a $10,000 raise, he thought he'd finally save more money. One year later, he had $0 extra. Here's the money myth that keeps high earners broke.\n\nDid your last raise actually increase your savings? Comment below 👇\n\n#personalfinance #moneytips #wealth building #shorts",
+  "title": "The Hidden Cost of Leaving $50 in an Old Bank Account 🏦",
+  "description": "Think leaving a small balance in an unused bank account is harmless? Inactivity fees and maintenance charges can drain your cash to zero and trigger expensive overdraft penalties. Here is how banks profit from forgotten accounts and how to protect your money.\n\nHave you ever been hit with a surprise bank fee? Comment below 👇\n\n#personalfinance #banking #moneytips #shorts",
   "tags": [
-   "lifestyle creep",
-   "pay raise",
-   "money myths",
+   "bank fees",
+   "inactivity fee",
+   "maintenance fee",
+   "overdraft fee",
    "personal finance",
-   "wealth building",
-   "saving money",
-   "high income broke",
-   "wealth code"
+   "money tips",
+   "wealth code",
+   "saving money"
   ],
-  "fb_caption": "When Alex got a $10,000 raise, he thought he'd finally save more money. One year later, he had $0 extra. 📈 Here's why earning more rarely makes people richer. Did your last raise actually increase your savings? Comment below 👇\n\nNot financial advice.\n\n#personalfinance #moneytips #wealthbuilding #reels",
-  "topic": "the raise trap (lifestyle creep on promotions)",
-  "category": "money myths",
-  "hook": "a quick story about one person and one decision"
+  "fb_caption": "Leaving cash in an unused bank account isn't free. 🏦 Inactivity fees can quietly wipe out your balance and plunge you into debt. Here is how it works and how to avoid it.\n\nNot financial advice.\n\n#personalfinance #banking #moneytips #reels",
+  "topic": "inactivity and monthly maintenance bank fees",
+  "category": "bank fees and how banks make money",
+  "hook": "a myth stated, then busted"
  },
  "scenes": [
   {
    "type": "story_text",
-   "say": "Alex got a ten thousand dollar raise, but saved zero extra dollars.",
-   "headline": "The Raise Trap",
+   "say": "Leaving money in an old bank account is free. That's a myth.",
+   "headline": "The Bank Fee Myth",
    "params": {
     "lines": [
      {
-      "text": "Salary raise: +$10,000",
-      "tone": "good",
-      "size": 80,
-      "at": "@ten"
+      "text": "Old accounts are free.",
+      "size": 75
      },
      {
-      "text": "New savings: $0",
+      "text": "That is a total myth.",
       "tone": "bad",
       "size": 80,
-      "at": "@zero"
+      "at": "@myth"
      }
     ],
     "y": 520
@@ -63,88 +63,149 @@
    "character": {
     "x": 540,
     "y": 1430,
-    "mood": "happy",
+    "mood": "neutral",
     "mood_after": "shock",
-    "mood_at": "@zero",
+    "mood_at": "@myth",
     "scale": 1.1
    }
   },
   {
-   "type": "versus",
-   "say": "Most people think earning more money automatically builds wealth.",
-   "headline": "The Money Myth",
+   "type": "talk",
+   "say": "When changing banks, people often leave fifty dollars behind, assuming that cash will sit safely forever.",
+   "headline": "Forgotten Cash",
    "params": {
-    "left": {
-     "label": "Myth",
-     "value": "+Income",
-     "sub": "= Wealth",
-     "tone": "neutral"
-    },
-    "right": {
-     "label": "Reality",
-     "value": "+Spending",
-     "sub": "= Stay Broke",
-     "tone": "bad"
-    },
-    "left_at": "@earning",
-    "right_at": "@wealth",
-    "highlight": "right",
-    "highlight_at": "@wealth"
+    "mood": "neutral",
+    "mood_after": "unsure",
+    "mood_at": "@safely",
+    "pose": "shrug",
+    "bubble": "My $50 is safe here!",
+    "bubble_at": "@safely"
    }
   },
   {
-   "type": "statement",
-   "say": "Instead, a slightly nicer apartment and daily upgrades quietly swallow all ten thousand.",
-   "headline": "Lifestyle Creep",
+   "type": "flow",
+   "say": "If you stop using that card, banks trigger an inactivity fee of twelve dollars every single month.",
+   "headline": "The Hidden Mechanism",
    "params": {
-    "title": "New Expenses",
-    "rows": [
-     {
-      "name": "Nicer Apartment",
-      "amount": "+$500/mo"
-     },
-     {
-      "name": "Car Upgrade",
-      "amount": "+$200/mo"
-     },
-     {
-      "name": "Dining Out",
-      "amount": "+$133/mo"
-     }
-    ],
-    "total": {
-     "label": "Spent",
-     "amount": "$10,000/yr",
-     "at": "@ten",
+    "from": {
+     "label": "Your Account",
+     "icon": "wallet"
+    },
+    "to": {
+     "label": "The Bank",
+     "icon": "bank"
+    },
+    "coins": 3,
+    "start_at": "@trigger",
+    "end_at": "@month",
+    "counter": {
+     "from": 0,
+     "to": 12,
+     "prefix": "$",
+     "label": "Monthly Fee",
      "tone": "bad"
     }
    }
   },
   {
+   "type": "statement",
+   "say": "In four months, twelve dollar fees drain your fifty dollars down to two dollars remaining.",
+   "headline": "Balance Drained",
+   "params": {
+    "title": "Account Balance",
+    "rows": [
+     {
+      "name": "Starting Deposit",
+      "amount": "$50.00"
+     },
+     {
+      "name": "Month 1-4 Fees",
+      "amount": "-$48.00"
+     }
+    ],
+    "total": {
+     "label": "Remaining Balance",
+     "amount": "$2.00",
+     "at": "@remaining",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "versus",
+   "say": "Month five takes you negative, triggering a thirty-five dollar overdraft penalty on an account you forgot existed.",
+   "headline": "The Overdraft Trap",
+   "params": {
+    "left": {
+     "label": "Month 4",
+     "value": "$2.00",
+     "sub": "Safe balance",
+     "tone": "neutral"
+    },
+    "right": {
+     "label": "Month 5",
+     "value": "-$45.00",
+     "sub": "In the red",
+     "tone": "bad"
+    },
+    "left_at": "@negative",
+    "right_at": "@overdraft",
+    "highlight": "right",
+    "highlight_at": "@penalty"
+   }
+  },
+  {
    "type": "checklist",
-   "say": "Beat lifestyle creep: save half of every raise the first day you get it.",
-   "headline": "The Fix",
+   "say": "The fix is easy: always officially close unused accounts and pull every dollar out immediately.",
+   "headline": "Protect Your Money",
    "params": {
     "items": [
      {
-      "text": "Save 50% of any raise",
-      "at": "@save"
+      "text": "Close unused accounts",
+      "at": "@close"
      },
      {
-      "text": "Automate on day one",
-      "at": "@first"
+      "text": "Withdraw full balance",
+      "at": "@pull"
+     }
+    ]
+   }
+  },
+  {
+   "type": "story_text",
+   "say": "Forgotten accounts do not stay safe at zero; they quietly create debt behind your back.",
+   "headline": "Key Takeaway",
+   "params": {
+    "lines": [
+     {
+      "text": "Accounts don't sit at $0.",
+      "size": 70
+     },
+     {
+      "text": "They quietly create debt.",
+      "tone": "bad",
+      "size": 75,
+      "at": "@debt"
      }
     ],
-    "style": "check"
+    "y": 520
+   },
+   "character": {
+    "x": 540,
+    "y": 1430,
+    "mood": "neutral",
+    "mood_after": "sad",
+    "mood_at": "@debt",
+    "scale": 1.1
    }
   },
   {
    "type": "cta",
-   "say": "Did your last raise actually increase your savings? Comment below.",
+   "say": "Have you ever been hit with a surprise bank fee? Comment below.",
    "params": {
-    "line1": "Did your raise",
-    "line2": "grow savings?",
-    "sub_at": "@comment"
+    "line1": "Got a surprise",
+    "line2": "bank fee?",
+    "sub_at": "@Comment"
    }
   }
  ]

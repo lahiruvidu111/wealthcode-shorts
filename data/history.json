@@ -17,5 +17,49 @@
   ],
   "video_id": "EZQkRhq4A-A",
   "publish_at": "2026-11-24T00:00:00Z"
+ },
+ {
+  "id": "auto_20261124_0530",
+  "date": "2026-11-24",
+  "slot": "05:30",
+  "title": "The Hidden Cost of Leaving $50 in an Old Bank Account 🏦",
+  "topic": "inactivity and monthly maintenance bank fees",
+  "theme": "navy_gold",
+  "category": "bank fees and how banks make money",
+  "hook": "a myth stated, then busted",
+  "scene_types": [
+   "story_text",
+   "talk",
+   "flow",
+   "statement",
+   "versus",
+   "checklist",
+   "story_text",
+   "cta"
+  ],
+  "video_id": "Lv_sbmk232k",
+  "publish_at": "2026-11-24T00:00:00Z"
+ },
+ {
+  "id": "auto_20261124_2230",
+  "date": "2026-11-24",
+  "slot": "22:30",
+  "title": "The True Cost of Your New Phone 📱",
+  "topic": "the hidden cost of buying a phone on a monthly installment plan",
+  "theme": "paper",
+  "category": "big purchases (cars, phones, houses)",
+  "hook": "a hidden cost revealed",
+  "scene_types": [
+   "story_text",
+   "versus",
+   "flow",
+   "statement",
+   "big_number",
+   "checklist",
+   "talk",
+   "cta"
+  ],
+  "video_id": "32REwbm2ixI",
+  "publish_at": "2026-11-24T17:00:00Z"
  }
 ]

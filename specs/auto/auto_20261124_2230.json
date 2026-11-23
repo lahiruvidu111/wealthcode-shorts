@@ -1,0 +1,206 @@
+{
+ "id": "auto_20261124_2230",
+ "theme": "paper",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "thirty-six",
+  "thousand",
+  "plan",
+  "hidden",
+  "interest",
+  "trapped",
+  "outright"
+ ],
+ "publish": {
+  "date": "2026-11-24",
+  "time": "22:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "The True Cost of Your New Phone 📱",
+  "description": "Spreading a phone cost over 36 months feels cheap, but it traps you in a cycle of expensive upgrades and hidden fees.\n\nDo you buy your phones outright or on a plan? Comment below 👇\n\n#personalfinance #phones #moneytips #wealth #shorts",
+  "tags": [
+   "phone financing",
+   "hidden costs",
+   "cell phone plans",
+   "smart spending",
+   "personal finance",
+   "money tips",
+   "wealth code"
+  ],
+  "fb_caption": "Spreading a phone cost over 36 months feels cheap, but it traps you in expensive contracts. 📱 Here's how monthly plans inflate what you actually pay. Comment below 👇\n\nNot financial advice.\n\n#personalfinance #moneytips #smartspending #reels",
+  "topic": "the hidden cost of buying a phone on a monthly installment plan",
+  "category": "big purchases (cars, phones, houses)",
+  "hook": "a hidden cost revealed"
+ },
+ "scenes": [
+  {
+   "type": "story_text",
+   "say": "Buying a new phone for thirty dollars a month feels like nothing.",
+   "headline": "Phone Installments",
+   "tag": "BIG PURCHASES",
+   "params": {
+    "lines": [
+     {
+      "text": "$30 a month feels",
+      "size": 80
+     },
+     {
+      "text": "LIKE NOTHING",
+      "tone": "good",
+      "size": 85,
+      "at": "@month"
+     }
+    ],
+    "y": 550
+   },
+   "character": {
+    "x": 540,
+    "y": 1400,
+    "mood": "neutral",
+    "scale": 1.0
+   }
+  },
+  {
+   "type": "versus",
+   "say": "The carrier locks you into a thirty-six month contract, hiding the true price.",
+   "headline": "The 3-Year Trap",
+   "params": {
+    "left": {
+     "label": "Monthly",
+     "value": "$30",
+     "tone": "good"
+    },
+    "right": {
+     "label": "Contract",
+     "value": "36 Mo",
+     "sub": "Locked in",
+     "tone": "bad"
+    },
+    "left_at": "@thirty",
+    "right_at": "@contract",
+    "highlight": "right",
+    "highlight_at": "@contract"
+   }
+  },
+  {
+   "type": "flow",
+   "say": "Multiply thirty dollars by thirty-six months, and that phone suddenly costs over one thousand dollars.",
+   "headline": "The Real Math",
+   "params": {
+    "from": {
+     "label": "Monthly",
+     "icon": "card"
+    },
+    "to": {
+     "label": "Total",
+     "icon": "bank"
+    },
+    "coins": 4,
+    "start_at": "@multiply",
+    "end_at": "@thousand",
+    "counter": {
+     "from": 100,
+     "to": 1080,
+     "prefix": "$",
+     "label": "Total Cost",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "statement",
+   "say": "Plus, plans force you into expensive unlimited data tiers you do not even need.",
+   "headline": "Forced Upgrades",
+   "params": {
+    "title": "Monthly Bill",
+    "rows": [
+     {
+      "name": "Phone payment",
+      "amount": "$30.00"
+     },
+     {
+      "name": "Required plan",
+      "amount": "$85.00"
+     },
+     {
+      "name": "Hidden fees",
+      "amount": "$12.00"
+     }
+    ],
+    "highlight": 1,
+    "highlight_at": "@plans",
+    "total": {
+     "label": "Monthly Total",
+     "amount": "$127.00",
+     "at": "@need",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "big_number",
+   "say": "Over three years, you waste nearly five hundred dollars extra just on the mandatory service markup.",
+   "headline": "The Markup",
+   "params": {
+    "value": 500,
+    "from": 0,
+    "prefix": "$",
+    "decimals": 0,
+    "count_at": "@waste",
+    "count_dur": 1.2,
+    "size": 200,
+    "y": 760,
+    "label_top": "Extra service markup",
+    "label_bottom": "Wasted over 3 years",
+    "label_bottom_at": "@markup",
+    "tone": "bad"
+   }
+  },
+  {
+   "type": "checklist",
+   "say": "The fix: buy slightly older unlocked phones outright and use a cheap prepaid carrier.",
+   "headline": "How To Save",
+   "params": {
+    "items": [
+     {
+      "text": "Buy unlocked outright",
+      "at": "@outright"
+     },
+     {
+      "text": "Use cheap prepaid plans",
+      "at": "@carrier"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "talk",
+   "say": "Never lease a phone on a long contract when you can own it cheaper.",
+   "params": {
+    "mood": "neutral",
+    "mood_after": "shock",
+    "mood_at": "@cheaper",
+    "pose": "point",
+    "bubble": "Don't lease your phone!",
+    "bubble_at": "@never"
+   }
+  },
+  {
+   "type": "cta",
+   "say": "Do you buy your phones outright or on a plan? Comment below.",
+   "params": {
+    "line1": "Outright or",
+    "line2": "on a plan?",
+    "sub_at": "@comment"
+   }
+  }
+ ]
+}
