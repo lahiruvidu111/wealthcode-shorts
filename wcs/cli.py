@@ -92,8 +92,13 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     if args.cmd == "report":
-        from . import daily, report
-        md, perf = report.build(history=daily.load_history())
+        from . import report  # standard library only - no Pillow/ffmpeg needed
+        try:
+            with open(os.path.join("data", "history.json"), encoding="utf-8") as f:
+                history = json.load(f)
+        except FileNotFoundError:
+            history = []
+        md, perf = report.build(history=history)
         os.makedirs("reports", exist_ok=True)
         path = os.path.join("reports", f"{perf['updated'][:10]}.md")
         with open(path, "w", encoding="utf-8") as f:
