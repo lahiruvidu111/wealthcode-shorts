@@ -250,11 +250,13 @@ def publish_dir(outdir, env=os.environ, _req=_request, now=None, dry_run=False, 
     missing = [k for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "YT_CHANNEL_ID") if not env.get(k)]
     if missing:
         raise YouTubeError(f"missing environment variables: {', '.join(missing)}")
-    token = access_token(env["YT_CLIENT_ID"], env["YT_CLIENT_SECRET"], env["YT_REFRESH_TOKEN"], _req)
+    clean = {k: "".join(env[k].split()) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN",
+                                                 "YT_CHANNEL_ID")}  # pasted values may contain wraps/spaces
+    token = access_token(clean["YT_CLIENT_ID"], clean["YT_CLIENT_SECRET"], clean["YT_REFRESH_TOKEN"], _req)
     cid, ctitle = my_channel(token, _req)
-    if cid != env["YT_CHANNEL_ID"]:
+    if cid != clean["YT_CHANNEL_ID"]:
         raise YouTubeError(f"SAFETY STOP: signed-in channel is '{ctitle}' ({cid}), "
-                           f"expected {env['YT_CHANNEL_ID']}. Nothing was uploaded.")
+                           f"expected {clean['YT_CHANNEL_ID']}. Nothing was uploaded.")
     res = upload(video, body, token, _req)
     out = {"video_id": res.get("id"), "url": f"https://youtube.com/shorts/{res.get('id')}",
            "channel": ctitle, "publish_at": pub, "privacy": body["status"]["privacyStatus"]}
