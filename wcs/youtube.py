@@ -68,6 +68,42 @@ def load_client(path):
     return c["client_id"], c["client_secret"]
 
 
+def manual_auth(client_id, client_secret, port=8765, _input=input, _req=None):
+    """Sign-in for cloud machines (GitHub Codespaces, Cloud Shell) that can't
+    receive the browser redirect: you approve in your browser, the browser then
+    fails to load http://127.0.0.1:8765/?code=..., and you paste that address."""
+    _req = _req or _request
+    verifier = base64.urlsafe_b64encode(secrets.token_bytes(48)).rstrip(b"=").decode()
+    challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
+    state = secrets.token_urlsafe(16)
+    redirect = f"http://127.0.0.1:{port}"
+    url = AUTH_URL + "?" + urllib.parse.urlencode({
+        "client_id": client_id, "redirect_uri": redirect, "response_type": "code",
+        "scope": " ".join(SCOPES), "access_type": "offline", "prompt": "consent",
+        "code_challenge": challenge, "code_challenge_method": "S256", "state": state,
+    })
+    print("\n1) Open this link in your browser:\n\n" + url + "\n")
+    print("2) Choose THE WEALTH CODE channel. At 'Google hasn't verified this app':")
+    print("   Advanced -> Go to Wealth Code Shorts Uploader. Tick all boxes -> Continue.")
+    print("3) Your browser then shows 'This site can't be reached' - that's expected.")
+    print("   Copy the whole address from the address bar (starts with http://127.0.0.1) and paste it here.\n")
+    pasted = _input("Paste the address: ").strip()
+    q = urllib.parse.parse_qs(urllib.parse.urlparse(pasted).query)
+    if q.get("error"):
+        raise YouTubeError(f"sign-in was cancelled or failed: {q['error'][0]}")
+    if q.get("state", [""])[0] != state or "code" not in q:
+        raise YouTubeError("that address doesn't contain a valid sign-in code - run the command again")
+    status, _, body = _req("POST", TOKEN_URL, {"Content-Type": "application/x-www-form-urlencoded"},
+                           urllib.parse.urlencode({
+                               "code": q["code"][0], "client_id": client_id, "client_secret": client_secret,
+                               "redirect_uri": redirect, "grant_type": "authorization_code",
+                               "code_verifier": verifier}).encode())
+    tok = _json(body)
+    if status != 200 or "refresh_token" not in tok:
+        raise YouTubeError(f"token exchange failed ({status}): {tok}")
+    return tok
+
+
 def interactive_auth(client_id, client_secret, open_browser=True, port=0):
     """Loopback OAuth with PKCE. Returns the token response dict."""
     verifier = base64.urlsafe_b64encode(secrets.token_bytes(48)).rstrip(b"=").decode()

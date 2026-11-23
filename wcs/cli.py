@@ -61,8 +61,11 @@ def main(argv=None):
         p.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2)))
         p.add_argument("--strict", action="store_true", help="exit non-zero on QA warnings too")
     pa = sub.add_parser("auth-youtube", help="one-time Google sign-in; prints the refresh token")
-    pa.add_argument("client_json", help="the OAuth client JSON downloaded from Google Cloud")
+    pa.add_argument("client_json", nargs="?", default=None,
+                    help="OAuth client JSON from Google Cloud (or set YT_CLIENT_ID / YT_CLIENT_SECRET)")
     pa.add_argument("--no-browser", action="store_true")
+    pa.add_argument("--manual", action="store_true",
+                    help="paste-the-address mode for cloud machines (auto in Codespaces)")
     pu = sub.add_parser("upload", help="upload out/<id>/video.mp4 to YouTube, scheduled from meta.json")
     pu.add_argument("outdir")
     pu.add_argument("--dry-run", action="store_true", help="show what would be sent, upload nothing")
@@ -71,8 +74,22 @@ def main(argv=None):
 
     if args.cmd == "auth-youtube":
         from . import youtube
-        cid, secret = youtube.load_client(args.client_json)
-        tok = youtube.interactive_auth(cid, secret, open_browser=not args.no_browser)
+        if args.client_json:
+            cid, secret = youtube.load_client(args.client_json)
+        else:
+            cid, secret = os.environ.get("YT_CLIENT_ID"), os.environ.get("YT_CLIENT_SECRET")
+            if not (cid and secret):
+                import getpass
+                print("Paste the values from Google Cloud > Google Auth Platform > Clients > wealthcode-pipeline")
+                cid = cid or input("Client ID: ").strip()
+                secret = secret or getpass.getpass("Client secret (hidden while you paste): ").strip()
+                if not (cid and secret):
+                    sys.exit("Client ID and secret are required")
+        cloud = bool(os.environ.get("CODESPACES") or os.environ.get("CLOUD_SHELL"))
+        if args.manual or cloud:
+            tok = youtube.manual_auth(cid, secret)
+        else:
+            tok = youtube.interactive_auth(cid, secret, open_browser=not args.no_browser)
         ch_id, ch_title = youtube.my_channel(tok["access_token"])
         print("\n" + "=" * 70)
         print(f"Signed in for channel: {ch_title}   (id {ch_id})")
