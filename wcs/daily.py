@@ -1,0 +1,136 @@
+"""Daily autopilot: write -> voice -> render -> schedule, for each time slot.
+
+  python -m wcs daily                       # tomorrow 05:30 and 22:30 Sri Lanka time
+  python -m wcs daily --mode test           # one video, private, no publish date
+
+For each slot it first checks the channel: if a video is already scheduled
+within 90 minutes of that slot (e.g. one you made by hand), the slot is
+skipped. Published scripts are saved to specs/auto/ and data/history.json so
+future scripts don't repeat topics.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+from zoneinfo import ZoneInfo
+
+from . import writer, youtube
+
+HISTORY = os.path.join("data", "history.json")
+GAP = dt.timedelta(minutes=90)
+CREDS = ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "YT_CHANNEL_ID")
+
+
+def load_history(path=HISTORY):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return []
+
+
+def save_history(history, path=HISTORY):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(history, f, indent=1, ensure_ascii=False)
+
+
+def render_spec(raw, out_root="out", workers=4, log=print):
+    """Google voice + render + QA. Returns the output folder."""
+    from . import qa, spec as specmod, tts_google
+    from .cli import build_meta
+    from .render import Composer, render_video
+
+    key = "".join(os.environ.get("GOOGLE_TTS_API_KEY", "").split())
+    sp = specmod.load(raw)
+    outdir = os.path.join(out_root, sp.id)
+    os.makedirs(outdir, exist_ok=True)
+    with open(os.path.join(outdir, "spec.json"), "w", encoding="utf-8") as f:
+        json.dump(raw, f, indent=1, ensure_ascii=False)
+    mp3 = os.path.join(outdir, "voice.mp3")
+    tl = tts_google.google_tts(sp, key, mp3)
+    with open(os.path.join(outdir, "timeline.json"), "w") as f:
+        json.dump(tl.to_json(), f, indent=1)
+    comp = Composer(sp, tl)
+    issues = qa.check(comp)
+    with open(os.path.join(outdir, "qa.json"), "w") as f:
+        json.dump(issues, f, indent=1)
+    qa.contact_sheet(comp, os.path.join(outdir, "sheet.jpg"))
+    with open(os.path.join(outdir, "meta.json"), "w", encoding="utf-8") as f:
+        json.dump(build_meta(sp), f, indent=1, ensure_ascii=False)
+    errs = [i for i in issues if i["level"] == "error"]
+    if errs:
+        raise RuntimeError(f"layout errors with the real voice timing: {errs[:3]}")
+    if not 12 <= tl.duration <= 59:
+        raise RuntimeError(f"video would be {tl.duration:.1f}s long; expected 20-35s")
+    render_video(sp, tl, os.path.join(outdir, "video.mp4"), audio=mp3, workers=workers)
+    log(f"rendered {sp.id}: {tl.duration:.1f}s, QA warnings {len(issues)}")
+    return outdir
+
+
+def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="scheduled",
+        history_path=HISTORY, out_root="out", env=None, now=None, _req=None,
+        render=render_spec, upload=youtube.publish_dir, log=print):
+    env = os.environ if env is None else env
+    _req = _req or youtube._request
+    now = now or dt.datetime.now(dt.timezone.utc)
+    missing = [k for k in CREDS if not env.get(k)]
+    if missing:
+        raise youtube.YouTubeError(f"missing environment variables: {', '.join(missing)}")
+    c = {k: "".join(env[k].split()) for k in CREDS}
+    token = youtube.access_token(c["YT_CLIENT_ID"], c["YT_CLIENT_SECRET"], c["YT_REFRESH_TOKEN"], _req)
+    cid, ctitle = youtube.my_channel(token, _req)
+    if cid != c["YT_CHANNEL_ID"]:
+        raise youtube.YouTubeError(f"SAFETY STOP: signed in to '{ctitle}' ({cid}), expected {c['YT_CHANNEL_ID']}")
+    uploads = youtube.recent_uploads(token, cid, _req)
+    taken = youtube.scheduled_times(token, [v for v, _ in uploads], _req)
+
+    history = load_history(history_path)
+    known = {(h.get("title") or "").casefold() for h in history}
+    channel_titles = [{"title": t} for _, t in uploads if t and t.casefold() not in known]
+
+    day = now.astimezone(ZoneInfo(tz)).date() + dt.timedelta(days=days_ahead)
+    results = []
+    for k, slot in enumerate(slots if mode == "scheduled" else slots[:1]):
+        publish = {"date": day.isoformat(), "time": slot, "tz": tz}
+        spec_id = f"auto_{day:%Y%m%d}_{slot.replace(':', '')}" + ("_test" if mode != "scheduled" else "")
+        res = {"slot": f"{day} {slot} {tz}", "id": spec_id}
+        if mode == "scheduled":
+            try:
+                pub = dt.datetime.fromisoformat(youtube.publish_at_utc(publish, now).replace("Z", "+00:00"))
+            except youtube.YouTubeError as e:
+                log(f"[{res['slot']}] skipped: {e}")
+                results.append(dict(res, status="skipped", reason=str(e)))
+                continue
+            clash = [t for t in taken if abs(t - pub) < GAP]
+            if clash:
+                log(f"[{res['slot']}] skipped: a video is already scheduled at {clash[0].isoformat()}")
+                results.append(dict(res, status="skipped", reason="slot already has a scheduled video"))
+                continue
+        try:
+            raw, p = writer.write(gem, history + channel_titles, spec_id,
+                                  publish if mode == "scheduled" else {}, slot_index=k,
+                                  log=lambda m, s=res["slot"]: log(f"[{s}] {m}"))
+            outdir = render(raw, out_root, log=log)
+            up = upload(outdir, env=env, unscheduled=(mode != "scheduled"))
+            log(f"[{res['slot']}] uploaded {up.get('url')} publish_at={up.get('publish_at')}")
+            if mode == "scheduled":
+                os.makedirs(os.path.join("specs", "auto"), exist_ok=True)
+                with open(os.path.join("specs", "auto", f"{spec_id}.json"), "w", encoding="utf-8") as f:
+                    json.dump(raw, f, indent=1, ensure_ascii=False)
+                history.append({
+                    "id": spec_id, "date": day.isoformat(), "slot": slot, "title": raw["meta"]["title"],
+                    "topic": raw["meta"].get("topic", ""), "theme": p["theme"], "category": p["category"],
+                    "hook": p["hook"], "scene_types": [s["type"] for s in raw["scenes"]],
+                    "video_id": up.get("video_id"), "publish_at": up.get("publish_at"),
+                })
+                save_history(history, history_path)
+                taken.append(pub)
+            results.append(dict(res, status="ok", title=raw["meta"]["title"], url=up.get("url")))
+        except Exception as e:  # one bad slot must not stop the other
+            log(f"[{res['slot']}] FAILED: {type(e).__name__}: {e}")
+            results.append(dict(res, status="failed", reason=f"{type(e).__name__}: {e}"))
+    u = gem.usage
+    log(f"Gemini: {u['calls']} calls, {u['input']} input + {u['output']} output tokens ({gem.model_used})")
+    return results

@@ -80,7 +80,32 @@ def main(argv=None):
     pu.add_argument("--dry-run", action="store_true", help="show what would be sent, upload nothing")
     pu.add_argument("--unscheduled", action="store_true", help="upload as private with no publish time (tests)")
     pu.add_argument("--force", action="store_true", help="upload even if a video with the same title exists")
+    pd = sub.add_parser("daily", help="AI writes, renders and schedules the next day's Shorts")
+    pd.add_argument("--slots", default="05:30,22:30", help="local publish times, comma separated")
+    pd.add_argument("--tz", default="Asia/Colombo")
+    pd.add_argument("--days-ahead", type=int, default=1)
+    pd.add_argument("--mode", choices=["scheduled", "test"], default="scheduled",
+                    help="test = one private video with no publish date, nothing recorded")
+    pd.add_argument("--model", default=os.environ.get("GEMINI_MODEL", ""),
+                    help="Gemini model id(s), comma separated (default gemini-3.8-flash, then gemini-3.6-flash)")
     args = ap.parse_args(argv)
+
+    if args.cmd == "daily":
+        from . import daily, gemini
+        key = "".join((os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_TTS_API_KEY") or "").split())
+        models = [m.strip() for m in args.model.split(",") if m.strip()] or None
+        gem = gemini.Gemini(key, models)
+        res = daily.run(gem, slots=[s.strip() for s in args.slots.split(",") if s.strip()], tz=args.tz,
+                        days_ahead=args.days_ahead, mode=args.mode)
+        print(json.dumps(res, indent=1, ensure_ascii=False))
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as f:
+                f.write("| slot | status | title / reason |\n|---|---|---|\n")
+                for r in res:
+                    f.write(f"| {r['slot']} | {r['status']} | {r.get('title') or r.get('reason', '')} "
+                            f"{r.get('url', '')} |\n")
+        return 1 if any(r["status"] == "failed" for r in res) else 0
 
     if args.cmd == "auth-youtube":
         from . import youtube

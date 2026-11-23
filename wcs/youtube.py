@@ -193,6 +193,23 @@ def recent_uploads(token, channel_id, _req=_request, limit=50):
             for it in data.get("items", [])]
 
 
+def scheduled_times(token, video_ids, _req=_request):
+    """UTC datetimes of videos that are scheduled (private with publishAt)."""
+    out = []
+    ids = [v for v in video_ids if v]
+    for i in range(0, len(ids), 50):
+        chunk = ",".join(ids[i:i + 50])
+        status, _, body = _req("GET", f"{API}/videos?part=status&id={chunk}", {"Authorization": f"Bearer {token}"})
+        data = _json(body)
+        if status != 200:
+            raise YouTubeError(f"videos.list failed ({status}): {data}")
+        for it in data.get("items", []):
+            pa = (it.get("status") or {}).get("publishAt")
+            if pa:
+                out.append(dt.datetime.fromisoformat(pa.replace("Z", "+00:00")))
+    return out
+
+
 def _same_title(a, b):
     return " ".join(a.split()).casefold() == " ".join(b.split()).casefold()
 

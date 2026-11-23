@@ -1,0 +1,350 @@
+"""AI script writer: Gemini writes a spec, code checks it, Gemini reviews it.
+
+  plan  -> code picks the theme, topic area and hook style (rotation, so
+           videos don't look templated)
+  write -> Gemini returns the script + scenes as JSON
+  check -> spec loads, word counts, cue words exist, no repeats of past
+           topics, no banned money claims, layout QA on sampled frames
+  review-> a second Gemini pass checks facts/maths, advice wording, hook
+  retry -> problems are sent back for a rewrite (up to `attempts` rounds)
+
+If no attempt passes, WriterError is raised and nothing is published.
+"""
+from __future__ import annotations
+
+import json
+import os
+import random
+import re
+
+from . import spec as specmod
+from .canvas import THEMES
+from .timing import norm
+
+CATEGORIES = [
+    "spending psychology and marketing tricks", "debt and credit cards", "saving habits",
+    "compound interest and investing basics", "bank fees and how banks make money", "inflation and prices",
+    "budgeting systems", "big purchases (cars, phones, houses)", "money myths", "subscriptions and hidden costs",
+    "income and side income basics", "emergency funds and insurance basics", "scams and money safety",
+]
+HOOKS = [
+    "a shocking number on screen in the first second",
+    "a myth stated, then busted",
+    "a quick story about one person and one decision",
+    "a direct question the viewer can't ignore",
+    "a side-by-side comparison (choice A vs choice B)",
+    "a hidden cost revealed",
+    "'what happens if...' scenario",
+]
+BANNED = ["guaranteed", "guarantee", "risk-free", "risk free", "get rich", "you should buy", "you should invest in",
+          "double your money", "100% safe", "can't lose", "cannot lose", "financial advisor", "not a scam"]
+TICKER = re.compile(r"(?<![\w.])\$[A-Z]{2,5}\b")
+CUE_KEYS = re.compile(r"(_at|^at|^until)$")
+
+SCENE_GUIDE = """\
+SCENE TYPES (type: what it shows; params)
+- story_text: big lines appearing on cue. params: lines [{text, at, tone, size}], y. Lines <= 26 characters, size 70-90, 2-3 lines.
+- big_number: number counting up. params: value (number), from, prefix, suffix, decimals, count_at, count_dur, label_top, label_bottom, label_bottom_at, tone, size (150-230), y. Labels <= 30 chars.
+- versus: two cards + highlight. params: left/right {label, value, sub, tone}, left_at, right_at, highlight ('left'|'right'), highlight_at, verdict {text, tone, at}. label/value <= 12 chars, sub <= 16 chars.
+- checklist: items ticking on cue. params: items [{text, at}] (2-4 items, <= 26 chars each), style 'check'|'cross'.
+- line_chart: growth drawn to scale. params: years (5-40), series [{label, tone, kind 'linear'|'compound', monthly (number), rate (yearly %, e.g. 8)}] (1-2 series), draw_at, prefix, note (<= 40 chars).
+- bar_chart: bars + optional threshold. params: title (<= 30 chars), bars [{label (<= 8 chars), value}] (3-6 bars), highlight (index), prefix, suffix, show_values (bool), grow_at, threshold {value, label, at}, note.
+- statement: bank statement / receipt. params: title, rows [{name (<= 18 chars), amount (string like "$4.99")}] (3-5 rows), highlight (index), highlight_at, total {label, amount, at, tone}.
+- tile_grid: tiles lighting up (months/years). params: count (6-24), cols (3-6), labels (list) or label_fmt like 'M{i}', tile_text, tone, fill_at, per_tile (number), counter {label, prefix, suffix}, total {text, at}.
+- progress: cart / goal bar. params: title, from, to, target (numbers), prefix, change_at, need_fmt 'Add {need} more', done_text.
+- flow: coins moving A -> B with counter. params: from {label, icon}, to {label, icon} (icons: bank, wallet, card, person, store, piggy), coins, start_at, end_at, counter {from, to, prefix, label, tone}.
+- phone_feed: posts filling a phone. params: posts (3-6), kind 'shoe'|'bag'|'dot', fill_at, counter_fmt 'x{n}', side_text (<= 20 chars).
+- talk: big cartoon character with a bubble. params: mood, mood_after, mood_at, bubble (<= 40 chars), bubble_at, pose ('idle'|'wave'|'shrug'|'point'|'hold'), thought (bool).
+- cta: closing question. params: line1 (<= 16 chars), line2 (<= 18 chars), sub (default 'Comment below'), sub_at.
+
+EVERY SCENE may also have: headline (<= 24 chars), tag (pill above headline, <= 14 chars),
+overlays [{kind 'stamp'|'badge'|'callout', text (<= 16 chars), sub, tone, at, until, x (200-880), y (650-1300)}],
+character {x (300-820), y (1300-1450), scale (0.8-1.2), mood, mood_after, mood_at, pose} - only on story_text or
+big_number scenes (their lower half is empty; never on talk, which has its own character).
+Moods: neutral, happy, sad, unsure, shock. Tones: accent, good, bad, neutral, blue.
+
+CUES: any field ending in _at (and overlay at/until) is "@word" where word is spoken IN THAT SAME SCENE's "say"
+(use "@word#2" for the 2nd time it's said). Use plain words as cues, never numbers. Seconds (e.g. 0.5) also work.
+LAYOUT: 1080x1920 frame. Captions are drawn automatically at the bottom; keep visuals above y=1450.
+"""
+
+
+class WriterError(RuntimeError):
+    pass
+
+
+# ---------------------------------------------------------------- planning
+def plan(history, rng=None, slot_index=0):
+    """Least-recently-used theme, topic area and hook style (ties broken at random)."""
+    rng = rng or random.Random()
+    recent = history[-30:]
+
+    def pick(options, key):
+        used = [h.get(key) for h in recent]  # oldest .. newest
+
+        def age(o):
+            for k, u in enumerate(reversed(used)):
+                if u == o:
+                    return k
+            return 10 ** 6  # never used
+
+        best = max(age(o) for o in options)
+        return rng.choice([o for o in options if age(o) == best])
+
+    return {"theme": pick(sorted(THEMES), "theme"), "category": pick(CATEGORIES, "category"),
+            "hook": pick(HOOKS, "hook"), "slot_index": slot_index}
+
+
+def _example():
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "specs", "d07_price_99.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            raw = json.load(f)
+    except OSError:
+        return "{}"
+    m = raw.get("meta", {})
+    ex = {"topic": "why prices end in .99 (charm pricing)", "title": m.get("title"),
+          "description": m.get("description"), "tags": m.get("tags"), "fb_caption": m.get("fb_caption"),
+          "emphasis": raw.get("emphasis"), "scenes": raw.get("scenes")}
+    return json.dumps(ex, ensure_ascii=False, indent=1)
+
+
+def build_prompt(p, history, feedback=None):
+    past = "\n".join(f"- {h.get('title')} ({h.get('topic', '')})" for h in history[-80:]) or "- (none yet)"
+    prompt = f"""You write YouTube Shorts scripts for "The Wealth Code", a personal-finance education channel.
+Audience: young adults worldwide, English. Goal: viewers watch to the end.
+
+Write ONE new Short.
+- Topic area: {p['category']}. Pick a specific, concrete, surprising angle inside it.
+- Opening style: {p['hook']}.
+- Must NOT repeat or closely resemble any past video:
+{past}
+
+SCRIPT RULES
+- 60-90 words total, 4-6 scenes, 20-35 seconds spoken. One story, one idea, payoff near the end.
+- Scene 1 "say" is the hook: max 12 words, states the surprising thing immediately. No greeting, no channel name.
+- Plain spoken English, short sentences. Numbers must be correct; show simple maths so a viewer can check it.
+- Use round, realistic example numbers in US dollars and say they are examples where it matters.
+- Educational only: explain how money works. Never tell the viewer to buy/sell a specific stock, coin or product,
+  never promise returns, never say "guaranteed". No real company is accused of anything.
+- Last scene is type "cta" with a question that invites comments.
+- Use varied scene types; no two consecutive scenes of the same type.
+
+{SCENE_GUIDE}
+OUTPUT: only a JSON object (no markdown) with keys:
+topic (short), title (<= 60 chars, curiosity, max 1 emoji), description (2-3 sentences + a comment question +
+3-4 hashtags incl. #shorts), tags (6-10 short tags), fb_caption, emphasis (3-6 key words from the narration),
+scenes (list of {{type, say, headline?, tag?, params, overlays?, character?}}).
+
+EXAMPLE of the format (a past video - do not copy its topic):
+{_example()}
+"""
+    if feedback:
+        prompt += f"\nYOUR PREVIOUS ATTEMPT:\n{feedback['json']}\n\nFIX ALL OF THESE PROBLEMS and return the full corrected JSON:\n"
+        prompt += "\n".join(f"- {x}" for x in feedback["issues"])
+    return prompt
+
+
+REVIEW_PROMPT = """You are a strict editor for a personal-finance YouTube Shorts channel. Review this script.
+
+NARRATION (scene by scene):
+{narration}
+
+ON-SCREEN CONTENT (JSON):
+{scenes}
+
+Check:
+1. Every number and calculation is correct and realistic; nothing misleading.
+2. Educational framing only: no personal advice, no named stock/coin/product to buy, no promised returns.
+3. Scene 1 hooks in the first 2 seconds; the story flows and pays off; ends with a comment question.
+4. What's on screen matches what's said in that scene.
+
+Reply with only JSON: {{"approve": true|false, "hook_score": 1-10, "issues": ["specific problem and fix", ...]}}
+Approve only if there are no factual errors or advice problems and hook_score >= 7."""
+
+
+# ---------------------------------------------------------------- checking
+def extract_json(text):
+    t = text.strip()
+    t = re.sub(r"^```(?:json)?\s*|\s*```$", "", t)
+    a, b = t.find("{"), t.rfind("}")
+    if a < 0 or b <= a:
+        raise ValueError("no JSON object in the answer")
+    return json.loads(t[a:b + 1])
+
+
+def _words(s):
+    return re.findall(r"[A-Za-z0-9$%][\w$%.,'-]*", s)
+
+
+def _keyset(s):
+    stop = {"the", "a", "an", "is", "are", "you", "your", "why", "how", "what", "of", "to", "in", "on", "for",
+            "and", "it", "this", "that", "with", "do", "does", "be"}
+    return {w for w in (norm(x) for x in _words(s)) if w and w not in stop}
+
+
+def similar(a, b, threshold=0.5):
+    ka, kb = _keyset(a), _keyset(b)
+    if not ka or not kb:
+        return False
+    return len(ka & kb) / len(ka | kb) >= threshold
+
+
+def _cues(obj, path=""):
+    """Yield (path, value) for every cue field in a scene."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if isinstance(v, str) and CUE_KEYS.search(k):
+                yield f"{path}{k}", v
+            else:
+                yield from _cues(v, f"{path}{k}.")
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            yield from _cues(v, f"{path}{i}.")
+
+
+def to_spec(draft, p, spec_id, publish=None, voice=None):
+    return {
+        "id": spec_id,
+        "theme": p["theme"],
+        "voice": voice or {"google": {"name": "en-US-Chirp3-HD-Charon", "gap": 0.18}},
+        "emphasis": draft.get("emphasis") or [],
+        "publish": publish or {},
+        "meta": {"title": draft.get("title", ""), "description": draft.get("description", ""),
+                 "tags": draft.get("tags") or [], "fb_caption": draft.get("fb_caption", ""),
+                 "topic": draft.get("topic", ""), "category": p["category"], "hook": p["hook"]},
+        "scenes": draft.get("scenes") or [],
+    }
+
+
+def check(raw_spec, history, layout=True):
+    """Return a list of problems (empty = OK)."""
+    issues = []
+    try:
+        sp = specmod.load(raw_spec)
+    except specmod.SpecError as e:
+        return [f"invalid spec: {e}"]
+    m = raw_spec["meta"]
+    title = (m.get("title") or "").strip()
+    n_words = len(_words(sp.full_script))
+    if not 55 <= n_words <= 95:
+        issues.append(f"narration has {n_words} words; it must be 60-90")
+    if not 4 <= len(sp.scenes) <= 7:
+        issues.append(f"{len(sp.scenes)} scenes; use 4-6")
+    if len(_words(sp.scenes[0].say)) > 14:
+        issues.append("scene 1 hook is too long; max 12 words")
+    if sp.scenes[0].type == "cta":
+        issues.append("scene 1 cannot be a cta")
+    if sp.scenes[-1].type != "cta":
+        issues.append("the last scene must be type cta")
+    for i in range(1, len(sp.scenes)):
+        if sp.scenes[i].type == sp.scenes[i - 1].type:
+            issues.append(f"scenes {i} and {i + 1} are both {sp.scenes[i].type}; vary the scene types")
+    for i, s in enumerate(sp.scenes):
+        nw = len(_words(s.say))
+        if nw > 30:
+            issues.append(f"scene {i + 1} narration has {nw} words; max 30")
+    if not title or len(title) > 70:
+        issues.append("title missing or longer than 70 characters")
+    if "#" in title:
+        issues.append("no hashtags in the title")
+    desc = m.get("description") or ""
+    if len(desc) < 60:
+        issues.append("description too short")
+    tags = m.get("tags") or []
+    if not 4 <= len(tags) <= 14 or sum(len(t) for t in tags) > 450:
+        issues.append("use 6-10 short tags")
+    if not m.get("fb_caption"):
+        issues.append("fb_caption missing")
+    text_all = " ".join([title, desc, m.get("fb_caption", ""), sp.full_script,
+                         json.dumps(raw_spec["scenes"], ensure_ascii=False)]).lower()
+    for b in BANNED:
+        if b in text_all:
+            issues.append(f"remove the phrase '{b}' (no promises / personal advice)")
+    if TICKER.search(" ".join([title, desc, sp.full_script])):
+        issues.append("no stock/crypto tickers")
+    for h in history:
+        old_t = h.get("title") or ""
+        if old_t and (" ".join(old_t.split()).casefold() == " ".join(title.split()).casefold()
+                      or similar(old_t, title)
+                      or (h.get("topic") and m.get("topic") and similar(h["topic"], m["topic"], 0.6))):
+            issues.append(f"too similar to a past video: '{old_t}'; choose a different angle")
+            break
+    seq = [s.type for s in sp.scenes]
+    for h in history[-6:]:
+        if h.get("scene_types") == seq:
+            issues.append("same scene sequence as a recent video; change the scene types or order")
+            break
+    # cue words must be spoken in their own scene
+    for i, s in enumerate(raw_spec["scenes"]):
+        spoken = [norm(w) for w in sp.scenes[i].say.split()]
+        for path, v in _cues({k: s.get(k) for k in ("params", "overlays", "character") if s.get(k)}):
+            tok = v.strip()
+            if not tok.startswith("@"):
+                continue
+            word = norm(tok[1:].split("#")[0])
+            if word in ("end", "start"):
+                continue
+            if not any(w == word or (len(word) >= 4 and w.startswith(word)) for w in spoken):
+                issues.append(f"scene {i + 1}: cue {path}='{tok}' - that word is not in this scene's say")
+    if issues or not layout:
+        return issues
+    # layout QA on sampled frames (estimated timing)
+    from . import qa, timing
+    from .render import Composer
+    try:
+        comp = Composer(sp, timing.estimate(sp))
+        found = qa.check(comp)
+    except Exception as e:  # bad params crash the renderer
+        return [f"scene params could not be drawn: {type(e).__name__}: {e}"]
+    for q in found[:12]:
+        issues.append(f"layout: scene {q['scene'] + 1} {q['issue']}: '{q['text']}' - shorten or move it")
+    return issues
+
+
+def review(gem, raw_spec):
+    narration = "\n".join(f"{i + 1}. [{s['type']}] {s['say']}" for i, s in enumerate(raw_spec["scenes"]))
+    scenes = json.dumps([{k: v for k, v in s.items() if k != "say"} for s in raw_spec["scenes"]],
+                        ensure_ascii=False)
+    try:
+        res = extract_json(gem.ask(REVIEW_PROMPT.format(narration=narration, scenes=scenes)))
+    except ValueError:
+        return ["the editor could not read the script; rewrite it more clearly"]
+    issues = [str(x) for x in (res.get("issues") or [])]
+    score = res.get("hook_score") or 0
+    try:
+        score = float(score)
+    except (TypeError, ValueError):
+        score = 0
+    if res.get("approve") is True and score >= 7:
+        return []
+    if score < 7:
+        issues.append(f"hook scored {score:g}/10; make scene 1 more surprising and concrete")
+    return issues or ["editor did not approve; make it clearer and more accurate"]
+
+
+# ---------------------------------------------------------------- main entry
+def write(gem, history, spec_id, publish=None, attempts=4, rng=None, slot_index=0, log=print):
+    p = plan(history, rng, slot_index)
+    log(f"plan: theme={p['theme']} | area={p['category']} | hook={p['hook']}")
+    feedback = None
+    for n in range(1, attempts + 1):
+        try:
+            draft = extract_json(gem.ask(build_prompt(p, history, feedback)))
+        except ValueError as e:
+            feedback = {"json": "(unreadable)", "issues": [f"answer was not valid JSON ({e}); return only JSON"]}
+            log(f"attempt {n}: not JSON")
+            continue
+        raw = to_spec(draft, p, spec_id, publish)
+        issues = check(raw, history)
+        if not issues:
+            issues = review(gem, raw)
+            stage = "review"
+        else:
+            stage = "checks"
+        if not issues:
+            log(f"attempt {n}: passed - '{raw['meta']['title']}'")
+            return raw, p
+        log(f"attempt {n}: {len(issues)} problem(s) at {stage}: " + " | ".join(issues[:6]))
+        feedback = {"json": json.dumps(draft, ensure_ascii=False), "issues": issues}
+    raise WriterError(f"no script passed the checks after {attempts} attempts; nothing published")
