@@ -7,8 +7,14 @@ on:
         description: "Spec file, e.g. specs/d07_price_99.json"
         required: true
         default: "specs/d07_price_99.json"
+      voice:
+        description: "google = generate the voice with Google TTS; silent = no voice (layout test)"
+        required: true
+        default: "google"
+        type: choice
+        options: [google, silent]
       audio:
-        description: "Voiceover file in the repo (leave empty for a silent test render)"
+        description: "Optional: your own voiceover file in the repo (overrides the voice choice)"
         required: false
         default: ""
       mode:
@@ -29,6 +35,7 @@ jobs:
     env:
       SPEC: ${{ github.event.inputs.spec }}
       AUDIO: ${{ github.event.inputs.audio }}
+      VOICE: ${{ github.event.inputs.voice }}
       MODE: ${{ github.event.inputs.mode }}
     steps:
       - uses: actions/checkout@v4
@@ -47,9 +54,13 @@ jobs:
         run: python -m pytest -q
 
       - name: Render video
+        env:
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
         run: |
           if [ -n "$AUDIO" ]; then
             python -m wcs render "$SPEC" --audio "$AUDIO" --workers 4
+          elif [ "$VOICE" = "google" ]; then
+            python -m wcs render "$SPEC" --google-tts --workers 4
           else
             python -m wcs render "$SPEC" --estimate --workers 4
           fi
@@ -85,5 +96,7 @@ jobs:
             ${{ steps.out.outputs.dir }}/qa.json
             ${{ steps.out.outputs.dir }}/sheet.jpg
             ${{ steps.out.outputs.dir }}/youtube.json
+            ${{ steps.out.outputs.dir }}/voice.mp3
+            ${{ steps.out.outputs.dir }}/timeline.json
           if-no-files-found: ignore
           retention-days: 90
