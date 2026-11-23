@@ -1,0 +1,69 @@
+{
+  "id": "d07_price_99",
+  "theme": "paper",
+  "publish": {"date": "2026-11-25", "time": "05:30", "tz": "Asia/Colombo"},
+  "voice": {"voice_id": "SET_YOUR_VOICE_ID", "model_id": "eleven_multilingual_v2"},
+  "emphasis": ["nine", "ninety-nine", "ten", "cent", "brain", "round"],
+  "meta": {
+    "title": "Why Prices End in .99 🧠",
+    "description": "$9.99 is not $9. But your brain reads it that way. Here's the trick, and the 1-second habit that beats it.\n\nWhat did a .99 price trick you into? Comment below 👇\n\n#personalfinance #moneytips #shorts #psychology",
+    "tags": ["price psychology", "charm pricing", "why prices end in 99", "spending habits", "consumer psychology", "personal finance", "money tips", "wealth code"],
+    "fb_caption": "$9.99 is not $9. But your brain reads it that way. 🧠 Here's the trick and how to beat it. What did a .99 price trick you into? Comment below 👇\n\nNot financial advice.\n\n#personalfinance #moneytips #psychology #reels"
+  },
+  "scenes": [
+    {
+      "type": "big_number",
+      "say": "Nine ninety-nine is not nine dollars. But your brain thinks it is.",
+      "params": {"value": 9.99, "from": 9.99, "prefix": "$", "decimals": 2, "size": 230, "y": 760,
+                 "label_bottom": "Your brain sees: $9", "label_bottom_at": "@brain"},
+      "overlays": [{"kind": "stamp", "text": "NOT $9", "tone": "bad", "at": "@not", "until": "@brain", "x": 540, "y": 1080}]
+    },
+    {
+      "type": "story_text",
+      "say": "You read prices left to right, and you stop at the first number.",
+      "params": {"lines": [
+        {"text": "You read left to right...", "size": 80},
+        {"text": "and stop at the first digit.", "tone": "accent", "size": 80, "at": "@stop"}
+      ], "y": 520},
+      "character": {"x": 540, "y": 1430, "mood": "neutral", "mood_after": "unsure", "mood_at": "@stop", "scale": 1.1}
+    },
+    {
+      "type": "versus",
+      "say": "So nine ninety-nine feels closer to nine than ten, even though it's one cent away.",
+      "headline": "It feels cheaper",
+      "params": {
+        "left": {"label": "Feels like", "value": "$9", "tone": "good"},
+        "right": {"label": "Actually", "value": "$10", "sub": "minus 1 cent", "tone": "bad"},
+        "left_at": "@closer", "right_at": "@ten", "highlight": "right", "highlight_at": "@cent"
+      }
+    },
+    {
+      "type": "statement",
+      "say": "Do that on every item, and a cart full of cheap things adds up fast.",
+      "params": {
+        "title": "Your cart",
+        "rows": [
+          {"name": "Shampoo", "amount": "$4.99"},
+          {"name": "Snacks", "amount": "$2.99"},
+          {"name": "Socks", "amount": "$9.99"},
+          {"name": "Phone charger", "amount": "$14.99"}
+        ],
+        "total": {"label": "Total", "amount": "$32.96", "at": "@fast", "tone": "bad"}
+      }
+    },
+    {
+      "type": "checklist",
+      "say": "The fix: round every price up in your head. Nine ninety-nine is ten.",
+      "headline": "The fix",
+      "params": {"items": [
+        {"text": "Round every price up", "at": "@round"},
+        {"text": "$9.99 = $10", "at": "@ten"}
+      ]}
+    },
+    {
+      "type": "cta",
+      "say": "What did a ninety-nine price trick you into? Comment below.",
+      "params": {"line1": "What did .99", "line2": "trick you into?", "sub_at": "@comment"}
+    }
+  ]
+}
