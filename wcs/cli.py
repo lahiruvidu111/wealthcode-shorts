@@ -85,6 +85,15 @@ def main(argv=None):
                 secret = secret or getpass.getpass("Client secret (hidden while you paste): ").strip()
                 if not (cid and secret):
                     sys.exit("Client ID and secret are required")
+        cid, secret = cid.strip().strip('"'), secret.strip().strip('"')
+        if not cid.endswith(".apps.googleusercontent.com"):
+            sys.exit("That Client ID doesn't look right - it should end with .apps.googleusercontent.com")
+        if not secret.startswith("GOCSPX-"):
+            sys.exit("That client secret doesn't look right - it should start with GOCSPX- "
+                     "(did the Client ID get pasted into the secret prompt?)")
+        print(f"Using client ID ...{cid[-40:]}")
+        print(f"Using secret    {secret[:7]}...{secret[-4:]}  ({len(secret)} characters)")
+        print("If a secret was created in the last few minutes, Google may need ~5 minutes to activate it.")
         cloud = bool(os.environ.get("CODESPACES") or os.environ.get("CLOUD_SHELL"))
         if args.manual or cloud:
             tok = youtube.manual_auth(cid, secret)
