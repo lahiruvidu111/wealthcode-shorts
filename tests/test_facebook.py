@@ -87,10 +87,26 @@ def test_daily_posts_to_facebook_and_failure_does_not_undo_youtube(tmp_path, mon
     second["scenes"][4], second["scenes"][5] = second["scenes"][5], second["scenes"][4]  # new scene order
     gem = FakeGem([good_draft(), APPROVE, second, APPROVE])
     up = {"video_id": "Y", "url": "u", "publish_at": "2026-11-24T00:00:00Z"}
-    res = daily.run(gem, env=env, now=NOW, _req=fake_youtube(None), render=render,
+    yt = fake_youtube(None)
+
+    def req(method, url, headers=None, data=None, timeout=120):
+        if url.startswith(facebook.GRAPH):  # system-user token -> Page token
+            assert "/123?" in url and "access_token=TOK" in url
+            return 200, {}, b'{"access_token": "PAGETOK", "id": "123"}'
+        return yt(method, url, headers, data, timeout)
+
+    res = daily.run(gem, env=env, now=NOW, _req=req, render=render,
                     upload=lambda outdir, env, unscheduled: up, fb_publish=fb_publish, log=lambda m: None)
-    assert posted[0] == ("123", "TOK", "2026-11-24T00:00:00Z", False)
+    assert posted[0] == ("123", "PAGETOK", "2026-11-24T00:00:00Z", False)
     assert [r["status"] for r in res] == ["ok", "ok"]
     assert res[0]["fb"] == "SCHEDULED" and res[1]["fb_error"].endswith("boom")
     hist = json.load(open(tmp_path / "data" / "history.json"))
     assert hist[0]["fb_video_id"] == "FBV" and hist[1]["fb_video_id"] is None
+
+
+def test_page_token_passthrough_and_error():
+    ok_page = lambda *a, **k: (200, {}, b'{"id": "123"}')  # noqa: E731  a Page token: field not returned
+    assert facebook.page_token("123", "PT", _req=ok_page) == "PT"
+    bad = lambda *a, **k: (400, {}, b'{"error": {"message": "nope", "code": 190}}')  # noqa: E731
+    with pytest.raises(facebook.FacebookError, match="FB_PAGE_TOKEN"):
+        facebook.page_token("123", "X", _req=bad)
