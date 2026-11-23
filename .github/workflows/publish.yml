@@ -1,0 +1,89 @@
+name: Publish Short
+
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: "Spec file, e.g. specs/d07_price_99.json"
+        required: true
+        default: "specs/d07_price_99.json"
+      audio:
+        description: "Voiceover file in the repo (leave empty for a silent test render)"
+        required: false
+        default: ""
+      mode:
+        description: "scheduled = use publish date in the spec; private_test = private, no publish date"
+        required: true
+        default: "private_test"
+        type: choice
+        options: [private_test, scheduled]
+
+concurrency:
+  group: publish-${{ github.event.inputs.spec }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SPEC: ${{ github.event.inputs.spec }}
+      AUDIO: ${{ github.event.inputs.audio }}
+      MODE: ${{ github.event.inputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg and Python packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest -q
+
+      - name: Render video
+        run: |
+          if [ -n "$AUDIO" ]; then
+            python -m wcs render "$SPEC" --audio "$AUDIO" --workers 4
+          else
+            python -m wcs render "$SPEC" --estimate --workers 4
+          fi
+
+      - name: Find output folder
+        id: out
+        run: |
+          ID=$(python -c 'import json,os; print(json.load(open(os.environ["SPEC"]))["id"])')
+          echo "dir=out/$ID" >> "$GITHUB_OUTPUT"
+
+      - name: Upload to YouTube
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
+          OUTDIR: ${{ steps.out.outputs.dir }}
+        run: |
+          if [ "$MODE" = "scheduled" ]; then
+            python -m wcs upload "$OUTDIR"
+          else
+            python -m wcs upload "$OUTDIR" --unscheduled
+          fi
+
+      - name: Keep a copy of the video and reports (90 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-${{ github.run_number }}
+          path: |
+            ${{ steps.out.outputs.dir }}/video.mp4
+            ${{ steps.out.outputs.dir }}/meta.json
+            ${{ steps.out.outputs.dir }}/qa.json
+            ${{ steps.out.outputs.dir }}/sheet.jpg
+            ${{ steps.out.outputs.dir }}/youtube.json
+          if-no-files-found: ignore
+          retention-days: 90
