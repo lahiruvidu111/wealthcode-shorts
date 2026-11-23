@@ -2,7 +2,7 @@
   "id": "d07_price_99",
   "theme": "paper",
   "publish": {"date": "2026-11-25", "time": "05:30", "tz": "Asia/Colombo"},
-  "voice": {"voice_id": "SET_YOUR_VOICE_ID", "model_id": "eleven_multilingual_v2"},
+  "voice": {"google": {"name": "en-US-Chirp3-HD-Charon", "gap": 0.18}},
   "emphasis": ["nine", "ninety-nine", "ten", "cent", "brain", "round"],
   "meta": {
     "title": "Why Prices End in .99 🧠",
