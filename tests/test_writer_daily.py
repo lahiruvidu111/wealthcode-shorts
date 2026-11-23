@@ -204,3 +204,39 @@ def test_gemini_402_tries_next_model_then_explains():
     with pytest.raises(gemini.GeminiError, match="free tier"):
         g.ask("hi")
     assert seen == ["a", "b"]
+
+
+def test_gemini_timeout_retries_once_then_next_model():
+    seen = []
+
+    def post(url, headers, body):
+        m = url.split("/models/")[1].split(":")[0]
+        seen.append(m)
+        if m == "slow":
+            return gemini.NETWORK, {"error": {"message": "network error: TimeoutError"}}
+        return 200, {"candidates": [{"content": {"parts": [{"text": "ok"}]}}]}
+
+    g = gemini.Gemini("K", ["slow", "fast"], _post=post, sleep=lambda s: None, log=lambda m: None)
+    assert g.ask("hi") == "ok" and seen == ["slow", "slow", "fast"]
+
+
+def test_gemini_drops_thinking_field_if_rejected():
+    bodies = []
+
+    def post(url, headers, body):
+        bodies.append(body)
+        if "generationConfig" in body:
+            return 400, {"error": {"message": 'Invalid JSON payload received. Unknown name "thinkingLevel"'}}
+        return 200, {"candidates": [{"content": {"parts": [{"text": "ok"}]}}]}
+
+    g = gemini.Gemini("K", ["m"], _post=post, sleep=lambda s: None, log=lambda m: None)
+    assert g.ask("a") == "ok" and g.ask("b") == "ok"
+    assert len(bodies) == 3 and "generationConfig" not in bodies[2]
+
+
+def test_real_post_turns_timeouts_into_network_status(monkeypatch):
+    def boom(*a, **k):
+        raise TimeoutError("The read operation timed out")
+    monkeypatch.setattr(gemini.urllib.request, "urlopen", boom)
+    status, data = gemini._post("https://x", {}, {})
+    assert status == gemini.NETWORK and "timed out" in data["error"]["message"]
