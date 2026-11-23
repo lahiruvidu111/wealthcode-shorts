@@ -5,7 +5,7 @@ exact words of the voiceover, word-by-word captions, mixed audio, an automatic
 layout check, and the upload metadata (title, description, tags, Facebook caption).
 
 ```
-spec.json ──► timing (ElevenLabs | your mp3 | estimate) ──► scenes ──► QA ──► video.mp4 + meta.json
+spec.json ──► timing (Google TTS | ElevenLabs | your mp3 | estimate) ──► scenes ──► QA ──► video.mp4 + meta.json
 ```
 
 ## Setup
@@ -13,7 +13,7 @@ spec.json ──► timing (ElevenLabs | your mp3 | estimate) ──► scenes �
 ```bash
 pip install -r requirements.txt     # Pillow, pytest
 # ffmpeg + ffprobe must be on PATH
-python -m pytest -q                 # 16 tests
+python -m pytest -q                 # 33 tests
 ```
 
 ## Commands
@@ -21,7 +21,8 @@ python -m pytest -q                 # 16 tests
 ```bash
 python -m wcs check  specs/d07_price_99.json                 # validate + QA + contact sheet, no video
 python -m wcs render specs/d07_price_99.json --estimate      # silent preview
-python -m wcs render specs/d07_price_99.json --audio voice.mp3   # voice you made in ElevenLabs by hand
+python -m wcs render specs/d07_price_99.json --audio voice.mp3   # voice you made by hand
+GOOGLE_TTS_API_KEY=... python -m wcs render specs/d07_price_99.json --google-tts   # Google voice
 ELEVENLABS_API_KEY=... python -m wcs render specs/d07_price_99.json --elevenlabs   # generate the voice
 ```
 
@@ -33,9 +34,14 @@ add `--strict` to stop on those too.
 ### Timing modes
 | mode | how scenes are timed | use |
 |---|---|---|
+| `--google-tts` | each scene synthesized separately (exact scene starts); words aligned inside each scene | production (default in GitHub) |
 | `--elevenlabs` | exact per-character timestamps from the ElevenLabs `with-timestamps` API | production |
 | `--audio file` | pauses in your file matched to the script's punctuation (best-fit alignment) | voices made by hand |
 | `--estimate` | reading-speed estimate | previews |
+
+Google voice settings go in the spec: `"voice": {"google": {"name": "en-US-Chirp3-HD-Charon", "rate": 1.0, "gap": 0.18}}`
+(`rate` optional, `gap` = silence between scenes). Needs an API key restricted to the Cloud
+Text-to-Speech API, stored as the GitHub secret `GOOGLE_TTS_API_KEY`.
 
 The audio alignment was checked against hand-measured timings on three real
 voiceovers (Days 2, 3, 5): every scene start matched within 0.35 s.
@@ -59,7 +65,8 @@ python -m wcs upload out/d07_price_99                # private + publishAt from 
 ```
 
 Every upload first checks the signed-in channel ID equals `YT_CHANNEL_ID` and
-stops if not. In GitHub: **Actions → Publish Short → Run workflow**.
+stops if not. Scheduled uploads also stop if a video with the same title is
+already on the channel, so re-running a workflow never double-posts (`--force` overrides). In GitHub: **Actions → Publish Short → Run workflow**.
 
 ## The spec
 
@@ -71,7 +78,7 @@ when its first word is spoken. Any `*_at` field takes a cue: seconds, `"@word"`,
 {
   "id": "d07_price_99",
   "theme": "paper",
-  "voice": {"voice_id": "YOUR_VOICE_ID", "model_id": "eleven_multilingual_v2"},
+  "voice": {"google": {"name": "en-US-Chirp3-HD-Charon"}},
   "emphasis": ["nine", "ten"],
   "meta": {"title": "...", "description": "...", "tags": ["..."], "fb_caption": "..."},
   "publish": {"date": "2026-11-25", "time": "05:30", "tz": "Asia/Colombo"},
