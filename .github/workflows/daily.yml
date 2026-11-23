@@ -27,6 +27,7 @@ jobs:
     timeout-minutes: 45
     env:
       MODE: ${{ github.event.inputs.mode || 'scheduled' }}
+      PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v4
 
