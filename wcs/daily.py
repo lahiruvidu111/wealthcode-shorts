@@ -109,7 +109,7 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
                 results.append(dict(res, status="skipped", reason="slot already has a scheduled video"))
                 continue
         try:
-            raw, p = writer.write(gem, history + channel_titles, spec_id,
+            raw, p = writer.write(gem, channel_titles + history, spec_id,
                                   publish if mode == "scheduled" else {}, slot_index=k,
                                   log=lambda m, s=res["slot"]: log(f"[{s}] {m}"))
             log(f"[{res['slot']}] script ({p['theme']}):")

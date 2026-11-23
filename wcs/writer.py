@@ -77,7 +77,7 @@ class WriterError(RuntimeError):
 def plan(history, rng=None, slot_index=0):
     """Least-recently-used theme, topic area and hook style (ties broken at random)."""
     rng = rng or random.Random()
-    recent = history[-30:]
+    recent = [h for h in history if h.get("theme") or h.get("hook")][-30:]  # our own videos only
 
     def pick(options, key):
         used = [h.get(key) for h in recent]  # oldest .. newest
