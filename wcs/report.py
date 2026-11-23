@@ -156,8 +156,12 @@ def build(env=None, now=None, _req=None, history=None):
                  f"{v['likes']} | {'autopilot' if v['id'] in auto_ids else 'manual'} |")
     if not week:
         L.append("| - | nothing published | | | | |")
+    if any(v.get("avg_pct") for v in month):  # rank only videos that have retention data
+        month = [v for v in month if v.get("avg_pct")]
+        key = lambda v: v["avg_pct"]  # noqa: E731
+    else:
+        key = lambda v: v["views"]  # noqa: E731
     if month:
-        key = (lambda v: v.get("avg_pct") or 0) if any(v.get("avg_pct") for v in month) else (lambda v: v["views"])
         ranked = sorted(month, key=key, reverse=True)
         L += ["", "## Best and worst (last 30 days)", ""]
         for tag, vs in (("Best", ranked[:3]), ("Weakest", ranked[-3:][::-1] if len(ranked) > 3 else [])):
