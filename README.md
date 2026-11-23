@@ -1,0 +1,100 @@
+# Wealth Code Shorts pipeline
+
+Turns one JSON **spec** into a finished 1080x1920 Short: scenes animated on the
+exact words of the voiceover, word-by-word captions, mixed audio, an automatic
+layout check, and the upload metadata (title, description, tags, Facebook caption).
+
+```
+spec.json ──► timing (ElevenLabs | your mp3 | estimate) ──► scenes ──► QA ──► video.mp4 + meta.json
+```
+
+## Setup
+
+```bash
+pip install -r requirements.txt     # Pillow, pytest
+# ffmpeg + ffprobe must be on PATH
+python -m pytest -q                 # 16 tests
+```
+
+## Commands
+
+```bash
+python -m wcs check  specs/d07_price_99.json                 # validate + QA + contact sheet, no video
+python -m wcs render specs/d07_price_99.json --estimate      # silent preview
+python -m wcs render specs/d07_price_99.json --audio voice.mp3   # voice you made in ElevenLabs by hand
+ELEVENLABS_API_KEY=... python -m wcs render specs/d07_price_99.json --elevenlabs   # generate the voice
+```
+
+Output goes to `out/<spec id>/`: `video.mp4`, `meta.json`, `timeline.json`,
+`qa.json`, `sheet.jpg`. Rendering stops if QA finds an **error** (text off the
+frame). Warnings (text under the Shorts UI, overlapping text) are listed;
+add `--strict` to stop on those too.
+
+### Timing modes
+| mode | how scenes are timed | use |
+|---|---|---|
+| `--elevenlabs` | exact per-character timestamps from the ElevenLabs `with-timestamps` API | production |
+| `--audio file` | pauses in your file matched to the script's punctuation (best-fit alignment) | voices made by hand |
+| `--estimate` | reading-speed estimate | previews |
+
+The audio alignment was checked against hand-measured timings on three real
+voiceovers (Days 2, 3, 5): every scene start matched within 0.35 s.
+
+## The spec
+
+The narration is the scenes' `say` texts joined with spaces. Each scene starts
+when its first word is spoken. Any `*_at` field takes a cue: seconds, `"@word"`,
+`"@word#2"` (2nd time it is said), `"start"` or `"end"`.
+
+```json
+{
+  "id": "d07_price_99",
+  "theme": "paper",
+  "voice": {"voice_id": "YOUR_VOICE_ID", "model_id": "eleven_multilingual_v2"},
+  "emphasis": ["nine", "ten"],
+  "meta": {"title": "...", "description": "...", "tags": ["..."], "fb_caption": "..."},
+  "publish": {"date": "2026-11-25", "time": "05:30", "tz": "Asia/Colombo"},
+  "scenes": [
+    {"type": "big_number", "say": "Nine ninety-nine is not nine dollars.",
+     "params": {"value": 9.99, "prefix": "$", "decimals": 2},
+     "overlays": [{"kind": "stamp", "text": "NOT $9", "tone": "bad", "at": "@not"}]}
+  ]
+}
+```
+
+Every scene also accepts `headline`, `tag` (pill above the headline),
+`overlays` (stamp / badge / callout on cue), `character`
+(`{"x","y","scale","mood","pose","mood_after","mood_at"}`) and `brand` (false hides
+the channel name; the first scene hides it by default so the hook is clean).
+
+### Scene types
+| type | what it shows | key params |
+|---|---|---|
+| `story_text` | big lines appearing on cue | `lines[{text, at, tone, size}]` |
+| `big_number` | number counting up | `value, from, prefix, suffix, decimals, count_at, label_top, label_bottom` |
+| `versus` | two cards + verdict | `left/right{label,value,sub,tone}, highlight, highlight_at, verdict` |
+| `checklist` | items ticking on cue | `items[{text, at}], style` |
+| `line_chart` | linear vs compound growth, drawn to scale | `years, series[{label,tone,kind,monthly,rate}], note` |
+| `bar_chart` | bars + threshold line | `bars[{label,value}], highlight, threshold{value,label,at}` |
+| `statement` | bank statement / receipt | `rows[{name,amount}], highlight, highlight_at, total` |
+| `tile_grid` | months/years lighting up + counter | `count, cols, labels, tile_text, per_tile, counter, total` |
+| `progress` | cart / goal bar | `from, to, target, change_at, need_fmt, done_text` |
+| `flow` | coins moving A → B + counter | `from{label,icon}, to{label,icon}, counter` |
+| `phone_feed` | posts filling a phone | `posts, kind, counter_fmt, side_text` |
+| `talk` | big character with speech/thought bubble | `bubble, bubble_at, mood, mood_after, pose, thought` |
+| `cta` | closing question + arrow | `line1, line2, sub, sub_at` |
+
+Icons for `flow`: bank, wallet, card, person, store, piggy.
+Themes: `navy_gold`, `paper`, `mint`, `alert`, `dusk`. Tones: accent, good, bad, neutral, blue.
+
+## Writing for retention (what this format is built for)
+* 20–35 seconds, 60–90 words, one story, payoff at the end.
+* The first frame already shows the most striking visual. No greeting, no logo.
+* Rotate themes and scene types so videos don't look templated.
+* Educational framing, never personal advice; the description gets
+  "Not financial advice" added automatically.
+
+## Roadmap
+1. ✅ Engine: spec → timed, captioned, QA'd video (this step)
+2. Upload: YouTube Data API (`publishAt` scheduling) + Facebook Reels API
+3. Scheduler: GitHub Actions daily run + weekly analytics → topic picking
