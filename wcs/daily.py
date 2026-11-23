@@ -15,7 +15,7 @@ import json
 import os
 from zoneinfo import ZoneInfo
 
-from . import writer, youtube
+from . import facebook, writer, youtube
 
 HISTORY = os.path.join("data", "history.json")
 GAP = dt.timedelta(minutes=90)
@@ -87,7 +87,7 @@ def render_spec(raw, out_root="out", workers=4, log=print):
 
 def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="scheduled",
         history_path=HISTORY, out_root="out", env=None, now=None, _req=None,
-        render=render_spec, upload=youtube.publish_dir, log=print):
+        render=render_spec, upload=youtube.publish_dir, fb_publish=facebook.publish_reel, log=print):
     env = os.environ if env is None else env
     _req = _req or youtube._request
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -135,6 +135,19 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
             outdir = render(raw, out_root, log=log)
             up = upload(outdir, env=env, unscheduled=(mode != "scheduled"))
             log(f"[{res['slot']}] uploaded {up.get('url')} publish_at={up.get('publish_at')}")
+            fb, fb_error = None, None
+            if facebook.enabled(env):
+                try:
+                    pid, ptok = facebook.env_creds(env)
+                    with open(os.path.join(outdir, "meta.json"), encoding="utf-8") as f:
+                        meta = json.load(f)
+                    fb = fb_publish(os.path.join(outdir, "video.mp4"), meta, pid, ptok,
+                                    publish_at=up.get("publish_at") if mode == "scheduled" else None,
+                                    draft=(mode != "scheduled"))
+                    log(f"[{res['slot']}] Facebook Reel {fb['video_id']}: {fb['state']}")
+                except Exception as e:  # YouTube is already done; report and carry on
+                    fb_error = f"{type(e).__name__}: {e}"
+                    log(f"[{res['slot']}] Facebook FAILED: {fb_error}")
             if mode == "scheduled":
                 os.makedirs(os.path.join("specs", "auto"), exist_ok=True)
                 with open(os.path.join("specs", "auto", f"{spec_id}.json"), "w", encoding="utf-8") as f:
@@ -144,10 +157,12 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
                     "topic": raw["meta"].get("topic", ""), "theme": p["theme"], "category": p["category"],
                     "hook": p["hook"], "scene_types": [s["type"] for s in raw["scenes"]],
                     "video_id": up.get("video_id"), "publish_at": up.get("publish_at"),
+                    "fb_video_id": (fb or {}).get("video_id"),
                 })
                 save_history(history, history_path)
                 taken.append(pub)
-            results.append(dict(res, status="ok", title=raw["meta"]["title"], url=up.get("url")))
+            results.append(dict(res, status="ok", title=raw["meta"]["title"], url=up.get("url"),
+                                fb=(fb or {}).get("state"), fb_error=fb_error))
         except Exception as e:  # one bad slot must not stop the other
             log(f"[{res['slot']}] FAILED: {type(e).__name__}: {e}")
             results.append(dict(res, status="failed", reason=f"{type(e).__name__}: {e}"))

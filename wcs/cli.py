@@ -129,9 +129,11 @@ def main(argv=None):
             with open(summary, "a", encoding="utf-8") as f:
                 f.write("| slot | status | title / reason |\n|---|---|---|\n")
                 for r in res:
+                    fbs = f" - Facebook: {r['fb']}" if r.get("fb") else ""
+                    fbs += f" - Facebook FAILED: {r['fb_error']}" if r.get("fb_error") else ""
                     f.write(f"| {r['slot']} | {r['status']} | {r.get('title') or r.get('reason', '')} "
-                            f"{r.get('url', '')} |\n")
-        return 1 if any(r["status"] == "failed" for r in res) else 0
+                            f"{r.get('url', '')}{fbs} |\n")
+        return 1 if any(r["status"] == "failed" or r.get("fb_error") for r in res) else 0
 
     if args.cmd == "auth-youtube":
         from . import youtube

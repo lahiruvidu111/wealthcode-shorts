@@ -77,7 +77,7 @@ def _render_range(args):
     tmp = path + ".tmp.mp4"
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
-                          "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), tmp], stdin=subprocess.PIPE)
+                          "-crf", "18", "-g", "60", "-keyint_min", "60", "-sc_threshold", "0", "-pix_fmt", "yuv420p", "-r", str(FPS), tmp], stdin=subprocess.PIPE)
     try:
         for f in range(f0, f1):
             p.stdin.write(comp.frame(f / FPS, idx).tobytes())
@@ -113,7 +113,7 @@ def render_video(spec, timeline, out_mp4, audio=None, workers=2, loudness=-14):
     else:
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", joined, "-f", "lavfi", "-i",
                "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a"]
-    cmd += ["-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{dur:.3f}",
+    cmd += ["-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-t", f"{dur:.3f}",
             "-movflags", "+faststart", tmp_out]
     subprocess.run(cmd, check=True)
     os.replace(tmp_out, out_mp4)
