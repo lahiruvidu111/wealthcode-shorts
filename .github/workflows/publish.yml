@@ -23,6 +23,11 @@ on:
         default: "private_test"
         type: choice
         options: [private_test, scheduled]
+      force:
+        description: "Upload even if a video with the same title is already on the channel"
+        required: false
+        default: false
+        type: boolean
 
 concurrency:
   group: publish-${{ github.event.inputs.spec }}
@@ -37,6 +42,7 @@ jobs:
       AUDIO: ${{ github.event.inputs.audio }}
       VOICE: ${{ github.event.inputs.voice }}
       MODE: ${{ github.event.inputs.mode }}
+      FORCE: ${{ github.event.inputs.force }}
     steps:
       - uses: actions/checkout@v4
 
@@ -80,7 +86,11 @@ jobs:
           OUTDIR: ${{ steps.out.outputs.dir }}
         run: |
           if [ "$MODE" = "scheduled" ]; then
-            python -m wcs upload "$OUTDIR"
+            if [ "$FORCE" = "true" ]; then
+              python -m wcs upload "$OUTDIR" --force
+            else
+              python -m wcs upload "$OUTDIR"
+            fi
           else
             python -m wcs upload "$OUTDIR" --unscheduled
           fi
