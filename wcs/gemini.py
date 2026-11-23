@@ -80,10 +80,31 @@ class Gemini:
             body["generationConfig"] = {"thinkingConfig": {"thinkingLevel": "low"}}
         return body
 
-    def ask(self, prompt: str, retries: int = 3) -> str:
-        headers = {"x-goog-api-key": self.key, "Content-Type": "application/json"}
+    def ask(self, prompt: str, retries: int = 3, rounds: int = 3, round_wait: int = 90) -> str:
+        """Try each model in turn. If every model is only busy (503/429/timeout), wait and go round
+        again (up to `rounds` times) - free-tier demand spikes usually pass within minutes."""
         last = None
-        for model in self.models:
+        for rnd in range(rounds):
+            if rnd:
+                wait = round_wait * rnd
+                self._log(f"  all Gemini models busy - waiting {wait}s before round {rnd + 1}/{rounds}")
+                self._sleep(wait)
+            text, last, busy = self._one_round(prompt, retries)
+            if text is not None:
+                return text
+            if not busy:
+                break
+        hint = ""
+        if last and "HTTP 402" in last:
+            hint = (" (the key's project is on prepaid billing with no credits: add credits in AI Studio > Billing,"
+                    " or remove billing from that project to use the free tier)")
+        raise GeminiError(f"Gemini failed - {last}{hint}")
+
+    def _one_round(self, prompt, retries):
+        """-> (text or None, last error, True if every failure was a temporary 'busy' one)."""
+        headers = {"x-goog-api-key": self.key, "Content-Type": "application/json"}
+        last, busy = None, True
+        for model in list(self.models):
             attempt = 0
             while True:
                 t0 = self._clock()
@@ -101,7 +122,7 @@ class Gemini:
                         self.models.remove(model)
                         self.models.insert(0, model)
                     self._log(f"  gemini {model}: {secs:.0f}s, {tin} in / {tout} out tokens")
-                    return response_text(data)
+                    return response_text(data), last, busy
                 msg = (data.get("error") or {}).get("message", str(data))[:300]
                 last = f"{model}: HTTP {status}: {msg}"
                 self._log(f"  gemini {model}: HTTP {status} after {secs:.0f}s - {msg[:120]}")
@@ -109,25 +130,25 @@ class Gemini:
                     self.thinking = False  # this API version doesn't take the field; resend without it
                     continue
                 if status in (402, 404):
+                    busy = False
                     break  # not available / not covered by this tier -> next model
                 if status == NETWORK:
                     if attempt < 1:
                         attempt += 1
                         continue
                     break  # slow or unreachable twice -> next model
-                if status in (429, 500, 502, 503, 504) and attempt < retries:
-                    attempt += 1
-                    self._sleep(5 * attempt)
-                    continue
+                if status in (429, 500, 502, 503, 504):
+                    if attempt < retries:
+                        attempt += 1
+                        self._sleep(5 * attempt)
+                        continue
+                    break
                 if status in (400, 401, 403):
                     hint = ""
                     if status == 403:
                         hint = (" (enable the 'Generative Language API' in the Google Cloud project and allow it"
                                 " on the API key)")
                     raise GeminiError(f"Gemini refused the request - {last}{hint}")
+                busy = False
                 break
-        hint = ""
-        if last and "HTTP 402" in last:
-            hint = (" (the key's project is on prepaid billing with no credits: add credits in AI Studio > Billing,"
-                    " or remove billing from that project to use the free tier)")
-        raise GeminiError(f"Gemini failed - {last}{hint}")
+        return None, last, busy
