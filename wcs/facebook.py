@@ -119,6 +119,22 @@ def check_page(page_id, token, _req=None):
     return data.get("name")
 
 
+def page_token(page_id, token, _req=None):
+    """Return a Page access token for page_id.
+
+    FB_PAGE_TOKEN may be a Page token, or a (never-expiring) Business Manager *system user* token -
+    then the Page token is fetched from it on every run, so nothing ever needs renewing."""
+    _req = _req or youtube._request
+    q = urllib.parse.urlencode({"fields": "access_token", "access_token": token})
+    status, _, body = _req("GET", f"{GRAPH}/{VERSION}/{page_id}?{q}", {})
+    data = youtube._json(body)
+    if status == 200 and data.get("access_token"):
+        return data["access_token"]
+    if status == 200:
+        return token  # already a Page token (the field isn't returned for those)
+    raise FacebookError(f"FB_PAGE_TOKEN can't access page {page_id}: {_err(data)}")
+
+
 def enabled(env):
     return bool(env.get("FB_PAGE_ID") and env.get("FB_PAGE_TOKEN"))
 

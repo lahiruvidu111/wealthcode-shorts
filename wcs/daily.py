@@ -139,6 +139,7 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
             if facebook.enabled(env):
                 try:
                     pid, ptok = facebook.env_creds(env)
+                    ptok = facebook.page_token(pid, ptok, _req)
                     with open(os.path.join(outdir, "meta.json"), encoding="utf-8") as f:
                         meta = json.load(f)
                     fb = fb_publish(os.path.join(outdir, "video.mp4"), meta, pid, ptok,
