@@ -19,6 +19,7 @@ from . import writer, youtube
 
 HISTORY = os.path.join("data", "history.json")
 GAP = dt.timedelta(minutes=90)
+MAX_SECONDS = 58.5  # Shorts: stay under a minute including the closing hold
 CREDS = ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "YT_CHANNEL_ID")
 
 
@@ -50,6 +51,13 @@ def render_spec(raw, out_root="out", workers=4, log=print):
         json.dump(raw, f, indent=1, ensure_ascii=False)
     mp3 = os.path.join(outdir, "voice.mp3")
     tl = tts_google.google_tts(sp, key, mp3)
+    if tl.duration > MAX_SECONDS:  # a bit long: speak slightly faster instead of failing the slot
+        g = sp.voice.setdefault("google", {})
+        rate = round(min(1.2, float(g.get("rate") or 1.0) * tl.duration / (MAX_SECONDS - 2)), 2)
+        log(f"{sp.id}: {tl.duration:.1f}s is over {MAX_SECONDS}s - re-voicing at speed {rate}")
+        g["rate"] = rate
+        raw.setdefault("voice", {}).setdefault("google", {})["rate"] = rate
+        tl = tts_google.google_tts(sp, key, mp3)
     with open(os.path.join(outdir, "timeline.json"), "w") as f:
         json.dump(tl.to_json(), f, indent=1)
     comp = Composer(sp, tl)
@@ -62,8 +70,8 @@ def render_spec(raw, out_root="out", workers=4, log=print):
     errs = [i for i in issues if i["level"] == "error"]
     if errs:
         raise RuntimeError(f"layout errors with the real voice timing: {errs[:3]}")
-    if not 12 <= tl.duration <= 59:
-        raise RuntimeError(f"video would be {tl.duration:.1f}s long; expected 20-35s")
+    if not 20 <= tl.duration <= MAX_SECONDS + 0.5:
+        raise RuntimeError(f"video would be {tl.duration:.1f}s long; expected 35-{MAX_SECONDS}s")
     render_video(sp, tl, os.path.join(outdir, "video.mp4"), audio=mp3, workers=workers)
     log(f"rendered {sp.id}: {tl.duration:.1f}s, QA warnings {len(issues)}")
     return outdir

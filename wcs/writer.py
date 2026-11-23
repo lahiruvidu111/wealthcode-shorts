@@ -121,8 +121,17 @@ Write ONE new Short.
 {past}
 
 SCRIPT RULES
-- 60-90 words total, 4-6 scenes, 20-35 seconds spoken. One story, one idea, payoff near the end.
-- Scene 1 "say" is the hook: max 12 words, states the surprising thing immediately. No greeting, no channel name.
+- 110-140 words total, 7-9 scenes, about 45-55 seconds spoken. One story, one idea, fully explained.
+- Follow this arc (one or two scenes per beat), so the explanation is never rushed or cut short:
+  1. HOOK (scene 1): max 12 words, states the surprising thing immediately. No greeting, no channel name.
+  2. SETUP: the everyday situation the viewer recognises.
+  3. HOW IT WORKS: explain the WHY step by step - the mechanism, not just the claim.
+  4. THE NUMBERS: one concrete worked example with simple maths the viewer can check.
+  5. THE TWIST/COST: what it adds up to over a month, a year or ten years.
+  6. THE FIX: one simple, practical habit (educational, not personal advice).
+  7. TAKEAWAY: one memorable sentence that sums it up.
+  8. CTA (last scene): a question that invites comments.
+- Each scene's narration should be 12-22 words: give every idea room to land.
 - Plain spoken English, short sentences. Numbers must be correct; show simple maths so a viewer can check it.
 - Use round, realistic example numbers in US dollars and say they are examples where it matters.
 - Educational only: explain how money works. Never tell the viewer to buy/sell a specific stock, coin or product,
@@ -136,7 +145,8 @@ topic (short), title (<= 60 chars, curiosity, max 1 emoji), description (2-3 sen
 3-4 hashtags incl. #shorts), tags (6-10 short tags), fb_caption, emphasis (3-6 key words from the narration),
 scenes (list of {{type, say, headline?, tag?, params, overlays?, character?}}).
 
-EXAMPLE of the format (a past video - do not copy its topic):
+EXAMPLE of the JSON format only (an older, SHORTER video - yours must be longer and follow the arc above;
+do not copy its topic):
 {_example()}
 """
     if feedback:
@@ -158,6 +168,8 @@ Check:
 2. Educational framing only: no personal advice, no named stock/coin/product to buy, no promised returns.
 3. Scene 1 hooks in the first 2 seconds; the story flows and pays off; ends with a comment question.
 4. What's on screen matches what's said in that scene.
+5. The explanation is complete: the WHY is explained step by step with a worked example, a fix, and a clear
+   takeaway before the question - nothing feels rushed or cut off.
 
 Reply with only JSON: {{"approve": true|false, "hook_score": 1-10, "issues": ["specific problem and fix", ...]}}
 Approve only if there are no factual errors or advice problems and hook_score >= 7."""
@@ -207,7 +219,8 @@ def to_spec(draft, p, spec_id, publish=None, voice=None):
     return {
         "id": spec_id,
         "theme": p["theme"],
-        "voice": voice or {"google": {"name": "en-US-Chirp3-HD-Charon", "gap": 0.18}},
+        "voice": voice or {"google": {"name": "en-US-Chirp3-HD-Charon", "gap": 0.25}},
+        "tail": 1.6,  # hold the closing question on screen after the last word
         "emphasis": draft.get("emphasis") or [],
         "publish": publish or {},
         "meta": {"title": draft.get("title", ""), "description": draft.get("description", ""),
@@ -227,10 +240,10 @@ def check(raw_spec, history, layout=True):
     m = raw_spec["meta"]
     title = (m.get("title") or "").strip()
     n_words = len(_words(sp.full_script))
-    if not 55 <= n_words <= 95:
-        issues.append(f"narration has {n_words} words; it must be 60-90")
-    if not 4 <= len(sp.scenes) <= 7:
-        issues.append(f"{len(sp.scenes)} scenes; use 4-6")
+    if not 100 <= n_words <= 150:
+        issues.append(f"narration has {n_words} words; it must be 110-140 (explain fully, but stay under a minute)")
+    if not 6 <= len(sp.scenes) <= 10:
+        issues.append(f"{len(sp.scenes)} scenes; use 7-9 following the arc")
     if len(_words(sp.scenes[0].say)) > 14:
         issues.append("scene 1 hook is too long; max 12 words")
     if sp.scenes[0].type == "cta":
