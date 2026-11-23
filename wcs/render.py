@@ -89,7 +89,7 @@ def _render_range(args):
     return path
 
 
-def render_video(spec, timeline, out_mp4, audio=None, workers=2, loudness=-14):
+def render_video(spec, timeline, out_mp4, audio=None, workers=2, loudness=-14, bed=None):
     comp = Composer(spec, timeline)
     work = tempfile.mkdtemp(prefix="wcs_")
     jobs = [(i, f0, f1, os.path.join(work, f"s{i:02d}.mp4")) for i, f0, f1 in comp.frame_ranges() if f1 > f0]
@@ -105,14 +105,20 @@ def render_video(spec, timeline, out_mp4, audio=None, workers=2, loudness=-14):
                     joined], check=True)
     dur = timeline.duration
     tmp_out = out_mp4 + ".tmp.mp4"
-    if audio:
-        af = (f"[1:a]highpass=f=70,loudnorm=I={loudness}:TP=-1.5:LRA=11,apad=whole_dur={dur:.3f},"
-              f"afade=t=out:st={max(0, dur - 0.4):.3f}:d=0.4,aresample=48000[a]")
-        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", joined, "-i", audio, "-filter_complex", af,
-               "-map", "0:v", "-map", "[a]"]
+    tail = (f"apad=whole_dur={dur:.3f},afade=t=out:st={max(0, dur - 0.4):.3f}:d=0.4,"
+            f"aresample=48000,aformat=channel_layouts=stereo")
+    voice = f"highpass=f=70,loudnorm=I={loudness}:TP=-1.5:LRA=11,{tail}"
+    base = ["ffmpeg", "-y", "-loglevel", "error", "-i", joined]
+    if audio and bed:  # voice + music/effects bed (already ducked under the words)
+        af = (f"[1:a]{voice}[v];[2:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur={dur:.3f}[b];"
+              f"[v][b]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95:level=disabled[a]")
+        cmd = base + ["-i", audio, "-i", bed, "-filter_complex", af, "-map", "0:v", "-map", "[a]"]
+    elif audio:
+        cmd = base + ["-i", audio, "-filter_complex", f"[1:a]{voice}[a]", "-map", "0:v", "-map", "[a]"]
+    elif bed:
+        cmd = base + ["-i", bed, "-filter_complex", f"[1:a]{tail}[a]", "-map", "0:v", "-map", "[a]"]
     else:
-        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", joined, "-f", "lavfi", "-i",
-               "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a"]
+        cmd = base + ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a"]
     cmd += ["-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-t", f"{dur:.3f}",
             "-movflags", "+faststart", tmp_out]
     subprocess.run(cmd, check=True)

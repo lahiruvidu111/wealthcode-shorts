@@ -69,6 +69,7 @@ def main(argv=None):
         p.add_argument("--out", default="out")
         p.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2)))
         p.add_argument("--strict", action="store_true", help="exit non-zero on QA warnings too")
+        p.add_argument("--no-music", action="store_true", help="voice only: no background music / sound effects")
     pa = sub.add_parser("auth-youtube", help="one-time Google sign-in; prints the refresh token")
     pa.add_argument("client_json", nargs="?", default=None,
                     help="OAuth client JSON from Google Cloud (or set YT_CLIENT_ID / YT_CLIENT_SECRET)")
@@ -212,6 +213,10 @@ def main(argv=None):
             sys.exit("QA errors found - fix the spec before rendering (see qa.json / sheet.jpg)")
         if args.strict and warns:
             sys.exit("QA warnings found and --strict is set")
-        out = render_video(sp, tl, os.path.join(outdir, "video.mp4"), audio=audio, workers=args.workers)
+        bed = None
+        if not args.no_music and audio:
+            from . import audio as audiomod
+            bed = audiomod.build_bed(sp, tl, os.path.join(outdir, "bed.wav"))
+        out = render_video(sp, tl, os.path.join(outdir, "video.mp4"), audio=audio, workers=args.workers, bed=bed)
         print(f"rendered {out} in {time.time() - t0:.0f}s")
     return 0

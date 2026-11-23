@@ -80,7 +80,11 @@ def render_spec(raw, out_root="out", workers=4, log=print):
         raise RuntimeError(f"layout errors with the real voice timing: {errs[:3]}")
     if not 20 <= tl.duration <= MAX_SECONDS + 0.5:
         raise RuntimeError(f"video would be {tl.duration:.1f}s long; expected 35-{MAX_SECONDS}s")
-    render_video(sp, tl, os.path.join(outdir, "video.mp4"), audio=mp3, workers=workers)
+    bed = None
+    if raw.get("music", True) is not False:
+        from . import audio as audiomod
+        bed = audiomod.build_bed(sp, tl, os.path.join(outdir, "bed.wav"))
+    render_video(sp, tl, os.path.join(outdir, "video.mp4"), audio=mp3, workers=workers, bed=bed)
     log(f"rendered {sp.id}: {tl.duration:.1f}s, QA warnings {len(issues)}")
     return outdir
 
