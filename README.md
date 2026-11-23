@@ -13,7 +13,7 @@ spec.json ──► timing (Google TTS | ElevenLabs | your mp3 | estimate) ─�
 ```bash
 pip install -r requirements.txt     # Pillow, pytest
 # ffmpeg + ffprobe must be on PATH
-python -m pytest -q                 # 46 tests
+python -m pytest -q                 # 54 tests
 ```
 
 ## Commands
@@ -70,8 +70,9 @@ already on the channel, so re-running a workflow never double-posts (`--force` o
 
 ## Autopilot (daily, no manual work)
 
-`.github/workflows/daily.yml` runs every day at 13:07 UTC (18:37 Sri Lanka) and
-schedules the **next day's** Shorts at 05:30 and 22:30 Sri Lanka time:
+`.github/workflows/daily.yml` runs every day at 08:17 UTC (13:47 Sri Lanka) and
+schedules the **next day's** Shorts at 05:30 and 22:30 Sri Lanka time. A second
+run at 16:17 UTC (21:47 Sri Lanka) fills any slot the first run couldn't:
 
 1. **Plan**: code rotates theme, topic area and hook style (least recently used),
    so videos don't look templated.
