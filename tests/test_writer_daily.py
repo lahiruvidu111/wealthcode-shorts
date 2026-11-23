@@ -1,0 +1,193 @@
+import copy
+import datetime as dt
+import json
+import os
+import random
+
+import pytest
+
+from wcs import daily, gemini, writer, youtube
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+D07 = json.load(open(os.path.join(ROOT, "specs", "d07_price_99.json"), encoding="utf-8"))
+
+
+def good_draft(title="The Coffee Math Nobody Does", topic="daily coffee cost"):
+    d = {k: copy.deepcopy(D07["meta"][k]) for k in ("description", "tags", "fb_caption")}
+    d.update(title=title, topic=topic, emphasis=["nine"], scenes=copy.deepcopy(D07["scenes"]))
+    return d
+
+
+class FakeGem:
+    """Returns queued answers; records prompts."""
+
+    def __init__(self, answers):
+        self.answers = list(answers)
+        self.prompts = []
+        self.usage = {"calls": 0, "input": 0, "output": 0}
+        self.model_used = "fake"
+
+    def ask(self, prompt):
+        self.prompts.append(prompt)
+        self.usage["calls"] += 1
+        a = self.answers.pop(0)
+        return a if isinstance(a, str) else json.dumps(a)
+
+
+APPROVE = {"approve": True, "hook_score": 8, "issues": []}
+
+
+# ---------------------------------------------------------------- writer
+def test_plan_rotates_least_recently_used():
+    hist = [{"theme": "paper", "category": writer.CATEGORIES[0], "hook": writer.HOOKS[0]}]
+    for seed in range(20):
+        p = writer.plan(hist, random.Random(seed))
+        assert p["theme"] != "paper" and p["category"] != writer.CATEGORIES[0] and p["hook"] != writer.HOOKS[0]
+
+
+def test_write_retries_with_feedback_then_passes():
+    bad = good_draft()
+    bad["scenes"] = bad["scenes"][:-1]  # no cta at the end
+    gem = FakeGem([bad, "```json\n" + json.dumps(good_draft()) + "\n```", APPROVE])
+    raw, p = writer.write(gem, [], "auto_x", {"date": "2026-11-26", "time": "05:30", "tz": "Asia/Colombo"},
+                          rng=random.Random(0), log=lambda m: None)
+    assert raw["meta"]["title"] == "The Coffee Math Nobody Does"
+    assert raw["theme"] == p["theme"] and raw["publish"]["time"] == "05:30"
+    assert "last scene must be type cta" in gem.prompts[1]  # problems were sent back
+    assert gem.usage["calls"] == 3
+
+
+def test_editor_rejection_forces_rewrite():
+    gem = FakeGem([good_draft(), {"approve": False, "hook_score": 9, "issues": ["$32.96 total is wrong"]},
+                   good_draft(), APPROVE])
+    writer.write(gem, [], "auto_x", rng=random.Random(0), log=lambda m: None)
+    assert "$32.96 total is wrong" in gem.prompts[2]
+
+
+def test_weak_hook_is_rejected():
+    issues = writer.review(FakeGem([{"approve": True, "hook_score": 5, "issues": []}]),
+                           writer.to_spec(good_draft(), writer.plan([]), "x"))
+    assert issues and "hook scored 5" in issues[-1]
+
+
+def test_gives_up_and_publishes_nothing():
+    gem = FakeGem(["not json"] * 3)
+    with pytest.raises(writer.WriterError):
+        writer.write(gem, [], "auto_x", attempts=3, log=lambda m: None)
+
+
+def test_checks_catch_repeats_banned_words_and_bad_cues():
+    p = writer.plan([])
+    raw = writer.to_spec(good_draft(), p, "x")
+    assert writer.check(raw, []) == []
+    assert any("too similar" in i for i in writer.check(raw, [{"title": "the coffee math nobody does!"}]))
+    d = good_draft()
+    d["scenes"][1]["say"] += " This is guaranteed."
+    assert any("guaranteed" in i for i in writer.check(writer.to_spec(d, p, "x"), [], layout=False))
+    d = good_draft()
+    d["scenes"][2]["params"]["highlight_at"] = "@banana"
+    assert any("@banana" in i for i in writer.check(writer.to_spec(d, p, "x"), [], layout=False))
+
+
+def test_layout_problems_are_reported():
+    d = good_draft()
+    d["scenes"][1]["params"]["lines"][0]["text"] = "W" * 60
+    d["scenes"][1]["params"]["lines"][0]["size"] = 120
+    issues = writer.check(writer.to_spec(d, writer.plan([]), "x"), [])
+    assert any(i.startswith("layout:") for i in issues)
+
+
+# ---------------------------------------------------------------- gemini client
+def test_gemini_falls_back_to_next_model_and_skips_thoughts():
+    calls = []
+
+    def post(url, headers, body):
+        calls.append(url)
+        assert headers["x-goog-api-key"] == "K"
+        if "model-a" in url:
+            return 404, {"error": {"message": "not found"}}
+        return 200, {"candidates": [{"content": {"parts": [{"text": "thinking...", "thought": True},
+                                                           {"text": '{"ok": 1}'}]}}],
+                     "usageMetadata": {"promptTokenCount": 10, "candidatesTokenCount": 5, "thoughtsTokenCount": 7}}
+
+    g = gemini.Gemini("K", ["model-a", "model-b"], _post=post, sleep=lambda s: None)
+    assert g.ask("hi") == '{"ok": 1}'
+    assert g.model_used == "model-b" and g.usage == {"input": 10, "output": 12, "calls": 1}
+
+
+def test_gemini_permission_error_has_hint():
+    g = gemini.Gemini("K", ["m"], _post=lambda *a: (403, {"error": {"message": "denied"}}), sleep=lambda s: None)
+    with pytest.raises(gemini.GeminiError, match="Generative Language API"):
+        g.ask("hi")
+
+
+# ---------------------------------------------------------------- daily run
+NOW = dt.datetime(2026, 11, 23, 13, 0, tzinfo=dt.timezone.utc)  # 18:30 in Colombo
+ENV = {"YT_CLIENT_ID": "c", "YT_CLIENT_SECRET": "s", "YT_REFRESH_TOKEN": "r", "YT_CHANNEL_ID": "UCok"}
+
+
+def fake_youtube(scheduled):
+    def req(method, url, headers=None, data=None, timeout=120):
+        if url == youtube.TOKEN_URL:
+            return 200, {}, b'{"access_token": "AT"}'
+        if "/channels" in url:
+            return 200, {}, json.dumps({"items": [{"id": "UCok", "snippet": {"title": "The Wealth Code"}}]}).encode()
+        if "/playlistItems" in url:
+            return 200, {}, json.dumps({"items": [{"snippet": {"title": "Why Prices End in .99",
+                                                               "resourceId": {"videoId": "V1"}}}]}).encode()
+        if "/videos?part=status" in url:
+            return 200, {}, json.dumps({"items": [{"id": "V1", "status": {"publishAt": scheduled}}]}).encode()
+        raise AssertionError(url)
+    return req
+
+
+def test_daily_skips_taken_slot_and_records_history(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    uploads = []
+
+    def fake_render(raw, out_root, log=print):
+        return str(tmp_path / raw["id"])
+
+    def fake_upload(outdir, env, unscheduled):
+        uploads.append((outdir, unscheduled))
+        return {"video_id": "NEW", "url": "https://youtube.com/shorts/NEW", "publish_at": "2026-11-24T17:00:00Z"}
+
+    gem = FakeGem([good_draft(), APPROVE])
+    # 05:30 Colombo on Nov 24 = 00:00Z: already taken by a hand-made video
+    res = daily.run(gem, env=ENV, now=NOW, _req=fake_youtube("2026-11-24T00:00:00Z"),
+                    render=fake_render, upload=fake_upload, log=lambda m: None)
+    assert [r["status"] for r in res] == ["skipped", "ok"]
+    assert uploads == [(str(tmp_path / "auto_20261124_2230"), False)]
+    hist = json.load(open(tmp_path / "data" / "history.json"))
+    assert hist[0]["title"] == "The Coffee Math Nobody Does" and hist[0]["video_id"] == "NEW"
+    assert os.path.exists(tmp_path / "specs" / "auto" / "auto_20261124_2230.json")
+    # the channel's existing titles were given to the writer to avoid repeats
+    assert "Why Prices End in .99" in gem.prompts[0]
+
+
+def test_daily_test_mode_is_private_and_records_nothing(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    ups = []
+    gem = FakeGem([good_draft(), APPROVE])
+    res = daily.run(gem, mode="test", env=ENV, now=NOW, _req=fake_youtube(None),
+                    render=lambda raw, out_root, log=print: "out/x",
+                    upload=lambda outdir, env, unscheduled: ups.append(unscheduled) or {"url": "u"},
+                    log=lambda m: None)
+    assert [r["status"] for r in res] == ["ok"] and ups == [True]
+    assert not os.path.exists(tmp_path / "data" / "history.json")
+
+
+def test_daily_one_failure_does_not_stop_the_other_slot(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    gem = FakeGem(["junk"] * 4 + [good_draft(), APPROVE])
+    res = daily.run(gem, env=ENV, now=NOW, _req=fake_youtube(None),
+                    render=lambda raw, out_root, log=print: "out/x",
+                    upload=lambda outdir, env, unscheduled: {"url": "u", "video_id": "N", "publish_at": "p"},
+                    log=lambda m: None)
+    assert [r["status"] for r in res] == ["failed", "ok"]
+
+
+def test_daily_safety_stop_on_wrong_channel(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    with pytest.raises(youtube.YouTubeError, match="SAFETY STOP"):
+        daily.run(FakeGem([]), env=dict(ENV, YT_CHANNEL_ID="UCother"), now=NOW, _req=fake_youtube(None))
