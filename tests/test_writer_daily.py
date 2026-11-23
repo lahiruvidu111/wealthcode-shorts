@@ -257,3 +257,11 @@ def test_gemini_remembers_the_model_that_worked():
     seen.clear()
     g.ask("2")
     assert seen == ["ok"]
+
+
+def test_plan_ignores_plain_channel_titles_when_rotating():
+    ours = [{"title": "x", "theme": "paper", "category": writer.CATEGORIES[0], "hook": writer.HOOKS[0]}]
+    many_titles = [{"title": f"old video {i}"} for i in range(60)]
+    for seed in range(10):
+        p = writer.plan(ours + many_titles, random.Random(seed))
+        assert p["hook"] != writer.HOOKS[0] and p["theme"] != "paper"
