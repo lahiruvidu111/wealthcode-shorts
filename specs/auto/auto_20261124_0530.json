@@ -1,0 +1,151 @@
+{
+ "id": "auto_20261124_0530",
+ "theme": "dusk",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.18
+  }
+ },
+ "emphasis": [
+  "ten",
+  "thousand",
+  "zero",
+  "lifestyle",
+  "creep",
+  "first"
+ ],
+ "publish": {
+  "date": "2026-11-24",
+  "time": "05:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "The Raise Trap Destroying Your Wealth 📈",
+  "description": "When Alex got a $10,000 raise, he thought he'd finally save more money. One year later, he had $0 extra. Here's the money myth that keeps high earners broke.\n\nDid your last raise actually increase your savings? Comment below 👇\n\n#personalfinance #moneytips #wealth building #shorts",
+  "tags": [
+   "lifestyle creep",
+   "pay raise",
+   "money myths",
+   "personal finance",
+   "wealth building",
+   "saving money",
+   "high income broke",
+   "wealth code"
+  ],
+  "fb_caption": "When Alex got a $10,000 raise, he thought he'd finally save more money. One year later, he had $0 extra. 📈 Here's why earning more rarely makes people richer. Did your last raise actually increase your savings? Comment below 👇\n\nNot financial advice.\n\n#personalfinance #moneytips #wealthbuilding #reels",
+  "topic": "the raise trap (lifestyle creep on promotions)",
+  "category": "money myths",
+  "hook": "a quick story about one person and one decision"
+ },
+ "scenes": [
+  {
+   "type": "story_text",
+   "say": "Alex got a ten thousand dollar raise, but saved zero extra dollars.",
+   "headline": "The Raise Trap",
+   "params": {
+    "lines": [
+     {
+      "text": "Salary raise: +$10,000",
+      "tone": "good",
+      "size": 80,
+      "at": "@ten"
+     },
+     {
+      "text": "New savings: $0",
+      "tone": "bad",
+      "size": 80,
+      "at": "@zero"
+     }
+    ],
+    "y": 520
+   },
+   "character": {
+    "x": 540,
+    "y": 1430,
+    "mood": "happy",
+    "mood_after": "shock",
+    "mood_at": "@zero",
+    "scale": 1.1
+   }
+  },
+  {
+   "type": "versus",
+   "say": "Most people think earning more money automatically builds wealth.",
+   "headline": "The Money Myth",
+   "params": {
+    "left": {
+     "label": "Myth",
+     "value": "+Income",
+     "sub": "= Wealth",
+     "tone": "neutral"
+    },
+    "right": {
+     "label": "Reality",
+     "value": "+Spending",
+     "sub": "= Stay Broke",
+     "tone": "bad"
+    },
+    "left_at": "@earning",
+    "right_at": "@wealth",
+    "highlight": "right",
+    "highlight_at": "@wealth"
+   }
+  },
+  {
+   "type": "statement",
+   "say": "Instead, a slightly nicer apartment and daily upgrades quietly swallow all ten thousand.",
+   "headline": "Lifestyle Creep",
+   "params": {
+    "title": "New Expenses",
+    "rows": [
+     {
+      "name": "Nicer Apartment",
+      "amount": "+$500/mo"
+     },
+     {
+      "name": "Car Upgrade",
+      "amount": "+$200/mo"
+     },
+     {
+      "name": "Dining Out",
+      "amount": "+$133/mo"
+     }
+    ],
+    "total": {
+     "label": "Spent",
+     "amount": "$10,000/yr",
+     "at": "@ten",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "checklist",
+   "say": "Beat lifestyle creep: save half of every raise the first day you get it.",
+   "headline": "The Fix",
+   "params": {
+    "items": [
+     {
+      "text": "Save 50% of any raise",
+      "at": "@save"
+     },
+     {
+      "text": "Automate on day one",
+      "at": "@first"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "cta",
+   "say": "Did your last raise actually increase your savings? Comment below.",
+   "params": {
+    "line1": "Did your raise",
+    "line2": "grow savings?",
+    "sub_at": "@comment"
+   }
+  }
+ ]
+}
