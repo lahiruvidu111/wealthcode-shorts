@@ -1,10 +1,14 @@
 name: Daily Shorts
 
-# Every day at 13:07 UTC (18:37 Sri Lanka time) the AI writes, renders and
-# schedules the next day's Shorts (05:30 and 22:30 Sri Lanka time).
+# Twice a day the AI writes, renders and schedules the NEXT day's Shorts
+# (05:30 and 22:30 Sri Lanka time). The second run only fills slots the first
+# one couldn't (e.g. Gemini busy) - slots that already have a video are skipped.
+#   08:17 UTC = 13:47 Sri Lanka (quiet hours for the Gemini free tier)
+#   16:17 UTC = 21:47 Sri Lanka (retry)
 on:
   schedule:
-    - cron: "7 13 * * *"
+    - cron: "17 8 * * *"
+    - cron: "17 16 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -24,7 +28,7 @@ concurrency:
 jobs:
   daily:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     env:
       MODE: ${{ github.event.inputs.mode || 'scheduled' }}
       PYTHONUNBUFFERED: "1"
