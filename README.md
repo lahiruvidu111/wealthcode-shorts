@@ -13,7 +13,7 @@ spec.json ──► timing (Google TTS | ElevenLabs | your mp3 | estimate) ─�
 ```bash
 pip install -r requirements.txt     # Pillow, pytest
 # ffmpeg + ffprobe must be on PATH
-python -m pytest -q                 # 54 tests
+python -m pytest -q                 # 55 tests
 ```
 
 ## Commands
@@ -150,7 +150,8 @@ Icons for `flow`: bank, wallet, card, person, store, piggy.
 Themes: `navy_gold`, `paper`, `mint`, `alert`, `dusk`. Tones: accent, good, bad, neutral, blue.
 
 ## Writing for retention (what this format is built for)
-* 20–35 seconds, 60–90 words, one story, payoff at the end.
+* 45–55 seconds, 110–140 words, 7–9 scenes: hook → setup → how it works → worked
+  numbers → what it adds up to → the fix → takeaway → question. Never rushed or cut off.
 * The first frame already shows the most striking visual. No greeting, no logo.
 * Rotate themes and scene types so videos don't look templated.
 * Educational framing, never personal advice; the description gets
