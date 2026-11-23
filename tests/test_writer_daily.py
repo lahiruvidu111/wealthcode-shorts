@@ -323,3 +323,28 @@ def test_render_revoices_faster_when_over_a_minute(tmp_path, monkeypatch):
     daily.render_spec(raw, str(tmp_path), log=lambda m: None)
     assert rates[0] is None and 1.05 < rates[1] <= 1.2
     assert raw["voice"]["google"]["rate"] == rates[1]
+
+
+def test_bad_cues_are_auto_fixed_not_rewritten():
+    d = good_draft()
+    d["scenes"][2]["params"]["highlight_at"] = "@banana"
+    d["scenes"][0]["overlays"][0]["until"] = "@nowhere"
+    raw = writer.to_spec(d, writer.plan([]), "x")
+    assert writer.fix_cues(raw) == 2
+    assert "highlight_at" not in raw["scenes"][2]["params"] and "until" not in raw["scenes"][0]["overlays"][0]
+    assert raw["scenes"][0]["overlays"][0]["at"] == "@not"  # valid cues untouched
+    assert writer.check(raw, []) == []
+
+
+def test_gemini_quota_429_skips_model_without_waiting():
+    seen, sleeps = [], []
+
+    def post(url, headers, body):
+        m = url.split("/models/")[1].split(":")[0]
+        seen.append(m)
+        if m == "a":
+            return 429, {"error": {"message": "You exceeded your current quota"}}
+        return 200, {"candidates": [{"content": {"parts": [{"text": "ok"}]}}]}
+
+    g = gemini.Gemini("K", ["a", "b"], _post=post, sleep=sleeps.append, log=lambda m: None)
+    assert g.ask("x") == "ok" and seen == ["a", "b"] and sleeps == []
