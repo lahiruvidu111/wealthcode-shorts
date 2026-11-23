@@ -12,7 +12,7 @@ import urllib.error
 import urllib.request
 
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-DEFAULT_MODELS = ("gemini-3.8-flash", "gemini-3.6-flash")
+DEFAULT_MODELS = ("gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite")
 
 
 class GeminiError(RuntimeError):
@@ -72,8 +72,8 @@ class Gemini:
                     return response_text(data)
                 msg = (data.get("error") or {}).get("message", str(data))[:300]
                 last = f"{model}: HTTP {status}: {msg}"
-                if status == 404:
-                    break  # model not available -> try the next one
+                if status in (402, 404):
+                    break  # model not available / not covered by this tier -> try the next one
                 if status in (429, 500, 502, 503, 504) and attempt < retries:
                     self._sleep(5 * (attempt + 1))
                     continue
@@ -84,4 +84,8 @@ class Gemini:
                                 " on the API key)")
                     raise GeminiError(f"Gemini refused the request - {last}{hint}")
                 break
-        raise GeminiError(f"Gemini failed - {last}")
+        hint = ""
+        if last and "HTTP 402" in last:
+            hint = (" (the key's project is on prepaid billing with no credits: add credits in AI Studio > Billing,"
+                    " or remove billing from that project to use the free tier)")
+        raise GeminiError(f"Gemini failed - {last}{hint}")

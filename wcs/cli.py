@@ -87,7 +87,7 @@ def main(argv=None):
     pd.add_argument("--mode", choices=["scheduled", "test"], default="scheduled",
                     help="test = one private video with no publish date, nothing recorded")
     pd.add_argument("--model", default=os.environ.get("GEMINI_MODEL", ""),
-                    help="Gemini model id(s), comma separated (default gemini-3.8-flash, then gemini-3.6-flash)")
+                    help="Gemini model id(s), comma separated (default gemini-3.8-flash, then 3.6-flash, then 3.5-flash-lite)")
     args = ap.parse_args(argv)
 
     if args.cmd == "daily":
