@@ -2,6 +2,7 @@
 
   python -m wcs render specs/d07.json --estimate            # silent preview
   python -m wcs render specs/d07.json --audio voice.mp3     # your own voiceover
+  python -m wcs render specs/d07.json --google-tts          # generate voice (needs GOOGLE_TTS_API_KEY)
   python -m wcs render specs/d07.json --elevenlabs          # generate voice (needs ELEVENLABS_API_KEY)
   python -m wcs check  specs/d07.json                       # validate + QA only, no video
 """
@@ -36,6 +37,13 @@ def build_meta(sp):
 
 def get_timeline(sp, args, outdir):
     from . import timing
+    if args.google_tts:
+        from . import tts_google
+        key = "".join(os.environ.get("GOOGLE_TTS_API_KEY", "").split())
+        if not key:
+            sys.exit("GOOGLE_TTS_API_KEY is not set")
+        mp3 = os.path.join(outdir, "voice.mp3")
+        return tts_google.google_tts(sp, key, mp3), mp3
     if args.elevenlabs:
         key = os.environ.get("ELEVENLABS_API_KEY")
         if not key:
@@ -55,6 +63,7 @@ def main(argv=None):
         p.add_argument("spec")
         g = p.add_mutually_exclusive_group()
         g.add_argument("--audio", help="existing voiceover mp3/wav")
+        g.add_argument("--google-tts", action="store_true", help="generate voice via Google Cloud TTS")
         g.add_argument("--elevenlabs", action="store_true", help="generate voice via ElevenLabs API")
         g.add_argument("--estimate", action="store_true", help="no audio, estimated timing (default)")
         p.add_argument("--out", default="out")
@@ -70,6 +79,7 @@ def main(argv=None):
     pu.add_argument("outdir")
     pu.add_argument("--dry-run", action="store_true", help="show what would be sent, upload nothing")
     pu.add_argument("--unscheduled", action="store_true", help="upload as private with no publish time (tests)")
+    pu.add_argument("--force", action="store_true", help="upload even if a video with the same title exists")
     args = ap.parse_args(argv)
 
     if args.cmd == "auth-youtube":
@@ -106,14 +116,15 @@ def main(argv=None):
             print("WARNING: this is NOT The Wealth Code. Run this again and pick The Wealth Code.")
         print("\nAdd these as GitHub repository secrets (Settings > Secrets and variables > Actions):")
         print(f"  YT_CLIENT_ID      = {cid}")
-        print("  YT_CLIENT_SECRET  = (the client_secret value inside your JSON file)")
+        print("  YT_CLIENT_SECRET  = (the client secret you pasted above)")
         print(f"  YT_REFRESH_TOKEN  = {tok['refresh_token']}")
         print(f"  YT_CHANNEL_ID     = {ch_id}")
         print("=" * 70)
         return 0
     if args.cmd == "upload":
         from . import youtube
-        res = youtube.publish_dir(args.outdir, dry_run=args.dry_run, unscheduled=args.unscheduled)
+        res = youtube.publish_dir(args.outdir, dry_run=args.dry_run, unscheduled=args.unscheduled,
+                                 force=args.force)
         print(json.dumps(res, indent=1, ensure_ascii=False))
         return 0
 

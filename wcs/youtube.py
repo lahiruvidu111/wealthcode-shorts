@@ -179,6 +179,24 @@ def my_channel(token, _req=_request):
     return it["id"], it["snippet"]["title"]
 
 
+def recent_uploads(token, channel_id, _req=_request, limit=50):
+    """[(video_id, title)] of the channel's latest uploads (includes private/scheduled for the owner)."""
+    playlist = "UU" + channel_id[2:]
+    status, _, body = _req("GET", f"{API}/playlistItems?part=snippet&maxResults={limit}&playlistId={playlist}",
+                           {"Authorization": f"Bearer {token}"})
+    data = _json(body)
+    if status == 404:
+        return []
+    if status != 200:
+        raise YouTubeError(f"playlistItems.list failed ({status}): {data}")
+    return [(it["snippet"].get("resourceId", {}).get("videoId"), it["snippet"].get("title", ""))
+            for it in data.get("items", [])]
+
+
+def _same_title(a, b):
+    return " ".join(a.split()).casefold() == " ".join(b.split()).casefold()
+
+
 # ---------------------------------------------------------------- metadata
 def publish_at_utc(publish: dict, now=None) -> str | None:
     """{'date':'2026-11-25','time':'05:30','tz':'Asia/Colombo'} -> '2026-11-25T00:00:00Z'."""
@@ -236,7 +254,7 @@ def upload(video_path, body, token, _req=_request, retries=4):
         raise YouTubeError(f"upload failed ({status}): {_json(resp)}")
 
 
-def publish_dir(outdir, env=os.environ, _req=_request, now=None, dry_run=False, unscheduled=False):
+def publish_dir(outdir, env=os.environ, _req=_request, now=None, dry_run=False, unscheduled=False, force=False):
     """Upload out/<id>/video.mp4 with out/<id>/meta.json. Returns result dict."""
     video = os.path.join(outdir, "video.mp4")
     with open(os.path.join(outdir, "meta.json"), encoding="utf-8") as f:
@@ -257,6 +275,11 @@ def publish_dir(outdir, env=os.environ, _req=_request, now=None, dry_run=False, 
     if cid != clean["YT_CHANNEL_ID"]:
         raise YouTubeError(f"SAFETY STOP: signed-in channel is '{ctitle}' ({cid}), "
                            f"expected {clean['YT_CHANNEL_ID']}. Nothing was uploaded.")
+    if not unscheduled and not force:  # a re-run must not post the same Short twice
+        for vid, title in recent_uploads(token, cid, _req):
+            if _same_title(title, body["snippet"]["title"]):
+                raise YouTubeError(f"DUPLICATE: '{title}' is already on the channel (video {vid}). "
+                                   "Nothing was uploaded. Delete it first or run with --force.")
     res = upload(video, body, token, _req)
     out = {"video_id": res.get("id"), "url": f"https://youtube.com/shorts/{res.get('id')}",
            "channel": ctitle, "publish_at": pub, "privacy": body["status"]["privacyStatus"]}
