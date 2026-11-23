@@ -40,6 +40,27 @@ add `--strict` to stop on those too.
 The audio alignment was checked against hand-measured timings on three real
 voiceovers (Days 2, 3, 5): every scene start matched within 0.35 s.
 
+## YouTube upload
+
+One-time, on your own computer (plain Python 3.10+, no packages needed):
+
+```bash
+python -m wcs auth-youtube client_secret.json
+```
+
+Pick **The Wealth Code** when Google asks which channel. It prints the values to
+store as GitHub secrets: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`,
+`YT_CHANNEL_ID`.
+
+```bash
+python -m wcs upload out/d07_price_99 --dry-run      # show the request, send nothing
+python -m wcs upload out/d07_price_99 --unscheduled  # private test upload
+python -m wcs upload out/d07_price_99                # private + publishAt from spec.publish
+```
+
+Every upload first checks the signed-in channel ID equals `YT_CHANNEL_ID` and
+stops if not. In GitHub: **Actions → Publish Short → Run workflow**.
+
 ## The spec
 
 The narration is the scenes' `say` texts joined with spaces. Each scene starts
@@ -96,5 +117,5 @@ Themes: `navy_gold`, `paper`, `mint`, `alert`, `dusk`. Tones: accent, good, bad,
 
 ## Roadmap
 1. ✅ Engine: spec → timed, captioned, QA'd video (this step)
-2. Upload: YouTube Data API (`publishAt` scheduling) + Facebook Reels API
+2. ✅ YouTube upload (scheduled, channel safety check) · Facebook Reels next
 3. Scheduler: GitHub Actions daily run + weekly analytics → topic picking
