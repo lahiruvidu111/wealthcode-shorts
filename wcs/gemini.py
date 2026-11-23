@@ -1,25 +1,33 @@
 """Minimal Gemini API client (standard library only).
 
-Uses the generateContent REST endpoint with an API key. The request carries
-only the prompt, so it doesn't depend on optional fields that change between
-API versions; JSON is asked for in the prompt and parsed by the caller.
+Uses the generateContent REST endpoint with an API key. JSON is asked for in
+the prompt and parsed by the caller, so the request needs no schema fields.
+
+Robustness:
+  * thinking is set to "low" (faster, cheaper); if the API rejects that field
+    the request is repeated without it and the client stops sending it
+  * timeouts / network errors are retried once, then the next model is tried
+  * 402 (prepaid credits empty) and 404 (model not available) -> next model
 """
 from __future__ import annotations
 
 import json
+import socket
 import time
 import urllib.error
 import urllib.request
 
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 DEFAULT_MODELS = ("gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite")
+NETWORK = 599  # pseudo status for timeouts / connection errors
+TIMEOUT = 150
 
 
 class GeminiError(RuntimeError):
     pass
 
 
-def _post(url, headers, body, timeout=180):
+def _post(url, headers, body, timeout=TIMEOUT):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers, method="POST")
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -30,6 +38,8 @@ def _post(url, headers, body, timeout=180):
             return e.code, json.loads(raw)
         except ValueError:
             return e.code, {"error": {"message": raw[:300].decode("utf-8", "replace")}}
+    except (TimeoutError, socket.timeout, urllib.error.URLError, ConnectionError) as e:
+        return NETWORK, {"error": {"message": f"network error: {type(e).__name__}: {e}"}}
 
 
 def response_text(data: dict) -> str:
@@ -45,37 +55,66 @@ def response_text(data: dict) -> str:
     return text
 
 
+def _about_thinking(msg: str) -> bool:
+    m = msg.lower()
+    return "thinking" in m or "generation_config" in m or "generationconfig" in m or "unknown name" in m
+
+
 class Gemini:
-    def __init__(self, api_key: str, models=None, _post=_post, sleep=time.sleep):
+    def __init__(self, api_key: str, models=None, _post=_post, sleep=time.sleep, log=print, clock=time.monotonic):
         if not api_key:
             raise GeminiError("no Gemini API key (set GEMINI_API_KEY)")
         self.key = api_key
         self.models = list(models or DEFAULT_MODELS)
         self._post = _post
         self._sleep = sleep
+        self._log = log
+        self._clock = clock
+        self.thinking = True
         self.usage = {"input": 0, "output": 0, "calls": 0}
         self.model_used = None
 
-    def ask(self, prompt: str, retries: int = 3) -> str:
+    def _body(self, prompt):
         body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}]}
+        if self.thinking:
+            body["generationConfig"] = {"thinkingConfig": {"thinkingLevel": "low"}}
+        return body
+
+    def ask(self, prompt: str, retries: int = 3) -> str:
         headers = {"x-goog-api-key": self.key, "Content-Type": "application/json"}
         last = None
         for model in self.models:
-            for attempt in range(retries + 1):
-                status, data = self._post(URL.format(model=model), headers, body)
+            attempt = 0
+            while True:
+                t0 = self._clock()
+                status, data = self._post(URL.format(model=model), headers, self._body(prompt))
+                secs = self._clock() - t0
                 if status == 200:
                     um = data.get("usageMetadata") or {}
-                    self.usage["input"] += um.get("promptTokenCount", 0)
-                    self.usage["output"] += um.get("candidatesTokenCount", 0) + um.get("thoughtsTokenCount", 0)
+                    tin = um.get("promptTokenCount", 0)
+                    tout = um.get("candidatesTokenCount", 0) + um.get("thoughtsTokenCount", 0)
+                    self.usage["input"] += tin
+                    self.usage["output"] += tout
                     self.usage["calls"] += 1
                     self.model_used = model
+                    self._log(f"  gemini {model}: {secs:.0f}s, {tin} in / {tout} out tokens")
                     return response_text(data)
                 msg = (data.get("error") or {}).get("message", str(data))[:300]
                 last = f"{model}: HTTP {status}: {msg}"
+                self._log(f"  gemini {model}: HTTP {status} after {secs:.0f}s - {msg[:120]}")
+                if status == 400 and self.thinking and _about_thinking(msg):
+                    self.thinking = False  # this API version doesn't take the field; resend without it
+                    continue
                 if status in (402, 404):
-                    break  # model not available / not covered by this tier -> try the next one
+                    break  # not available / not covered by this tier -> next model
+                if status == NETWORK:
+                    if attempt < 1:
+                        attempt += 1
+                        continue
+                    break  # slow or unreachable twice -> next model
                 if status in (429, 500, 502, 503, 504) and attempt < retries:
-                    self._sleep(5 * (attempt + 1))
+                    attempt += 1
+                    self._sleep(5 * attempt)
                     continue
                 if status in (400, 401, 403):
                     hint = ""
