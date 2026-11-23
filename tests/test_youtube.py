@@ -123,3 +123,11 @@ def test_manual_auth_rejects_wrong_state():
     with pytest.raises(youtube.YouTubeError):
         youtube.manual_auth("cid", "sec", _input=lambda p: "http://127.0.0.1:8765/?state=bad&code=X",
                             _req=lambda *a, **k: (200, {}, b"{}"))
+
+
+def test_secrets_with_line_breaks_are_cleaned(tmp_path):
+    fake = FakeGoogle()
+    env = dict(ENV, YT_REFRESH_TOKEN="1//0abc\ndef  \n", YT_CHANNEL_ID=" UCgood\n")
+    res = youtube.publish_dir(_outdir(tmp_path), env=env, _req=fake, now=NOW)
+    sent = [c for c in fake.calls if c[1] == youtube.TOKEN_URL][0][3].decode()
+    assert "refresh_token=1%2F%2F0abcdef" in sent and res["video_id"] == "VID123"
