@@ -112,6 +112,9 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
             raw, p = writer.write(gem, history + channel_titles, spec_id,
                                   publish if mode == "scheduled" else {}, slot_index=k,
                                   log=lambda m, s=res["slot"]: log(f"[{s}] {m}"))
+            log(f"[{res['slot']}] script ({p['theme']}):")
+            for i, sc in enumerate(raw["scenes"], 1):
+                log(f"    {i}. [{sc['type']}] {sc['say']}")
             outdir = render(raw, out_root, log=log)
             up = upload(outdir, env=env, unscheduled=(mode != "scheduled"))
             log(f"[{res['slot']}] uploaded {up.get('url')} publish_at={up.get('publish_at')}")

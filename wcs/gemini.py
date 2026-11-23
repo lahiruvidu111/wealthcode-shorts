@@ -97,6 +97,9 @@ class Gemini:
                     self.usage["output"] += tout
                     self.usage["calls"] += 1
                     self.model_used = model
+                    if self.models[0] != model:  # earlier models were busy/slow: start here next time
+                        self.models.remove(model)
+                        self.models.insert(0, model)
                     self._log(f"  gemini {model}: {secs:.0f}s, {tin} in / {tout} out tokens")
                     return response_text(data)
                 msg = (data.get("error") or {}).get("message", str(data))[:300]
