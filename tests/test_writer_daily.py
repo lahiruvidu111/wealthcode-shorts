@@ -265,3 +265,26 @@ def test_plan_ignores_plain_channel_titles_when_rotating():
     for seed in range(10):
         p = writer.plan(ours + many_titles, random.Random(seed))
         assert p["hook"] != writer.HOOKS[0] and p["theme"] != "paper"
+
+
+def test_gemini_waits_and_retries_when_all_models_busy():
+    calls, sleeps = [], []
+
+    def post(url, headers, body):
+        calls.append(1)
+        if len(calls) <= 8:  # 2 models x 4 tries busy in round 1
+            return 503, {"error": {"message": "high demand"}}
+        return 200, {"candidates": [{"content": {"parts": [{"text": "ok"}]}}]}
+
+    g = gemini.Gemini("K", ["a", "b"], _post=post, sleep=sleeps.append, log=lambda m: None)
+    assert g.ask("x") == "ok"
+    assert 90 in sleeps  # waited between rounds
+
+
+def test_gemini_does_not_wait_when_failure_is_permanent():
+    sleeps = []
+    g = gemini.Gemini("K", ["a"], _post=lambda *a: (404, {"error": {"message": "nope"}}),
+                      sleep=sleeps.append, log=lambda m: None)
+    with pytest.raises(gemini.GeminiError):
+        g.ask("x")
+    assert sleeps == []
