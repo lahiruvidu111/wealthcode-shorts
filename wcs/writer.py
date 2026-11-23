@@ -74,10 +74,20 @@ class WriterError(RuntimeError):
 
 
 # ---------------------------------------------------------------- planning
-def plan(history, rng=None, slot_index=0):
-    """Least-recently-used theme, topic area and hook style (ties broken at random)."""
+MIN_GAP = {"theme": 2, "category": 4, "hook": 2}  # don't reuse within this many of our recent videos
+EXPLOIT = 0.6  # chance of picking the best-performing fresh option (else rotate: least recently used)
+
+
+def plan(history, rng=None, slot_index=0, performance=None):
+    """Pick theme, topic area and hook style.
+
+    Rotation keeps videos varied (nothing reused within MIN_GAP videos). Once the weekly report has
+    data (data/performance.json), options that held viewers best are chosen more often (EXPLOIT),
+    while the rest of the time the least recently used option is tried, so new ideas still get tested.
+    """
     rng = rng or random.Random()
     recent = [h for h in history if h.get("theme") or h.get("hook")][-30:]  # our own videos only
+    perf_all = performance or {}
 
     def pick(options, key):
         used = [h.get(key) for h in recent]  # oldest .. newest
@@ -88,8 +98,13 @@ def plan(history, rng=None, slot_index=0):
                     return k
             return 10 ** 6  # never used
 
-        best = max(age(o) for o in options)
-        return rng.choice([o for o in options if age(o) == best])
+        fresh = [o for o in options if age(o) >= MIN_GAP[key]] or list(options)
+        perf = perf_all.get(key) or {}
+        proven = [o for o in fresh if (perf.get(o) or {}).get("n", 0) >= 2]
+        if proven and rng.random() < EXPLOIT:
+            return max(proven, key=lambda o: perf[o]["score"])
+        best = max(age(o) for o in fresh)
+        return rng.choice([o for o in fresh if age(o) == best])
 
     return {"theme": pick(sorted(THEMES), "theme"), "category": pick(CATEGORIES, "category"),
             "hook": pick(HOOKS, "hook"), "slot_index": slot_index}
@@ -377,8 +392,8 @@ def review(gem, raw_spec):
 
 
 # ---------------------------------------------------------------- main entry
-def write(gem, history, spec_id, publish=None, attempts=4, rng=None, slot_index=0, log=print):
-    p = plan(history, rng, slot_index)
+def write(gem, history, spec_id, publish=None, attempts=4, rng=None, slot_index=0, log=print, performance=None):
+    p = plan(history, rng, slot_index, performance)
     log(f"plan: theme={p['theme']} | area={p['category']} | hook={p['hook']}")
     feedback = None
     for n in range(1, attempts + 1):

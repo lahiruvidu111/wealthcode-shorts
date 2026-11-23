@@ -31,6 +31,14 @@ def load_history(path=HISTORY):
         return []
 
 
+def load_performance(path=os.path.join("data", "performance.json")):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f).get("groups") or {}
+    except (FileNotFoundError, ValueError):
+        return {}
+
+
 def save_history(history, path=HISTORY):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -95,6 +103,7 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
     taken = youtube.scheduled_times(token, [v for v, _ in uploads], _req)
 
     history = load_history(history_path)
+    performance = load_performance()
     known = {(h.get("title") or "").casefold() for h in history}
     channel_titles = [{"title": t} for _, t in uploads if t and t.casefold() not in known]
 
@@ -119,7 +128,7 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
         try:
             raw, p = writer.write(gem, channel_titles + history, spec_id,
                                   publish if mode == "scheduled" else {}, slot_index=k,
-                                  log=lambda m, s=res["slot"]: log(f"[{s}] {m}"))
+                                  log=lambda m, s=res["slot"]: log(f"[{s}] {m}"), performance=performance)
             log(f"[{res['slot']}] script ({p['theme']}):")
             for i, sc in enumerate(raw["scenes"], 1):
                 log(f"    {i}. [{sc['type']}] {sc['say']}")

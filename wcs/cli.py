@@ -88,7 +88,28 @@ def main(argv=None):
                     help="test = one private video with no publish date, nothing recorded")
     pd.add_argument("--model", default=os.environ.get("GEMINI_MODEL", ""),
                     help="Gemini model id(s), comma separated (default gemini-3.8-flash, then 3.6-flash, then 3.5-flash-lite)")
+    sub.add_parser("report", help="weekly YouTube numbers -> reports/ + data/performance.json (+ issue in CI)")
     args = ap.parse_args(argv)
+
+    if args.cmd == "report":
+        from . import daily, report
+        md, perf = report.build(history=daily.load_history())
+        os.makedirs("reports", exist_ok=True)
+        path = os.path.join("reports", f"{perf['updated'][:10]}.md")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(md)
+        os.makedirs("data", exist_ok=True)
+        with open(report.PERF, "w", encoding="utf-8") as f:
+            json.dump(perf, f, indent=1, ensure_ascii=False)
+        print(md)
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as f:
+                f.write(md)
+        url = report.post_issue(md, os.environ)
+        if url:
+            print(f"posted {url}")
+        return 0
 
     if args.cmd == "daily":
         from . import daily, gemini
