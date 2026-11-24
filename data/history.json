@@ -61,5 +61,52 @@
   ],
   "video_id": "32REwbm2ixI",
   "publish_at": "2026-11-24T17:00:00Z"
+ },
+ {
+  "id": "auto_20261125_0530",
+  "date": "2026-11-25",
+  "slot": "05:30",
+  "title": "What Happens If You Only Pay The Minimum? 💳",
+  "topic": "the credit card minimum payment trap",
+  "theme": "alert",
+  "category": "debt and credit cards",
+  "hook": "'what happens if...' scenario",
+  "scene_types": [
+   "big_number",
+   "statement",
+   "flow",
+   "versus",
+   "tile_grid",
+   "bar_chart",
+   "checklist",
+   "story_text",
+   "cta"
+  ],
+  "video_id": "qY5F1KZc5mI",
+  "publish_at": "2026-11-25T00:00:00Z",
+  "fb_video_id": "1660656592221594"
+ },
+ {
+  "id": "auto_20261125_2230",
+  "date": "2026-11-25",
+  "slot": "22:30",
+  "title": "The Restaurant Menu Trick Hiding Inflation 🍽️",
+  "topic": "inflation and dining out menu pricing tricks",
+  "theme": "mint",
+  "category": "inflation and prices",
+  "hook": "a direct question the viewer can't ignore",
+  "scene_types": [
+   "story_text",
+   "talk",
+   "versus",
+   "statement",
+   "bar_chart",
+   "checklist",
+   "story_text",
+   "cta"
+  ],
+  "video_id": "Td70uWFA2OA",
+  "publish_at": "2026-11-25T17:00:00Z",
+  "fb_video_id": "1183016948004338"
  }
 ]

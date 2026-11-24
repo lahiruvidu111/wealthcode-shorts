@@ -1,0 +1,242 @@
+{
+ "id": "auto_20261125_0530",
+ "theme": "alert",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "minimum",
+  "interest",
+  "years",
+  "thousand",
+  "double",
+  "principal"
+ ],
+ "publish": {
+  "date": "2026-11-25",
+  "time": "05:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "What Happens If You Only Pay The Minimum? 💳",
+  "description": "What happens if you only pay the minimum balance on your credit card? You might think you're staying safe, but the math reveals a massive financial trap.\n\nHave you ever been stuck paying only the minimum? Comment below 👇\n\n#personalfinance #creditcard #debt #moneytips #shorts",
+  "tags": [
+   "credit card minimum payment",
+   "credit card debt",
+   "interest rates",
+   "credit card interest",
+   "debt trap",
+   "personal finance",
+   "money tips",
+   "wealth code"
+  ],
+  "fb_caption": "What happens if you only pay the minimum balance on your credit card? 💳 The math reveals a massive financial trap. Have you ever paid just the minimum? Comment below 👇\n\nNot financial advice.\n\n#personalfinance #creditcard #money #reels",
+  "topic": "the credit card minimum payment trap",
+  "category": "debt and credit cards",
+  "hook": "'what happens if...' scenario"
+ },
+ "scenes": [
+  {
+   "type": "big_number",
+   "say": "What happens if you only pay the minimum credit card balance?",
+   "params": {
+    "value": 2000,
+    "from": 2000,
+    "prefix": "$",
+    "decimals": 0,
+    "size": 200,
+    "y": 760,
+    "label_bottom": "Credit Card Balance",
+    "label_bottom_at": "@balance"
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "JUST $50/MO",
+     "tone": "bad",
+     "at": "@minimum",
+     "until": "@balance",
+     "x": 540,
+     "y": 1080
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "say": "You pay fifty dollars this month and think you are keeping your account safe and clean.",
+   "headline": "Monthly Statement",
+   "params": {
+    "title": "Minimum Payment",
+    "rows": [
+     {
+      "name": "Balance Due",
+      "amount": "$2,000.00"
+     },
+     {
+      "name": "Minimum Due",
+      "amount": "$50.00"
+     },
+     {
+      "name": "Status",
+      "amount": "On Time"
+     }
+    ],
+    "total": {
+     "label": "Paid",
+     "amount": "$50.00",
+     "at": "@fifty",
+     "tone": "good"
+    }
+   }
+  },
+  {
+   "type": "flow",
+   "say": "But with a typical twenty-two percent interest rate, thirty-six dollars goes straight to interest charges.",
+   "headline": "Where Money Goes",
+   "params": {
+    "from": {
+     "label": "Your $50",
+     "icon": "wallet"
+    },
+    "to": {
+     "label": "Bank Interest",
+     "icon": "bank"
+    },
+    "coins": 8,
+    "start_at": "@rate",
+    "end_at": "@interest",
+    "counter": {
+     "from": 0,
+     "to": 36,
+     "prefix": "$",
+     "label": "Interest Fee",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "versus",
+   "say": "Only fourteen dollars actually reduces your principal balance, while thirty-six dollars is completely lost.",
+   "headline": "Where your $50 went",
+   "params": {
+    "left": {
+     "label": "Pays Balance",
+     "value": "$14",
+     "sub": "Debt reduced",
+     "tone": "good"
+    },
+    "right": {
+     "label": "Bank Profit",
+     "value": "$36",
+     "sub": "Gone forever",
+     "tone": "bad"
+    },
+    "left_at": "@fourteen",
+    "right_at": "@thirty-six",
+    "highlight": "right",
+    "highlight_at": "@lost"
+   }
+  },
+  {
+   "type": "tile_grid",
+   "say": "If you keep paying only the minimum, it takes over eight years to pay off that purchase.",
+   "headline": "Timeline To $0",
+   "params": {
+    "count": 12,
+    "cols": 4,
+    "label_fmt": "Yr {i}",
+    "tile_text": "DEBT",
+    "tone": "bad",
+    "fill_at": "@eight",
+    "per_tile": 0.5,
+    "counter": {
+     "label": "Time to clear",
+     "prefix": "",
+     "suffix": " Years"
+    },
+    "total": {
+     "text": "97 Months Total!",
+     "at": "@purchase"
+    }
+   }
+  },
+  {
+   "type": "bar_chart",
+   "say": "That initial two thousand dollar bill ends up costing you over three thousand seven hundred dollars.",
+   "params": {
+    "title": "Total Cost Breakdown",
+    "bars": [
+     {
+      "label": "Original",
+      "value": 2000
+     },
+     {
+      "label": "Total Paid",
+      "value": 3760
+     }
+    ],
+    "highlight": 1,
+    "prefix": "$",
+    "show_values": true,
+    "grow_at": "@costing",
+    "note": "Includes $1,760 in extra interest"
+   }
+  },
+  {
+   "type": "checklist",
+   "say": "The fix: always pay more than the minimum, or clear the statement balance in full every month.",
+   "headline": "Beat The Trap",
+   "params": {
+    "items": [
+     {
+      "text": "Pay full balance monthly",
+      "at": "@full"
+     },
+     {
+      "text": "Never pay just minimum",
+      "at": "@minimum"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "story_text",
+   "say": "Minimum payments are designed to keep you in debt, not to help you clear it.",
+   "params": {
+    "lines": [
+     {
+      "text": "Minimum payments keep",
+      "size": 80
+     },
+     {
+      "text": "you trapped in debt.",
+      "tone": "bad",
+      "size": 80
+     }
+    ],
+    "y": 520
+   },
+   "character": {
+    "x": 540,
+    "y": 1430,
+    "mood": "neutral",
+    "mood_after": "shock",
+    "scale": 1.1
+   }
+  },
+  {
+   "type": "cta",
+   "say": "Have you ever been stuck paying only the minimum balance? Comment below.",
+   "params": {
+    "line1": "Have you paid",
+    "line2": "only the minimum?",
+    "sub_at": "@comment"
+   }
+  }
+ ]
+}

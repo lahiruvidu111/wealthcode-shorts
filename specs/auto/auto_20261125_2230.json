@@ -1,0 +1,222 @@
+{
+ "id": "auto_20261125_2230",
+ "theme": "mint",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "dollar",
+  "sign",
+  "subconsciously",
+  "twenty",
+  "percent",
+  "math"
+ ],
+ "publish": {
+  "date": "2026-11-25",
+  "time": "22:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "The Restaurant Menu Trick Hiding Inflation 🍽️",
+  "description": "Menus quietly dropped the dollar sign to make you spend more. Here is the psychology behind menu design and how to outsmart it.\n\nWhat restaurant trick have you noticed? Comment below 👇\n\n#personalfinance #inflation #diningout #moneytips #shorts",
+  "tags": [
+   "menu psychology",
+   "inflation",
+   "dining out tips",
+   "restaurant tricks",
+   "spending habits",
+   "personal finance",
+   "wealth code",
+   "money tips"
+  ],
+  "fb_caption": "Menus quietly dropped the dollar sign to make you spend more. 🍽️ Here is the psychology behind menu design and how to outsmart it. What restaurant trick have you noticed? Comment below 👇\n\nNot financial advice.\n\n#personalfinance #inflation #money #dining",
+  "topic": "inflation and dining out menu pricing tricks",
+  "category": "inflation and prices",
+  "hook": "a direct question the viewer can't ignore"
+ },
+ "scenes": [
+  {
+   "type": "story_text",
+   "say": "Why did expensive restaurants suddenly stop printing dollar signs on their menus?",
+   "headline": "Hidden Inflation",
+   "params": {
+    "lines": [
+     {
+      "text": "No dollar signs...",
+      "size": 80
+     },
+     {
+      "text": "on fancy menus.",
+      "tone": "bad",
+      "size": 85,
+      "at": "@stop"
+     }
+    ],
+    "y": 520
+   },
+   "character": {
+    "x": 540,
+    "y": 1420,
+    "scale": 1.1,
+    "mood": "shock",
+    "mood_after": "shock",
+    "mood_at": "@stop"
+   }
+  },
+  {
+   "type": "talk",
+   "say": "You look down at the page, and numbers like twenty-four just look like abstract points.",
+   "headline": "The Illusion",
+   "params": {
+    "mood": "neutral",
+    "mood_after": "unsure",
+    "mood_at": "@twenty",
+    "pose": "shrug",
+    "bubble": "Just the number 24...",
+    "bubble_at": "@twenty"
+   }
+  },
+  {
+   "type": "versus",
+   "say": "Without currency symbols, your brain stops associating the food with actual money leaving your wallet.",
+   "headline": "Brain Trick",
+   "params": {
+    "left": {
+     "label": "With Symbol",
+     "value": "$24.00",
+     "sub": "Feels like cash",
+     "tone": "bad"
+    },
+    "right": {
+     "label": "No Symbol",
+     "value": "24",
+     "sub": "Feels like points",
+     "tone": "good"
+    },
+    "left_at": "@without",
+    "right_at": "@brain",
+    "highlight": "right",
+    "highlight_at": "@wallet",
+    "verdict": {
+     "text": "Psychology hack",
+     "tone": "bad",
+     "at": "@wallet"
+    }
+   }
+  },
+  {
+   "type": "statement",
+   "say": "Studies show this simple visual trick makes diners spend up to eighteen percent more per order.",
+   "headline": "Math Check",
+   "params": {
+    "title": "Average Order Impact",
+    "rows": [
+     {
+      "name": "Standard Menu",
+      "amount": "$50.00"
+     },
+     {
+      "name": "No-Sign Menu",
+      "amount": "$59.00"
+     }
+    ],
+    "highlight": 1,
+    "highlight_at": "@eighteen",
+    "total": {
+     "label": "Extra cost",
+     "amount": "+$9.00",
+     "at": "@eighteen",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "bar_chart",
+   "say": "That adds up to hundreds of extra dollars lost every single year just on dining out.",
+   "headline": "Annual Waste",
+   "params": {
+    "title": "Yearly Extra Spend",
+    "bars": [
+     {
+      "label": "Month",
+      "value": 36
+     },
+     {
+      "label": "Year",
+      "value": 432
+     }
+    ],
+    "highlight": 1,
+    "prefix": "$",
+    "grow_at": "@hundreds",
+    "threshold": {
+     "value": 432,
+     "label": "+$432 / Year",
+     "at": "@hundreds"
+    },
+    "note": "Example based on weekly dining"
+   }
+  },
+  {
+   "type": "checklist",
+   "say": "The fix: mentally add a dollar sign back to every single item before you order.",
+   "headline": "Beat The Trick",
+   "params": {
+    "items": [
+     {
+      "text": "Add dollar signs",
+      "at": "@mentally"
+     },
+     {
+      "text": "See the real cost",
+      "at": "@order"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "story_text",
+   "say": "Design is art, but your budget is pure math.",
+   "headline": "The Wealth Code",
+   "params": {
+    "lines": [
+     {
+      "text": "Design is art...",
+      "size": 75
+     },
+     {
+      "text": "Budget is math.",
+      "tone": "good",
+      "size": 80,
+      "at": "@math"
+     }
+    ],
+    "y": 540
+   },
+   "character": {
+    "x": 540,
+    "y": 1420,
+    "scale": 1.1,
+    "mood": "happy",
+    "mood_after": "happy",
+    "mood_at": "@math"
+   }
+  },
+  {
+   "type": "cta",
+   "say": "What restaurant trick surprised you? Comment below.",
+   "params": {
+    "line1": "What restaurant",
+    "line2": "trick got you?",
+    "sub": "Comment below",
+    "sub_at": "@comment"
+   }
+  }
+ ]
+}
