@@ -15,7 +15,7 @@ import json
 import os
 from zoneinfo import ZoneInfo
 
-from . import facebook, writer, youtube
+from . import facebook, growth, writer, youtube
 
 HISTORY = os.path.join("data", "history.json")
 GAP = dt.timedelta(minutes=90)
@@ -108,6 +108,14 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
 
     history = load_history(history_path)
     performance = load_performance()
+    growth_ok = True
+    if mode == "scheduled":
+        try:
+            if growth.post_due_comments(token, history, now, _req, log=log):
+                save_history(history, history_path)
+        except youtube.ScopeError as e:
+            growth_ok = False
+            log(f"comments/playlists skipped: {e}")
     known = {(h.get("title") or "").casefold() for h in history}
     channel_titles = [{"title": t} for _, t in uploads if t and t.casefold() not in known]
 
@@ -164,6 +172,15 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
                     "video_id": up.get("video_id"), "publish_at": up.get("publish_at"),
                     "fb_video_id": (fb or {}).get("video_id"),
                 })
+                if growth_ok:
+                    try:
+                        growth.add_to_topic_playlist(token, history[-1], _req)
+                        log(f"[{res['slot']}] added to playlist '{growth.playlist_title(p['category'])}'")
+                    except youtube.ScopeError as e:
+                        growth_ok = False
+                        log(f"playlists skipped: {e}")
+                    except youtube.YouTubeError as e:
+                        log(f"[{res['slot']}] playlist add failed: {e}")
                 save_history(history, history_path)
                 taken.append(pub)
             results.append(dict(res, status="ok", title=raw["meta"]["title"], url=up.get("url"),

@@ -90,7 +90,52 @@ def main(argv=None):
     pd.add_argument("--model", default=os.environ.get("GEMINI_MODEL", ""),
                     help="Gemini model id(s), comma separated (default gemini-3.8-flash, then 3.6-flash, then 3.5-flash-lite)")
     sub.add_parser("report", help="weekly YouTube numbers -> reports/ + data/performance.json (+ issue in CI)")
+    pf = sub.add_parser("signin-finish", help="(GitHub Actions) exchange the pasted sign-in address, set up channel")
+    pf.add_argument("--no-setup", action="store_true")
+    pl = sub.add_parser("signin-link", help="print the Google consent link for the YouTube sign-in")
+    pl.add_argument("client_id")
     args = ap.parse_args(argv)
+
+    if args.cmd == "signin-link":
+        from . import youtube
+        print(youtube.auth_url(args.client_id))
+        return 0
+    if args.cmd == "signin-finish":
+        import datetime as dt
+        from . import growth, youtube
+        env = os.environ
+        cid_, sec_ = ("".join(env[k].split()) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET"))
+        tok = youtube.exchange_pasted(cid_, sec_, env.get("REDIRECT_URL", ""))
+        granted = set(tok.get("scope", "").split())
+        missing = [s_ for s_ in youtube.SCOPES if s_ not in granted]
+        ch_id, ch_title = youtube.my_channel(tok["access_token"])
+        want = "".join(env.get("YT_CHANNEL_ID", "").split())
+        if want and ch_id != want:
+            sys.exit(f"SAFETY STOP: you signed in as '{ch_title}' ({ch_id}), not The Wealth Code. Run it again "
+                     "and pick The Wealth Code. Nothing was changed.")
+        lines = [f"Signed in as **{ch_title}** ({ch_id}).", ""]
+        if missing:
+            lines.append("WARNING - these permissions were not ticked: " + ", ".join(missing))
+        if not args.no_setup and not missing:
+            hist_path = os.path.join("data", "history.json")
+            try:
+                with open(hist_path, encoding="utf-8") as f:
+                    history = json.load(f)
+            except FileNotFoundError:
+                history = []
+            growth.setup_channel(tok["access_token"], ch_id, history, dt.datetime.now(dt.timezone.utc))
+            with open(hist_path, "w", encoding="utf-8") as f:
+                json.dump(history, f, indent=1, ensure_ascii=False)
+            lines.append("Channel description, keywords, playlists and comments are set up.")
+        lines += ["", "### Copy this into the GitHub secret YT_REFRESH_TOKEN (replace the old value)", "",
+                  "```", tok["refresh_token"], "```", "",
+                  "Then tell Claude 'done' - it will delete this run so the value doesn't stay here."]
+        summary = env.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as f:
+                f.write("\n".join(lines) + "\n")
+        print(f"Signed in as {ch_title}. The new refresh token is in the run summary (not printed in the log).")
+        return 0
 
     if args.cmd == "report":
         from . import report  # standard library only - no Pillow/ffmpeg needed

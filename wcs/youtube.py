@@ -35,12 +35,19 @@ SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",
     "https://www.googleapis.com/auth/yt-analytics.readonly",
+    "https://www.googleapis.com/auth/youtube.force-ssl",  # comments, playlists, channel description
 ]
+FORCE_SSL = SCOPES[-1]
+REDIRECT = "http://127.0.0.1:8765"
 CATEGORY_EDUCATION = "27"
 
 
 class YouTubeError(RuntimeError):
     pass
+
+
+class ScopeError(YouTubeError):
+    """The saved sign-in doesn't include the permission this call needs (run the sign-in again)."""
 
 
 # ---------------------------------------------------------------- http helpers
@@ -303,3 +310,89 @@ def publish_dir(outdir, env=os.environ, _req=_request, now=None, dry_run=False, 
     with open(os.path.join(outdir, "youtube.json"), "w") as f:
         json.dump(out, f, indent=1)
     return out
+
+
+# ---------------------------------------------------------------- browser sign-in via GitHub Actions
+def auth_url(client_id, state="wealthcode"):
+    """Consent link. After approving, the browser lands on http://127.0.0.1:8765/?code=... (which
+    doesn't load - that's fine); that address is pasted into the 'YouTube sign-in' workflow."""
+    return AUTH_URL + "?" + urllib.parse.urlencode({
+        "client_id": client_id, "redirect_uri": REDIRECT, "response_type": "code",
+        "scope": " ".join(SCOPES), "access_type": "offline", "prompt": "consent", "state": state})
+
+
+def exchange_pasted(client_id, client_secret, pasted, _req=None):
+    _req = _req or _request
+    q = urllib.parse.parse_qs(urllib.parse.urlparse(pasted.strip()).query)
+    if q.get("error"):
+        raise YouTubeError(f"sign-in was cancelled or failed: {q['error'][0]}")
+    if "code" not in q:
+        raise YouTubeError("that address has no sign-in code - copy the whole address starting with http://127.0.0.1")
+    status, _, body = _req("POST", TOKEN_URL, {"Content-Type": "application/x-www-form-urlencoded"},
+                           urllib.parse.urlencode({
+                               "code": q["code"][0], "client_id": client_id, "client_secret": client_secret,
+                               "redirect_uri": REDIRECT, "grant_type": "authorization_code"}).encode())
+    tok = _json(body)
+    if status != 200 or "refresh_token" not in tok:
+        raise YouTubeError(f"token exchange failed ({status}): {tok.get('error_description', tok)}"
+                           " - the code works once and expires in minutes; sign in again")
+    return tok
+
+
+# ---------------------------------------------------------------- comments, playlists, channel
+def _write(_req, method, url, token, body):
+    status, _, raw = _req(method, url, {"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+                          json.dumps(body).encode())
+    data = _json(raw)
+    if status in (200, 201):
+        return data
+    reasons = {e.get("reason") for e in (data.get("error") or {}).get("errors", [])}
+    if status == 403 and reasons & {"insufficientPermissions", "ACCESS_TOKEN_SCOPE_INSUFFICIENT"} or \
+            "insufficient authentication scopes" in str(data).lower():
+        raise ScopeError("the saved YouTube sign-in can't do this yet - run 'YouTube sign-in' once more")
+    raise YouTubeError(f"{method} {url.split('?')[0].rsplit('/', 1)[-1]} failed ({status}): "
+                       f"{(data.get('error') or {}).get('message', data)}")
+
+
+def post_comment(token, video_id, text, _req=_request):
+    body = {"snippet": {"videoId": video_id, "topLevelComment": {"snippet": {"textOriginal": text}}}}
+    return _write(_req, "POST", f"{API}/commentThreads?part=snippet", token, body).get("id")
+
+
+def my_playlists(token, _req=_request):
+    out, page = {}, ""
+    while True:
+        status, _, body = _req("GET", f"{API}/playlists?part=snippet&mine=true&maxResults=50{page}",
+                               {"Authorization": f"Bearer {token}"})
+        data = _json(body)
+        if status != 200:
+            raise YouTubeError(f"playlists.list failed ({status}): {data}")
+        for it in data.get("items", []):
+            out[it["snippet"]["title"]] = it["id"]
+        if not data.get("nextPageToken"):
+            return out
+        page = f"&pageToken={data['nextPageToken']}"
+
+
+def create_playlist(token, title, description, _req=_request):
+    body = {"snippet": {"title": title[:150], "description": description[:5000], "defaultLanguage": "en"},
+            "status": {"privacyStatus": "public"}}
+    return _write(_req, "POST", f"{API}/playlists?part=snippet,status", token, body)["id"]
+
+
+def add_to_playlist(token, playlist_id, video_id, _req=_request):
+    body = {"snippet": {"playlistId": playlist_id, "resourceId": {"kind": "youtube#video", "videoId": video_id}}}
+    return _write(_req, "POST", f"{API}/playlistItems?part=snippet", token, body).get("id")
+
+
+def update_branding(token, channel_id, description, keywords, _req=_request):
+    status, _, body = _req("GET", f"{API}/channels?part=brandingSettings&id={channel_id}",
+                           {"Authorization": f"Bearer {token}"})
+    items = _json(body).get("items") or []
+    if status != 200 or not items:
+        raise YouTubeError(f"channels.list failed ({status})")
+    bs = items[0].get("brandingSettings") or {}
+    ch = dict(bs.get("channel") or {})
+    ch.update(description=description[:1000], keywords=keywords[:500], defaultLanguage="en")
+    return _write(_req, "PUT", f"{API}/channels?part=brandingSettings", token,
+                  {"id": channel_id, "brandingSettings": {"channel": ch}})
