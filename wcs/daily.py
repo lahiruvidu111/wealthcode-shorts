@@ -39,6 +39,40 @@ def load_performance(path=os.path.join("data", "performance.json")):
         return {}
 
 
+def find_sequel(token, history, now, _req, log=print, perf_path=os.path.join("data", "performance.json")):
+    """Fresh view counts for our recent videos -> a winner worth a Part 2 (or None). Never raises."""
+    try:
+        from . import report, sequel
+        recent = [h for h in history if h.get("video_id") and h.get("publish_at")][-90:]
+        if not recent:
+            return None
+        stats = report.video_details(token, [h["video_id"] for h in recent], _req)
+        try:
+            with open(perf_path, encoding="utf-8") as f:
+                for v in json.load(f).get("videos") or []:
+                    if v.get("id") in stats and v.get("avg_pct"):
+                        stats[v["id"]]["avg_pct"] = v["avg_pct"]
+        except (FileNotFoundError, ValueError):
+            pass
+        winner, info = sequel.pick(history, stats, now)
+        if not winner:
+            log(f"sequel: none today ({info})")
+            return None
+        raw = {}
+        try:
+            with open(os.path.join("specs", "auto", f"{winner.get('id')}.json"), encoding="utf-8") as f:
+                raw = json.load(f)
+        except (FileNotFoundError, ValueError):
+            pass
+        b = sequel.brief(winner, raw)
+        log(f"sequel: '{winner.get('title')}' has {info['views']:,} views ({info['ratio']}x the usual "
+            f"{info['median']:,.0f}) -> writing Part {b['part']}")
+        return b
+    except Exception as e:  # noqa: BLE001 - a sequel is a bonus, never a reason to fail
+        log(f"sequel check skipped: {type(e).__name__}: {e}")
+        return None
+
+
 def save_history(history, path=HISTORY):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -128,6 +162,7 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
         log(f"trends skipped: {e}")
     if hot:
         log("trending money topics: " + " | ".join(hot[:5]))
+    seq = find_sequel(token, history, now, _req, log)
     day = now.astimezone(ZoneInfo(tz)).date() + dt.timedelta(days=days_ahead)
     results = []
     for k, slot in enumerate(slots if mode == "scheduled" else slots[:1]):
@@ -150,7 +185,7 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
             raw, p = writer.write(gem, channel_titles + history, spec_id,
                                   publish if mode == "scheduled" else {}, slot_index=k,
                                   log=lambda m, s=res["slot"]: log(f"[{s}] {m}"), performance=performance,
-                                  trends=hot)
+                                  trends=hot, sequel=seq if k == 0 else None)
             log(f"[{res['slot']}] script ({p['theme']}):")
             for i, sc in enumerate(raw["scenes"], 1):
                 log(f"    {i}. [{sc['type']}] {sc['say']}")
@@ -181,6 +216,7 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
                     "hook": p["hook"], "scene_types": [s["type"] for s in raw["scenes"]],
                     "video_id": up.get("video_id"), "publish_at": up.get("publish_at"),
                     "fb_video_id": (fb or {}).get("video_id"),
+                    **({"sequel_of": raw["meta"]["sequel_of"]} if raw["meta"].get("sequel_of") else {}),
                 })
                 if growth_ok:
                     try:

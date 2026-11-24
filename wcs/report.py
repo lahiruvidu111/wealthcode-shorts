@@ -16,7 +16,7 @@ import json
 import os
 import urllib.parse
 
-from . import youtube
+from . import monetize, youtube
 
 ANALYTICS = "https://youtubeanalytics.googleapis.com/v2/reports"
 PERF = os.path.join("data", "performance.json")
@@ -110,7 +110,7 @@ def _fmt_pct(v):
     return f"{v['avg_pct']:.0f}%" if v.get("avg_pct") else "-"
 
 
-def build(env=None, now=None, _req=None, history=None):
+def build(env=None, now=None, _req=None, history=None, snapshots=None):
     env = os.environ if env is None else env
     _req = _req or youtube._request
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -167,6 +167,12 @@ def build(env=None, now=None, _req=None, history=None):
         for tag, vs in (("Best", ranked[:3]), ("Weakest", ranked[-3:][::-1] if len(ranked) > 3 else [])):
             for v in vs:
                 L.append(f"- {tag}: **{v['title']}** - {v['views']:,} views, {_fmt_pct(v)} viewed")
+    yt_m, notes_m = monetize.youtube_stats(token, cid, now, _req)
+    fb_m, fb_notes = monetize.facebook_stats(env, now, _req)
+    prev = [s for s in (snapshots or []) if s.get("date") != now.date().isoformat()]
+    L += monetize.section(yt_m, fb_m, now, prev[-1] if prev else None)
+    if notes_m or fb_notes:
+        L.append("_Tracker notes: " + "; ".join(notes_m + fb_notes) + "._")
     L += ["", "## What the autopilot is learning", ""]
     any_group = False
     for key, label in (("hook", "Hook style"), ("category", "Topic area"), ("theme", "Look")):
@@ -186,7 +192,7 @@ def build(env=None, now=None, _req=None, history=None):
           "- [ ] Skim this week's videos in YouTube Studio - anything wrong or off-brand?",
           "- [ ] Reply to a few comments (it helps the channel).",
           "- [ ] Any 'Run failed' emails from GitHub? Ask Claude to look at them."]
-    perf = {"updated": now.isoformat(), "groups": groups,
+    perf = {"updated": now.isoformat(), "groups": groups, "monetization": {"youtube": yt_m, "facebook": fb_m},
             "videos": sorted(videos.values(), key=lambda v: v.get("published") or "", reverse=True)}
     return "\n".join(L) + "\n", perf
 

@@ -135,6 +135,18 @@ def build_prompt(p, history, feedback=None):
             "  Do NOT state specific news facts, figures, dates or company names from these headlines - use only\n"
             "  general, verifiable money knowledge with your own round example numbers.\n"
             f"  If none of them fit, use this topic area instead: {p['category']}.\n")
+    elif p.get("sequel"):
+        q = p["sequel"]
+        topic_block = (
+            f"- This is PART {q['part']} of our video \"{q['title']}\", which did much better than usual - viewers\n"
+            "  want more of it. Part 1 said:\n"
+            f"  \"{q['narration'] or q['topic']}\"\n"
+            "  Answer the natural NEXT question a viewer would ask after Part 1 (go deeper, the next step, the\n"
+            "  common mistake, or the surprising flip side). Same topic, NEW information and new example numbers -\n"
+            "  never repeat Part 1's points. It must still make complete sense to someone who never saw Part 1.\n"
+            f"  Title: put \"Part {q['part']}\" in it (e.g. \"... (Part {q['part']})\"). Hook: you may open with\n"
+            f"  \"Part {q['part']}:\" but the surprise must come in the same sentence. The rule about not resembling\n"
+            "  past videos does not apply to Part 1, only to the others.\n")
     else:
         topic_block = f"- Topic area: {p['category']}. Pick a specific, concrete, surprising angle inside it.\n"
     prompt = f"""You write YouTube Shorts scripts for "The Wealth Code", a personal-finance education channel.
@@ -416,12 +428,22 @@ def review(gem, raw_spec):
 
 # ---------------------------------------------------------------- main entry
 def write(gem, history, spec_id, publish=None, attempts=4, rng=None, slot_index=0, log=print, performance=None,
-          trends=None):
+          trends=None, sequel=None):
     p = plan(history, rng, slot_index, performance)
-    if trends and slot_index == 1:  # second video of the day rides a current topic
+    check_history = history
+    if sequel and slot_index == 0:  # first video of the day: Part 2 of a recent winner
+        p["sequel"] = sequel
+        if sequel.get("category") in CATEGORIES:
+            p["category"] = sequel["category"]
+        if sequel.get("hook") in HOOKS:
+            p["hook"] = sequel["hook"]  # the opening style that worked
+        parent = " ".join((sequel.get("title") or "").split()).casefold()
+        check_history = [h for h in history if " ".join((h.get("title") or "").split()).casefold() != parent]
+    elif trends and slot_index == 1:  # second video of the day rides a current topic
         p["trend_options"] = list(trends)[:8]
     log(f"plan: theme={p['theme']} | area={p['category']} | hook={p['hook']}"
-        + (f" | timely ({len(p['trend_options'])} trends)" if p.get("trend_options") else ""))
+        + (f" | timely ({len(p['trend_options'])} trends)" if p.get("trend_options") else "")
+        + (f" | PART {sequel['part']} of '{sequel['title']}'" if p.get("sequel") else ""))
     feedback = None
     for n in range(1, attempts + 1):
         try:
@@ -432,7 +454,9 @@ def write(gem, history, spec_id, publish=None, attempts=4, rng=None, slot_index=
             continue
         raw = to_spec(draft, p, spec_id, publish)
         fix_cues(raw, log)
-        issues = check(raw, history)
+        issues = check(raw, check_history)
+        if not issues and p.get("sequel") and f"part {p['sequel']['part']}" not in raw["meta"]["title"].lower():
+            issues = [f"the title must contain 'Part {p['sequel']['part']}'"]
         if not issues:
             issues = review(gem, raw)
             stage = "review"
@@ -442,6 +466,11 @@ def write(gem, history, spec_id, publish=None, attempts=4, rng=None, slot_index=
             log(f"attempt {n}: passed - '{raw['meta']['title']}'"
                 + (f" (timely: {raw['meta']['trend']})" if raw["meta"].get("trend") else ""))
             p["category"] = raw["meta"]["category"]
+            if p.get("sequel"):
+                from .sequel import link_line
+                q = p["sequel"]
+                raw["meta"]["sequel_of"] = q["video_id"]
+                raw["meta"]["description"] = link_line(q["video_id"], q["part"]) + "\n\n" + raw["meta"]["description"]
             return raw, p
         log(f"attempt {n}: {len(issues)} problem(s) at {stage}: " + " | ".join(issues[:6]))
         feedback = {"json": json.dumps(draft, ensure_ascii=False), "issues": issues}

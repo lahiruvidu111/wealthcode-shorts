@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import os
 import sys
@@ -164,7 +165,12 @@ def main(argv=None):
                 history = json.load(f)
         except FileNotFoundError:
             history = []
-        md, perf = report.build(history=history)
+        from . import monetize
+        snaps = monetize.load_snapshots()
+        md, perf = report.build(history=history, snapshots=snaps)
+        m = perf.get("monetization") or {}
+        monetize.save_snapshot(snaps, m.get("youtube") or {}, m.get("facebook") or {},
+                               dt.datetime.fromisoformat(perf["updated"]))
         os.makedirs("reports", exist_ok=True)
         path = os.path.join("reports", f"{perf['updated'][:10]}.md")
         with open(path, "w", encoding="utf-8") as f:
