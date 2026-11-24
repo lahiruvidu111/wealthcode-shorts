@@ -16,7 +16,9 @@
    "cta"
   ],
   "video_id": "EZQkRhq4A-A",
-  "publish_at": "2026-11-24T00:00:00Z"
+  "publish_at": "2026-11-24T00:00:00Z",
+  "playlist_id": "skipped",
+  "comment_id": "failed"
  },
  {
   "id": "auto_20261124_0530",
@@ -38,7 +40,9 @@
    "cta"
   ],
   "video_id": "Lv_sbmk232k",
-  "publish_at": "2026-11-24T00:00:00Z"
+  "publish_at": "2026-11-24T00:00:00Z",
+  "playlist_id": "skipped",
+  "comment_id": "UgwKl4A2iMluZySYTcx4AaABAg"
  },
  {
   "id": "auto_20261124_2230",
@@ -60,7 +64,8 @@
    "cta"
   ],
   "video_id": "32REwbm2ixI",
-  "publish_at": "2026-11-24T17:00:00Z"
+  "publish_at": "2026-11-24T17:00:00Z",
+  "playlist_id": "skipped"
  },
  {
   "id": "auto_20261125_0530",
@@ -84,7 +89,8 @@
   ],
   "video_id": "qY5F1KZc5mI",
   "publish_at": "2026-11-25T00:00:00Z",
-  "fb_video_id": "1660656592221594"
+  "fb_video_id": "1660656592221594",
+  "playlist_id": "skipped"
  },
  {
   "id": "auto_20261125_2230",
@@ -107,6 +113,7 @@
   ],
   "video_id": "Td70uWFA2OA",
   "publish_at": "2026-11-25T17:00:00Z",
-  "fb_video_id": "1183016948004338"
+  "fb_video_id": "1183016948004338",
+  "playlist_id": "PLGzHXfsMHRQ4"
  }
 ]
