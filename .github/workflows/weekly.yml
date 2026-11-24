@@ -36,6 +36,8 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python -m wcs report
 
@@ -43,7 +45,7 @@ jobs:
         run: |
           git config user.name "wealthcode-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A reports data/performance.json
+          git add -A reports data/performance.json data/monetization.json
           if git diff --cached --quiet; then
             echo "nothing new"
           else
