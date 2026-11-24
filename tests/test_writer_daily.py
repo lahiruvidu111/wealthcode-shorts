@@ -148,6 +148,8 @@ def fake_youtube(scheduled):
         if "/playlistItems" in url:
             return 200, {}, json.dumps({"items": [{"snippet": {"title": "Why Prices End in .99",
                                                                "resourceId": {"videoId": "V1"}}}]}).encode()
+        if "/playlists" in url or "/playlistItems" in url or "/commentThreads" in url:  # old sign-in: no scope
+            return 403, {}, json.dumps({"error": {"errors": [{"reason": "insufficientPermissions"}]}}).encode()
         if "/videos?part=status" in url:
             return 200, {}, json.dumps({"items": [{"id": "V1", "status": {"publishAt": scheduled}}]}).encode()
         raise AssertionError(url)
