@@ -1,0 +1,16 @@
+[
+ {
+  "date": "2026-11-24",
+  "values": {
+   "subs": 54,
+   "shorts_90d": 57,
+   "hours_365d": 0.4,
+   "fb_followers": 15
+  },
+  "pace": {
+   "subs_per_day": 0.0,
+   "shorts_per_day": 1.8,
+   "hours_per_day": 0.0
+  }
+ }
+]

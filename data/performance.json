@@ -1,17 +1,52 @@
 {
- "updated": "2026-11-23T15:05:27.292631+00:00",
+ "updated": "2026-11-24T07:58:44.586323+00:00",
  "groups": {
   "theme": {},
   "category": {},
   "hook": {}
  },
+ "monetization": {
+  "youtube": {
+   "subs": 54,
+   "total_views": 8168,
+   "videos": 41,
+   "shorts_90d": 57,
+   "hours_365d": 0.4,
+   "shorts_per_day": 1.8,
+   "hours_per_day": 0.0,
+   "subs_per_day": 0.0
+  },
+  "facebook": {
+   "followers": 15
+  }
+ },
  "videos": [
   {
-   "id": "32REwbm2ixI",
-   "title": "The True Cost of Your New Phone 📱",
-   "published": "2026-11-23T14:37:38Z",
+   "id": "bzRJq4gUIoo",
+   "title": "The Hidden Fee Stealing Your Side Hustle Profits 💸",
+   "published": "2026-11-24T07:13:52Z",
    "privacy": "private",
-   "publish_at": "2026-11-24T17:00:00Z",
+   "publish_at": null,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "Td70uWFA2OA",
+   "title": "The Restaurant Menu Trick Hiding Inflation 🍽️",
+   "published": "2026-11-24T02:59:52Z",
+   "privacy": "private",
+   "publish_at": "2026-11-25T17:00:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "qY5F1KZc5mI",
+   "title": "What Happens If You Only Pay The Minimum? 💳",
+   "published": "2026-11-24T02:57:10Z",
+   "privacy": "private",
+   "publish_at": "2026-11-25T00:00:00Z",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -19,10 +54,20 @@
   {
    "id": "Lv_sbmk232k",
    "title": "The Hidden Cost of Leaving $50 in an Old Bank Account 🏦",
-   "published": "2026-11-23T14:35:31Z",
+   "published": "2026-11-24T00:00:10Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 16,
+   "likes": 0,
+   "comments": 1
+  },
+  {
+   "id": "32REwbm2ixI",
+   "title": "The True Cost of Your New Phone 📱",
+   "published": "2026-11-23T14:37:38Z",
    "privacy": "private",
-   "publish_at": "2026-11-24T00:00:00Z",
-   "views": 1,
+   "publish_at": "2026-11-24T17:00:00Z",
+   "views": 0,
    "likes": 0,
    "comments": 0
   },
@@ -387,7 +432,7 @@
    "published": "2026-05-03T12:30:40Z",
    "privacy": "public",
    "publish_at": null,
-   "views": 935,
+   "views": 936,
    "likes": 19,
    "comments": 2
   },
