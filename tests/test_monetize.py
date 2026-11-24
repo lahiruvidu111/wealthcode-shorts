@@ -88,3 +88,15 @@ def test_snapshots_keep_one_per_day(tmp_path):
     s = monetize.save_snapshot(s, {"subs": 12}, {"followers": 5}, NOW, path=str(p))
     assert len(s) == 1 and s[0]["values"] == {"subs": 12, "fb_followers": 5}
     assert monetize.load_snapshots(str(p)) == s
+
+
+def test_report_command_saves_tracker_snapshot(tmp_path, monkeypatch):
+    from tests.test_report import ENV, fake_req
+    from wcs import cli, youtube
+    monkeypatch.chdir(tmp_path)
+    for k, v in ENV.items():
+        monkeypatch.setenv(k, v)
+    monkeypatch.setattr(youtube, "_request", fake_req([]))
+    assert cli.main(["report"]) == 0
+    snaps = monetize.load_snapshots(str(tmp_path / "data" / "monetization.json"))
+    assert len(snaps) == 1 and "Road to monetization" in open(next((tmp_path / "reports").iterdir())).read()
