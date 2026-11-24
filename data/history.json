@@ -65,7 +65,8 @@
   ],
   "video_id": "32REwbm2ixI",
   "publish_at": "2026-11-24T17:00:00Z",
-  "playlist_id": "skipped"
+  "playlist_id": "skipped",
+  "comment_id": "Ugz2e-LQewMu7z4hjId4AaABAg"
  },
  {
   "id": "auto_20261125_0530",
@@ -115,5 +116,55 @@
   "publish_at": "2026-11-25T17:00:00Z",
   "fb_video_id": "1183016948004338",
   "playlist_id": "PLGzHXfsMHRQ4"
+ },
+ {
+  "id": "auto_20261126_0530",
+  "date": "2026-11-26",
+  "slot": "05:30",
+  "title": "Why Saving Leftover Cash Keeps You Broke 💸",
+  "topic": "pay yourself first vs saving leftovers",
+  "theme": "dusk",
+  "category": "saving habits",
+  "trend": "",
+  "hook": "a side-by-side comparison (choice A vs choice B)",
+  "scene_types": [
+   "versus",
+   "story_text",
+   "talk",
+   "statement",
+   "tile_grid",
+   "checklist",
+   "story_text",
+   "cta"
+  ],
+  "video_id": "t_0I07MP_Lg",
+  "publish_at": "2026-11-26T00:00:00Z",
+  "fb_video_id": "1625205062959431",
+  "playlist_id": "skipped"
+ },
+ {
+  "id": "auto_20261126_2230",
+  "date": "2026-11-26",
+  "slot": "22:30",
+  "title": "The Hidden $5 Delivery Fee Surcharge 📦",
+  "topic": "delivery fee surcharges and checkout inflation",
+  "theme": "navy_gold",
+  "category": "spending psychology and marketing tricks",
+  "trend": "Could a City Council Bill Really Raise Amazon Prices by $5?",
+  "hook": "a shocking number on screen in the first second",
+  "scene_types": [
+   "big_number",
+   "story_text",
+   "flow",
+   "statement",
+   "bar_chart",
+   "checklist",
+   "talk",
+   "cta"
+  ],
+  "video_id": "lJcIYfs7Ol0",
+  "publish_at": "2026-11-26T17:00:00Z",
+  "fb_video_id": "997023622961026",
+  "playlist_id": "PLYCaBVvUhMGI"
  }
 ]

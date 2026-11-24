@@ -1,0 +1,215 @@
+{
+ "id": "auto_20261126_2230",
+ "theme": "navy_gold",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "five",
+  "checkout",
+  "surcharge",
+  "sixty",
+  "two hundred",
+  "batching"
+ ],
+ "publish": {
+  "date": "2026-11-26",
+  "time": "22:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "The Hidden $5 Delivery Fee Surcharge 📦",
+  "description": "Local city council bills and new delivery surcharges are quietly adding extra dollars to every online order. Here is how small delivery fees drain your budget and the simple habit to stop them.\n\nHave delivery fees changed how often you order online? Comment below 👇\n\n#personalfinance #moneytips #shorts #spending",
+  "tags": [
+   "delivery fee surcharge",
+   "online shopping fees",
+   "hidden checkout costs",
+   "city delivery bill",
+   "spending habits",
+   "personal finance tips",
+   "wealth code"
+  ],
+  "fb_caption": "Small delivery surcharges seem harmless until they add $260 a year to your orders. 📦 Here is how they work and the one habit to fix it. Have delivery fees changed how often you order? Comment below 👇\n\nEducational only.\n\n#personalfinance #moneytips #shorts #reels",
+  "topic": "delivery fee surcharges and checkout inflation",
+  "category": "spending psychology and marketing tricks",
+  "hook": "a shocking number on screen in the first second",
+  "hook_text": "$5 DELIVERY TRAP",
+  "trend": "Could a City Council Bill Really Raise Amazon Prices by $5?"
+ },
+ "scenes": [
+  {
+   "type": "big_number",
+   "say": "A simple five dollar city delivery surcharge is hitting online checkouts right now.",
+   "params": {
+    "value": 5,
+    "from": 0,
+    "prefix": "+$",
+    "decimals": 0,
+    "size": 220,
+    "y": 740,
+    "count_at": "@five",
+    "count_dur": 0.5,
+    "label_bottom": "Added fee at checkout",
+    "label_bottom_at": "@checkouts"
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "NEW SURCHARGE",
+     "tone": "bad",
+     "at": "@surcharge",
+     "until": "@right",
+     "x": 540,
+     "y": 1050
+    }
+   ]
+  },
+  {
+   "type": "story_text",
+   "say": "City leaders propose small fees on deliveries to fund local road repairs.",
+   "params": {
+    "lines": [
+     {
+      "text": "Cities add delivery fees",
+      "size": 75
+     },
+     {
+      "text": "to fund local roads.",
+      "tone": "accent",
+      "size": 75
+     }
+    ],
+    "y": 520
+   },
+   "character": {
+    "x": 540,
+    "y": 1400,
+    "mood": "neutral",
+    "mood_after": "unsure",
+    "scale": 1.05
+   }
+  },
+  {
+   "type": "flow",
+   "say": "Retailers simply pass that cost directly to your cart, adding extra fees at checkout.",
+   "headline": "How the fee moves",
+   "params": {
+    "from": {
+     "label": "City Bill",
+     "icon": "bank"
+    },
+    "to": {
+     "label": "Your Cart",
+     "icon": "wallet"
+    },
+    "coins": 4,
+    "start_at": "@pass",
+    "end_at": "@checkout",
+    "counter": {
+     "from": 0,
+     "to": 5,
+     "prefix": "+$",
+     "label": "Added cost",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "statement",
+   "say": "You think you are spending twenty dollars, but fees bump the total to twenty five.",
+   "headline": "Checkout breakdown",
+   "params": {
+    "title": "Online order",
+    "rows": [
+     {
+      "name": "Item subtotal",
+      "amount": "$20.00"
+     },
+     {
+      "name": "City surcharge",
+      "amount": "$5.00"
+     }
+    ],
+    "highlight": 1,
+    "highlight_at": "@fees",
+    "total": {
+     "label": "Final total",
+     "amount": "$25.00",
+     "at": "@twenty#2",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "bar_chart",
+   "say": "Order just once a week, and that tiny surcharge quietly steals two hundred sixty dollars a year.",
+   "headline": "Yearly impact",
+   "params": {
+    "title": "Annual delivery fee cost",
+    "bars": [
+     {
+      "label": "3 Months",
+      "value": 65
+     },
+     {
+      "label": "6 Months",
+      "value": 130
+     },
+     {
+      "label": "12 Months",
+      "value": 260
+     }
+    ],
+    "highlight": 2,
+    "prefix": "$",
+    "show_values": true,
+    "grow_at": "@once",
+    "note": "52 orders per year at $5 fee"
+   }
+  },
+  {
+   "type": "checklist",
+   "say": "The fix: combine small weekly orders into one monthly purchase to pay the fee once.",
+   "headline": "Smart shopper habit",
+   "params": {
+    "items": [
+     {
+      "text": "Group small purchases",
+      "at": "@combine"
+     },
+     {
+      "text": "Pay surcharge only once",
+      "at": "@once"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "talk",
+   "say": "Batching your online shopping protects your budget from death by a thousand micro fees.",
+   "params": {
+    "mood": "neutral",
+    "mood_after": "happy",
+    "mood_at": "@protects",
+    "bubble": "Batch orders to save!",
+    "bubble_at": "@protects",
+    "pose": "point"
+   }
+  },
+  {
+   "type": "cta",
+   "say": "Have delivery fees changed how often you order online? Comment below.",
+   "params": {
+    "line1": "Are delivery fees",
+    "line2": "changing habits?",
+    "sub": "Comment below",
+    "sub_at": "@comment"
+   }
+  }
+ ]
+}

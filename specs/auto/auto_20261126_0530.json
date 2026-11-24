@@ -1,0 +1,212 @@
+{
+ "id": "auto_20261126_0530",
+ "theme": "dusk",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "leftovers",
+  "broke",
+  "payday",
+  "wealth",
+  "automatic",
+  "first"
+ ],
+ "publish": {
+  "date": "2026-11-26",
+  "time": "05:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "Why Saving Leftover Cash Keeps You Broke 💸",
+  "description": "If you wait until the end of the month to save, you'll end up with zero. Here is why pay yourself first works every single time.\n\nDo you save on payday or at the end of the month? Comment below 👇\n\n#personalfinance #moneytips #shorts #wealthbuilding",
+  "tags": [
+   "saving habits",
+   "pay yourself first",
+   "budgeting tips",
+   "personal finance",
+   "how to save money",
+   "wealth building",
+   "money tricks",
+   "the wealth code"
+  ],
+  "fb_caption": "If you wait until the end of the month to save, you'll end up with zero. 💸 Here's why automating your savings on payday changes everything.\n\nNot financial advice.\n\n#personalfinance #moneytips #wealth #reels",
+  "topic": "pay yourself first vs saving leftovers",
+  "category": "saving habits",
+  "hook": "a side-by-side comparison (choice A vs choice B)",
+  "hook_text": "THE PAYDAY SAVINGS TRICK",
+  "trend": ""
+ },
+ "scenes": [
+  {
+   "type": "versus",
+   "say": "Saving leftovers keeps you broke. Saving on payday builds real wealth.",
+   "headline": "The Savings Choice",
+   "params": {
+    "left": {
+     "label": "Option A",
+     "value": "Save Last",
+     "sub": "$0 saved",
+     "tone": "bad"
+    },
+    "right": {
+     "label": "Option B",
+     "value": "Save First",
+     "sub": "$200 saved",
+     "tone": "good"
+    },
+    "left_at": "@leftovers",
+    "right_at": "@payday",
+    "highlight": "right",
+    "highlight_at": "@wealth"
+   }
+  },
+  {
+   "type": "story_text",
+   "say": "Most people wait until the last day of the month to move money into savings.",
+   "params": {
+    "lines": [
+     {
+      "text": "Wait until month end",
+      "size": 80
+     },
+     {
+      "text": "to save leftover cash...",
+      "tone": "accent",
+      "size": 80,
+      "at": "@savings"
+     }
+    ],
+    "y": 520
+   },
+   "character": {
+    "x": 540,
+    "y": 1430,
+    "mood": "neutral",
+    "mood_after": "unsure",
+    "mood_at": "@savings",
+    "scale": 1.1
+   }
+  },
+  {
+   "type": "talk",
+   "say": "Your brain treats available cash as safe to spend. Small purchases slowly erase your margin.",
+   "headline": "Parkinson's Law",
+   "params": {
+    "mood": "neutral",
+    "mood_after": "sad",
+    "mood_at": "@erase",
+    "bubble": "Spending expands to match income!",
+    "bubble_at": "@erase",
+    "pose": "point"
+   }
+  },
+  {
+   "type": "statement",
+   "say": "If you earn three thousand dollars, bills and daily spend easily devour all three thousand.",
+   "params": {
+    "title": "Monthly Cash Flow",
+    "rows": [
+     {
+      "name": "Paycheck",
+      "amount": "+$3,000"
+     },
+     {
+      "name": "Fixed Bills",
+      "amount": "-$1,800"
+     },
+     {
+      "name": "Daily Expenses",
+      "amount": "-$1,200"
+     }
+    ],
+    "total": {
+     "label": "Leftover Cash",
+     "amount": "$0",
+     "at": "@devour",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "tile_grid",
+   "say": "By saving two hundred dollars on payday instead, you stack twenty-four hundred dollars every single year.",
+   "headline": "1 Year of Savings",
+   "params": {
+    "count": 12,
+    "cols": 4,
+    "label_fmt": "M{i}",
+    "tile_text": "$200",
+    "tone": "good",
+    "fill_at": "@payday",
+    "per_tile": 200,
+    "counter": {
+     "label": "Total Saved",
+     "prefix": "$"
+    },
+    "total": {
+     "text": "$2,400 Saved!",
+     "at": "@year"
+    }
+   }
+  },
+  {
+   "type": "checklist",
+   "say": "The fix is simple. Schedule an automatic transfer for the morning after your paycheck arrives.",
+   "headline": "The Payday Rule",
+   "params": {
+    "items": [
+     {
+      "text": "Set auto-transfer",
+      "at": "@morning"
+     },
+     {
+      "text": "Pay yourself on Day 1",
+      "at": "@paycheck"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "story_text",
+   "say": "When you move money out of sight immediately, you effortlessly spend less without feeling restricted.",
+   "params": {
+    "lines": [
+     {
+      "text": "Out of sight,",
+      "size": 80
+     },
+     {
+      "text": "out of mind.",
+      "tone": "good",
+      "size": 80,
+      "at": "@effortlessly"
+     }
+    ],
+    "y": 520
+   },
+   "character": {
+    "x": 540,
+    "y": 1430,
+    "mood": "neutral",
+    "mood_after": "happy",
+    "mood_at": "@effortlessly",
+    "scale": 1.1
+   }
+  },
+  {
+   "type": "cta",
+   "say": "Do you save your money on payday or at the end of the month? Comment below!",
+   "params": {
+    "line1": "Do you save on",
+    "line2": "Payday or End?",
+    "sub_at": "@comment"
+   }
+  }
+ ]
+}
