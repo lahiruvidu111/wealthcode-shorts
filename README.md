@@ -128,6 +128,26 @@ outro cards with music, chapters in the description and a generated 1280x720 thu
 scheduled for 18:30 on YouTube (added to "Weekly Money Recaps") and on the Facebook Page as a normal
 video. Needs at least 3 public autopilot videos that week. Custom thumbnails need a phone-verified channel.
 
+## Sequels of winners
+
+Every daily run fetches fresh view counts for the autopilot's recent Shorts (`wcs/sequel.py`). A video is a
+winner when, 2-21 days after going public, it has at least 2x the median views of the other recent Shorts
+(and 300+ views), and - once retention data exists - it held viewers at least as well as usual. The first
+slot of the day then becomes "Part 2" of it: same topic area and opening style, the next question a viewer
+would ask, new numbers, "Part 2" in the title, and "Watch part 1: <link>" at the top of the description.
+One sequel per winner (a winning Part 2 gets a Part 3), at most one every 2 days. History records
+`sequel_of`.
+
+## Monetization tracker (weekly report)
+
+The Monday report has a "Road to monetization" section (`wcs/monetize.py`): subscribers, Shorts views in the
+last 90 days and long-form watch hours in the last 12 months against the YouTube Partner Program targets
+(today: 1,000 subs + 10M Shorts views or 4,000 hours; new applicants from 1 Feb 2027: 20M or 8,000), the
+28-day pace and an estimated date, the early fan-funding tier, and Facebook Page followers (plus minutes
+viewed if the token can read insights) against Facebook's usual 10,000 followers / 600,000 minutes.
+Week-over-week changes come from `data/monetization.json`. Analytics figures are close to YouTube's
+"qualified" counts; YouTube Studio > Earn is the official number.
+
 ## Channel growth basics
 
 With the `youtube.force-ssl` permission (Actions -> **YouTube sign-in**, one time):
