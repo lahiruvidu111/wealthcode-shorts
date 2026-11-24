@@ -1,0 +1,49 @@
+name: YouTube sign-in
+
+# One-time (re)sign-in that adds a permission, without any terminal:
+#  1. open the Google consent link, approve, copy the http://127.0.0.1:8765/?code=... address
+#  2. paste it here and run. The run sets up the channel and puts the new refresh token in its
+#     summary -> copy it into the YT_REFRESH_TOKEN secret, then delete the run.
+on:
+  workflow_dispatch:
+    inputs:
+      redirect_url:
+        description: "The whole address your browser showed after approving (starts with http://127.0.0.1:8765/?)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-shorts
+  cancel-in-progress: false
+
+jobs:
+  signin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Exchange the code and set up the channel
+        env:
+          REDIRECT_URL: ${{ github.event.inputs.redirect_url }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
+        run: python -m wcs signin-finish
+
+      - name: Save playlist and comment state
+        run: |
+          git config user.name "wealthcode-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data
+          if ! git diff --cached --quiet; then
+            git commit -m "Channel setup: playlists and comments"
+            git pull --rebase -q
+            git push
+          fi
