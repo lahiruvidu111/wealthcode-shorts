@@ -94,7 +94,20 @@ def main(argv=None):
     pf.add_argument("--no-setup", action="store_true")
     pl = sub.add_parser("signin-link", help="print the Google consent link for the YouTube sign-in")
     pl.add_argument("client_id")
+    pw = sub.add_parser("weekly", help="build + upload the weekly long video from this week's Shorts")
+    pw.add_argument("--mode", choices=["scheduled", "test"], default="scheduled")
+    pw.add_argument("--time", default="18:30", help="publish time (Sri Lanka) for scheduled mode")
     args = ap.parse_args(argv)
+
+    if args.cmd == "weekly":
+        from . import weekly
+        res = weekly.run(mode=args.mode, publish_time=args.time)
+        print(json.dumps(res, indent=1, ensure_ascii=False))
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as f:
+                f.write("### Weekly video\n\n" + "\n".join(f"- **{k}**: {v}" for k, v in res.items()) + "\n")
+        return 1 if res.get("fb_error") else 0
 
     if args.cmd == "signin-link":
         from . import youtube

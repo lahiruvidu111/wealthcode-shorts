@@ -396,3 +396,15 @@ def update_branding(token, channel_id, description, keywords, _req=_request):
     ch.update(description=description[:1000], keywords=keywords[:500], defaultLanguage="en")
     return _write(_req, "PUT", f"{API}/channels?part=brandingSettings", token,
                   {"id": channel_id, "brandingSettings": {"channel": ch}})
+
+
+def set_thumbnail(token, video_id, jpeg_path, _req=_request):
+    """Custom thumbnail (needs a phone-verified channel; otherwise YouTube answers 403)."""
+    with open(jpeg_path, "rb") as f:
+        data = f.read()
+    url = f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={video_id}&uploadType=media"
+    status, _, body = _req("POST", url, {"Authorization": f"Bearer {token}", "Content-Type": "image/jpeg",
+                                         "Content-Length": str(len(data))}, data)
+    if status != 200:
+        raise YouTubeError(f"thumbnail upload failed ({status}): {(_json(body).get('error') or {}).get('message', '')}")
+    return True

@@ -142,3 +142,29 @@ def enabled(env):
 def env_creds(env):
     return "".join(env["FB_PAGE_ID"].split()), "".join(env["FB_PAGE_TOKEN"].split())
 
+
+
+def publish_video(video_path, title, description, page_id, token, publish_at=None, _req=None):
+    """Regular (long) Page video, scheduled like the Reels. Multipart upload to graph-video."""
+    import uuid
+    _req = _req or youtube._request
+    fields = {"title": title[:255], "description": description[:5000], "access_token": token}
+    if publish_at:
+        when = int(dt.datetime.fromisoformat(publish_at.replace("Z", "+00:00")).timestamp())
+        fields.update(published="false", scheduled_publish_time=str(when))
+    boundary = "wcs" + uuid.uuid4().hex
+    parts = []
+    for k, v in fields.items():
+        parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode())
+    with open(video_path, "rb") as f:
+        blob = f.read()
+    parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"source\"; filename=\"video.mp4\"\r\n"
+                 f"Content-Type: video/mp4\r\n\r\n".encode() + blob + b"\r\n")
+    parts.append(f"--{boundary}--\r\n".encode())
+    body = b"".join(parts)
+    status, _, raw = _req("POST", f"https://graph-video.facebook.com/{VERSION}/{page_id}/videos",
+                          {"Content-Type": f"multipart/form-data; boundary={boundary}"}, body)
+    data = youtube._json(raw)
+    if status != 200 or not data.get("id"):
+        raise FacebookError(f"Page video upload failed: {_err(data)}")
+    return data["id"]

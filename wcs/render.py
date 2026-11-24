@@ -14,6 +14,9 @@ from .scenes import REGISTRY
 from .scenes.base import Ctx, background, brand, draw_character, draw_overlays, header
 
 FADE_IN = 0.15
+PUNCH = 0.045      # scene-start punch-in (zoom out from 104.5% to 100%) - pairs with the whoosh
+DRIFT = 0.018      # slow camera drift (zoom in by 1.8% across a scene) - keeps the frame alive
+LOOP = 0.25        # last 0.25 s cross-fades into the first frame so replays feel seamless
 
 
 class Composer:
@@ -45,14 +48,57 @@ class Composer:
         c.owner = "scene"
         draw_character(c, rel, ctx, sc.character)
         draw_overlays(c, rel, ctx, sc.overlays)
+        if idx == 0:
+            self._hook_banner(c, rel)
         self.captions.draw(c, T)
+        if not self.spec.meta.get("no_progress"):
+            self._progress(c, T)
         return c, idx, rel
 
-    def frame(self, T, idx=None):
+    def _hook_banner(self, c, rel):
+        """Scroll-stopper text at the top of the first scene, visible from the very first frame."""
+        txt = (self.spec.meta.get("hook_text") or "").strip().upper()
+        if not txt:
+            return
+        th = self.theme
+        c.owner = "hook"
+        size = c.fit_size(txt, 50, 860)
+        w = c.text_width(txt, size) + 70
+        pulse = 1 + 0.03 * max(0.0, 1 - rel / 0.4)
+        h = 84 * pulse
+        c.rect(W / 2 - w * pulse / 2, 122, w * pulse, h, th.accent, r=22)
+        ink = (255, 255, 255) if sum(th.accent) / 3 < 140 else (16, 18, 28)
+        c.text(W / 2, 122 + h / 2, txt, size * pulse, ink)
+        c.owner = "scene"
+
+    def _progress(self, c, T):
+        """Thin progress bar along the top edge."""
+        th = self.theme
+        k = max(0.0, min(1.0, T / max(self.tl.duration, 0.01)))
+        c.rect(0, 0, W, 9, th.soft_accent)
+        c.rect(0, 0, W * k, 9, th.accent)
+
+    def frame(self, T, idx=None, motion=True):
         c, idx, rel = self.canvas_at(T, idx)
         im = c.output()
+        if motion:
+            a, b = self.tl.windows[idx]
+            k = max(0.0, min(1.0, rel / max(b - a, 0.01)))
+            z = 1 + DRIFT * k
+            if idx > 0:
+                p = max(0.0, 1 - rel / 0.28)
+                z += PUNCH * p * p
+            if z > 1.0005:
+                cw, ch = W / z, H / z
+                x0, y0 = (W - cw) / 2, (H - ch) / 2
+                im = im.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch))
         if idx > 0 and rel < FADE_IN:
             im = Image.blend(Image.new("RGB", im.size, self.theme.bg), im, rel / FADE_IN)
+        tail = self.tl.duration - T
+        if motion and tail < LOOP:
+            if not hasattr(self, "_first"):
+                self._first = self.frame(0.0, 0, motion=True)
+            im = Image.blend(im, self._first, max(0.0, min(1.0, 1 - tail / LOOP)) ** 2)
         return im
 
     def frame_ranges(self):

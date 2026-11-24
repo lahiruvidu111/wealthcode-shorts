@@ -126,12 +126,22 @@ def _example():
 
 def build_prompt(p, history, feedback=None):
     past = "\n".join(f"- {h.get('title')} ({h.get('topic', '')})" for h in history[-80:]) or "- (none yet)"
+    if p.get("trend_options"):
+        opts = "\n".join(f"  - {t}" for t in p["trend_options"])
+        topic_block = (
+            "- This one is TIMELY. People are currently reading/searching about:\n" + opts + "\n"
+            "  Pick the ONE that best fits a personal-finance lesson and build the video around the timeless money\n"
+            "  lesson behind it (how it works, what it really costs, one habit). Name the current topic in the hook.\n"
+            "  Do NOT state specific news facts, figures, dates or company names from these headlines - use only\n"
+            "  general, verifiable money knowledge with your own round example numbers.\n"
+            f"  If none of them fit, use this topic area instead: {p['category']}.\n")
+    else:
+        topic_block = f"- Topic area: {p['category']}. Pick a specific, concrete, surprising angle inside it.\n"
     prompt = f"""You write YouTube Shorts scripts for "The Wealth Code", a personal-finance education channel.
 Audience: young adults worldwide, English. Goal: viewers watch to the end.
 
 Write ONE new Short.
-- Topic area: {p['category']}. Pick a specific, concrete, surprising angle inside it.
-- Opening style: {p['hook']}.
+{topic_block}- Opening style: {p['hook']}.
 - Must NOT repeat or closely resemble any past video:
 {past}
 
@@ -147,6 +157,10 @@ SCRIPT RULES
   7. TAKEAWAY: one memorable sentence that sums it up.
   8. CTA (last scene): a question that invites comments.
 - Each scene's narration should be 12-22 words: give every idea room to land.
+- Keep the screen moving: in every scene give at least one element an *_at cue or an overlay, so something
+  new appears every 2-4 seconds (a stamp, a number, a ticked item, a highlighted card).
+- hook_text: 2-5 punchy words (max 28 characters) shown as a banner at the top from the very first frame,
+  e.g. "THIS FEE IS A TRAP" or "STOP ROUNDING DOWN". It must make a scroller stop; no emoji.
 - Plain spoken English, short sentences. Numbers must be correct; show simple maths so a viewer can check it.
 - Use round, realistic example numbers in US dollars and say they are examples where it matters.
 - Educational only: explain how money works. Never tell the viewer to buy/sell a specific stock, coin or product,
@@ -158,7 +172,8 @@ SCRIPT RULES
 
 {SCENE_GUIDE}
 OUTPUT: only a JSON object (no markdown) with keys:
-topic (short), title (<= 60 chars, curiosity, max 1 emoji), description (2-3 sentences + a comment question +
+topic (short), category (copy exactly one of: {" | ".join(CATEGORIES)}),
+trend (the current topic you used, or ""), hook_text, title (<= 60 chars, curiosity, max 1 emoji), description (2-3 sentences + a comment question +
 3-4 hashtags incl. #shorts), tags (6-10 short tags), fb_caption, emphasis (3-6 key words from the narration),
 scenes (list of {{type, say, headline?, tag?, params, overlays?, character?}}).
 
@@ -271,6 +286,7 @@ def fix_cues(raw_spec, log=None):
 
 
 def to_spec(draft, p, spec_id, publish=None, voice=None):
+    cat = draft.get("category") if draft.get("category") in CATEGORIES else p["category"]
     return {
         "id": spec_id,
         "theme": p["theme"],
@@ -280,7 +296,9 @@ def to_spec(draft, p, spec_id, publish=None, voice=None):
         "publish": publish or {},
         "meta": {"title": draft.get("title", ""), "description": draft.get("description", ""),
                  "tags": draft.get("tags") or [], "fb_caption": draft.get("fb_caption", ""),
-                 "topic": draft.get("topic", ""), "category": p["category"], "hook": p["hook"]},
+                 "topic": draft.get("topic", ""), "category": cat, "hook": p["hook"],
+                 "hook_text": (draft.get("hook_text") or "").strip(),
+                 "trend": (draft.get("trend") or "").strip() if p.get("trend_options") else ""},
         "scenes": draft.get("scenes") or [],
     }
 
@@ -316,6 +334,11 @@ def check(raw_spec, history, layout=True):
         issues.append("title missing or longer than 70 characters")
     if "#" in title:
         issues.append("no hashtags in the title")
+    hook_text = (m.get("hook_text") or "").strip()
+    if not hook_text:
+        issues.append("add hook_text: 2-5 punchy words for the top banner")
+    elif len(hook_text) > 28 or len(hook_text.split()) > 6:
+        issues.append(f"hook_text '{hook_text}' is too long; max 28 characters, 2-5 words")
     desc = m.get("description") or ""
     if len(desc) < 60:
         issues.append("description too short")
@@ -392,9 +415,13 @@ def review(gem, raw_spec):
 
 
 # ---------------------------------------------------------------- main entry
-def write(gem, history, spec_id, publish=None, attempts=4, rng=None, slot_index=0, log=print, performance=None):
+def write(gem, history, spec_id, publish=None, attempts=4, rng=None, slot_index=0, log=print, performance=None,
+          trends=None):
     p = plan(history, rng, slot_index, performance)
-    log(f"plan: theme={p['theme']} | area={p['category']} | hook={p['hook']}")
+    if trends and slot_index == 1:  # second video of the day rides a current topic
+        p["trend_options"] = list(trends)[:8]
+    log(f"plan: theme={p['theme']} | area={p['category']} | hook={p['hook']}"
+        + (f" | timely ({len(p['trend_options'])} trends)" if p.get("trend_options") else ""))
     feedback = None
     for n in range(1, attempts + 1):
         try:
@@ -412,7 +439,9 @@ def write(gem, history, spec_id, publish=None, attempts=4, rng=None, slot_index=
         else:
             stage = "checks"
         if not issues:
-            log(f"attempt {n}: passed - '{raw['meta']['title']}'")
+            log(f"attempt {n}: passed - '{raw['meta']['title']}'"
+                + (f" (timely: {raw['meta']['trend']})" if raw["meta"].get("trend") else ""))
+            p["category"] = raw["meta"]["category"]
             return raw, p
         log(f"attempt {n}: {len(issues)} problem(s) at {stage}: " + " | ".join(issues[:6]))
         feedback = {"json": json.dumps(draft, ensure_ascii=False), "issues": issues}

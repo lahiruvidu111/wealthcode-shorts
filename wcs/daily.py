@@ -91,7 +91,8 @@ def render_spec(raw, out_root="out", workers=4, log=print):
 
 def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="scheduled",
         history_path=HISTORY, out_root="out", env=None, now=None, _req=None,
-        render=render_spec, upload=youtube.publish_dir, fb_publish=facebook.publish_reel, log=print):
+        render=render_spec, upload=youtube.publish_dir, fb_publish=facebook.publish_reel, log=print,
+        fetch_trends=True):
     env = os.environ if env is None else env
     _req = _req or youtube._request
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -119,6 +120,14 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
     known = {(h.get("title") or "").casefold() for h in history}
     channel_titles = [{"title": t} for _, t in uploads if t and t.casefold() not in known]
 
+    try:
+        from . import trends as trendmod
+        hot = trendmod.current(log=log) if fetch_trends else []
+    except Exception as e:  # never let trends stop a run
+        hot = []
+        log(f"trends skipped: {e}")
+    if hot:
+        log("trending money topics: " + " | ".join(hot[:5]))
     day = now.astimezone(ZoneInfo(tz)).date() + dt.timedelta(days=days_ahead)
     results = []
     for k, slot in enumerate(slots if mode == "scheduled" else slots[:1]):
@@ -140,7 +149,8 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
         try:
             raw, p = writer.write(gem, channel_titles + history, spec_id,
                                   publish if mode == "scheduled" else {}, slot_index=k,
-                                  log=lambda m, s=res["slot"]: log(f"[{s}] {m}"), performance=performance)
+                                  log=lambda m, s=res["slot"]: log(f"[{s}] {m}"), performance=performance,
+                                  trends=hot)
             log(f"[{res['slot']}] script ({p['theme']}):")
             for i, sc in enumerate(raw["scenes"], 1):
                 log(f"    {i}. [{sc['type']}] {sc['say']}")
@@ -167,7 +177,7 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
                     json.dump(raw, f, indent=1, ensure_ascii=False)
                 history.append({
                     "id": spec_id, "date": day.isoformat(), "slot": slot, "title": raw["meta"]["title"],
-                    "topic": raw["meta"].get("topic", ""), "theme": p["theme"], "category": p["category"],
+                    "topic": raw["meta"].get("topic", ""), "theme": p["theme"], "category": p["category"], "trend": raw["meta"].get("trend", ""),
                     "hook": p["hook"], "scene_types": [s["type"] for s in raw["scenes"]],
                     "video_id": up.get("video_id"), "publish_at": up.get("publish_at"),
                     "fb_video_id": (fb or {}).get("video_id"),

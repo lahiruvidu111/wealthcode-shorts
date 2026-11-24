@@ -47,6 +47,7 @@ PLAYLIST_TITLES = {
     "income and side income basics": "Income & Side Income Basics",
     "emergency funds and insurance basics": "Emergency Funds & Insurance Basics",
     "scams and money safety": "Scams & Money Safety",
+    "weekly recap": "Weekly Money Recaps",
 }
 
 
