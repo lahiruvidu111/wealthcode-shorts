@@ -107,3 +107,18 @@ def test_signin_exchange_without_pkce():
     with pytest.raises(youtube.YouTubeError, match="cancelled"):
         youtube.exchange_pasted("cid", "sec", "http://127.0.0.1:8765/?error=access_denied", req)
     assert youtube.FORCE_SSL in urllib.parse.unquote(youtube.auth_url("cid"))
+
+
+def test_setup_skips_deleted_videos_and_keeps_going(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    yt = FakeYT()
+    base = yt.__call__
+
+    def req(method, url, headers=None, data=None, timeout=120):
+        if "/playlistItems" in url and b'"GONE"' in data:
+            return 404, {}, json.dumps({"error": {"message": "Video not found."}}).encode()
+        return base(method, url, headers, data, timeout)
+
+    hist = [{"video_id": "GONE", "category": "money myths"}, {"video_id": "V2", "category": "money myths"}]
+    added, _ = growth.setup_channel("AT", "UCok", hist, NOW, req, log=lambda m: None)
+    assert added == 1 and hist[0]["playlist_id"] == "skipped" and hist[1]["playlist_id"].startswith("PL")
