@@ -115,7 +115,6 @@ def main(argv=None):
         print(youtube.auth_url(args.client_id))
         return 0
     if args.cmd == "signin-finish":
-        import datetime as dt
         from . import growth, youtube
         env = os.environ
         cid_, sec_ = ("".join(env[k].split()) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET"))
