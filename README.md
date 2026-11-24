@@ -13,7 +13,7 @@ spec.json ──► timing (Google TTS | ElevenLabs | your mp3 | estimate) ─�
 ```bash
 pip install -r requirements.txt     # Pillow, pytest
 # ffmpeg + ffprobe must be on PATH
-python -m pytest -q                 # 71 tests
+python -m pytest -q                 # 77 tests
 ```
 
 ## Commands
@@ -104,6 +104,17 @@ python -m wcs daily --slots 07:00 --days-ahead 2
 Secrets: `GEMINI_API_KEY` (optional - falls back to `GOOGLE_TTS_API_KEY` if that
 key is also allowed to use the Generative Language API), `GOOGLE_TTS_API_KEY`,
 and the four `YT_*` secrets. Override the model with the `GEMINI_MODEL` env var.
+
+## Channel growth basics
+
+With the `youtube.force-ssl` permission (Actions -> **YouTube sign-in**, one time):
+
+* the channel comments on each autopilot video once it is public, asking the video's closing question
+  (the API can't pin comments - pin it in Studio if you want);
+* every autopilot video is added to a public playlist for its topic area (created on first use);
+* the channel description and keywords are set for finance search (`wcs/growth.py`).
+
+Without that permission these steps are skipped and everything else keeps working.
 
 ## Music and sound effects
 
