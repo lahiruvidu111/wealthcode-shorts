@@ -131,8 +131,14 @@ def setup_channel(token, channel_id, history, now, _req=youtube._request, log=pr
     log("channel description and keywords updated")
     added = 0
     for h in history:
-        if add_to_topic_playlist(token, h, _req):
-            added += 1
+        try:
+            if add_to_topic_playlist(token, h, _req):
+                added += 1
+        except youtube.ScopeError:
+            raise
+        except youtube.YouTubeError as e:  # e.g. the video was deleted
+            h["playlist_id"] = "skipped"
+            log(f"skipped {h.get('video_id')} ({h.get('title')}): {e}")
     log(f"added {added} video(s) to topic playlists")
     n = post_due_comments(token, history, now, _req, log=log)
     log(f"posted {n} comment(s)")

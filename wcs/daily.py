@@ -180,6 +180,7 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
                         growth_ok = False
                         log(f"playlists skipped: {e}")
                     except youtube.YouTubeError as e:
+                        history[-1]["playlist_id"] = "skipped"
                         log(f"[{res['slot']}] playlist add failed: {e}")
                 save_history(history, history_path)
                 taken.append(pub)

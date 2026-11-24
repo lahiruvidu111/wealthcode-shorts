@@ -113,27 +113,34 @@ def main(argv=None):
         if want and ch_id != want:
             sys.exit(f"SAFETY STOP: you signed in as '{ch_title}' ({ch_id}), not The Wealth Code. Run it again "
                      "and pick The Wealth Code. Nothing was changed.")
-        lines = [f"Signed in as **{ch_title}** ({ch_id}).", ""]
+        summary = env.get("GITHUB_STEP_SUMMARY")
+
+        def out(lines):
+            if summary:
+                with open(summary, "a", encoding="utf-8") as f:
+                    f.write("\n".join(lines) + "\n")
+
+        # the token goes to the summary FIRST, so a later setup problem can never lose it
+        out([f"Signed in as **{ch_title}** ({ch_id}).", "",
+             "### Copy this into the GitHub secret YT_REFRESH_TOKEN (replace the old value)", "",
+             "```", tok["refresh_token"], "```", "",
+             "Then tell Claude 'done' - it will delete this run so the value doesn't stay here.", ""])
         if missing:
-            lines.append("WARNING - these permissions were not ticked: " + ", ".join(missing))
-        if not args.no_setup and not missing:
+            out(["WARNING - these permissions were not ticked: " + ", ".join(missing)])
+        elif not args.no_setup:
             hist_path = os.path.join("data", "history.json")
             try:
                 with open(hist_path, encoding="utf-8") as f:
                     history = json.load(f)
             except FileNotFoundError:
                 history = []
-            growth.setup_channel(tok["access_token"], ch_id, history, dt.datetime.now(dt.timezone.utc))
+            try:
+                growth.setup_channel(tok["access_token"], ch_id, history, dt.datetime.now(dt.timezone.utc))
+                out(["Channel description, keywords, playlists and comments are set up."])
+            except Exception as e:  # report, but the sign-in itself succeeded
+                out([f"Channel setup problem (the daily run will retry the parts it can): {e}"])
             with open(hist_path, "w", encoding="utf-8") as f:
                 json.dump(history, f, indent=1, ensure_ascii=False)
-            lines.append("Channel description, keywords, playlists and comments are set up.")
-        lines += ["", "### Copy this into the GitHub secret YT_REFRESH_TOKEN (replace the old value)", "",
-                  "```", tok["refresh_token"], "```", "",
-                  "Then tell Claude 'done' - it will delete this run so the value doesn't stay here."]
-        summary = env.get("GITHUB_STEP_SUMMARY")
-        if summary:
-            with open(summary, "a", encoding="utf-8") as f:
-                f.write("\n".join(lines) + "\n")
         print(f"Signed in as {ch_title}. The new refresh token is in the run summary (not printed in the log).")
         return 0
 
