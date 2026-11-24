@@ -95,7 +95,7 @@ def test_daily_posts_to_facebook_and_failure_does_not_undo_youtube(tmp_path, mon
             return 200, {}, b'{"access_token": "PAGETOK", "id": "123"}'
         return yt(method, url, headers, data, timeout)
 
-    res = daily.run(gem, env=env, now=NOW, _req=req, render=render,
+    res = daily.run(fetch_trends=False, gem=gem, env=env, now=NOW, _req=req, render=render,
                     upload=lambda outdir, env, unscheduled: up, fb_publish=fb_publish, log=lambda m: None)
     assert posted[0] == ("123", "PAGETOK", "2026-11-24T00:00:00Z", False)
     assert [r["status"] for r in res] == ["ok", "ok"]

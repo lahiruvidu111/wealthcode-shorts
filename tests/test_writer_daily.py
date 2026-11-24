@@ -26,7 +26,7 @@ def good_draft(title="The Coffee Math Nobody Does", topic="daily coffee cost"):
             "params": {"mood": "unsure", "mood_after": "shock", "mood_at": "@hundreds",
                        "bubble": "Hundreds a year?!", "bubble_at": "@hundreds"}}
     sc[4]["say"] += " Before you buy, say the real number out loud."
-    d.update(title=title, topic=topic, emphasis=["nine"],
+    d.update(title=title, topic=topic, emphasis=["nine"], hook_text="NOT NINE DOLLARS",
              scenes=[sc[0], sc[1], sc[2], extra_story, sc[3], talk, sc[4], sc[5]])
     return d
 
@@ -169,7 +169,7 @@ def test_daily_skips_taken_slot_and_records_history(tmp_path, monkeypatch):
 
     gem = FakeGem([good_draft(), APPROVE])
     # 05:30 Colombo on Nov 24 = 00:00Z: already taken by a hand-made video
-    res = daily.run(gem, env=ENV, now=NOW, _req=fake_youtube("2026-11-24T00:00:00Z"),
+    res = daily.run(fetch_trends=False, gem=gem, env=ENV, now=NOW, _req=fake_youtube("2026-11-24T00:00:00Z"),
                     render=fake_render, upload=fake_upload, log=lambda m: None)
     assert [r["status"] for r in res] == ["skipped", "ok"]
     assert uploads == [(str(tmp_path / "auto_20261124_2230"), False)]
@@ -184,7 +184,7 @@ def test_daily_test_mode_is_private_and_records_nothing(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     ups = []
     gem = FakeGem([good_draft(), APPROVE])
-    res = daily.run(gem, mode="test", env=ENV, now=NOW, _req=fake_youtube(None),
+    res = daily.run(fetch_trends=False, gem=gem, mode="test", env=ENV, now=NOW, _req=fake_youtube(None),
                     render=lambda raw, out_root, log=print: "out/x",
                     upload=lambda outdir, env, unscheduled: ups.append(unscheduled) or {"url": "u"},
                     log=lambda m: None)
@@ -195,7 +195,7 @@ def test_daily_test_mode_is_private_and_records_nothing(tmp_path, monkeypatch):
 def test_daily_one_failure_does_not_stop_the_other_slot(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     gem = FakeGem(["junk"] * 4 + [good_draft(), APPROVE])
-    res = daily.run(gem, env=ENV, now=NOW, _req=fake_youtube(None),
+    res = daily.run(fetch_trends=False, gem=gem, env=ENV, now=NOW, _req=fake_youtube(None),
                     render=lambda raw, out_root, log=print: "out/x",
                     upload=lambda outdir, env, unscheduled: {"url": "u", "video_id": "N", "publish_at": "p"},
                     log=lambda m: None)
@@ -205,7 +205,7 @@ def test_daily_one_failure_does_not_stop_the_other_slot(tmp_path, monkeypatch):
 def test_daily_safety_stop_on_wrong_channel(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     with pytest.raises(youtube.YouTubeError, match="SAFETY STOP"):
-        daily.run(FakeGem([]), env=dict(ENV, YT_CHANNEL_ID="UCother"), now=NOW, _req=fake_youtube(None))
+        daily.run(fetch_trends=False, gem=FakeGem([]), env=dict(ENV, YT_CHANNEL_ID="UCother"), now=NOW, _req=fake_youtube(None))
 
 
 def test_gemini_402_tries_next_model_then_explains():
