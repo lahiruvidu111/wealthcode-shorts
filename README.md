@@ -13,7 +13,7 @@ spec.json ──► timing (Google TTS | ElevenLabs | your mp3 | estimate) ─�
 ```bash
 pip install -r requirements.txt     # Pillow, pytest
 # ffmpeg + ffprobe must be on PATH
-python -m pytest -q                 # 77 tests
+python -m pytest -q                 # 86 tests
 ```
 
 ## Commands
@@ -104,6 +104,29 @@ python -m wcs daily --slots 07:00 --days-ahead 2
 Secrets: `GEMINI_API_KEY` (optional - falls back to `GOOGLE_TTS_API_KEY` if that
 key is also allowed to use the Generative Language API), `GOOGLE_TTS_API_KEY`,
 and the four `YT_*` secrets. Override the model with the `GEMINI_MODEL` env var.
+
+## Retention features (every Short)
+
+* **Hook banner**: 2-5 punchy words (`meta.hook_text`, written by the AI) at the top from the first frame.
+* **Progress bar** along the top edge.
+* **Punch-in** zoom on every scene change (pairs with the whoosh) and a slow camera drift inside scenes.
+* **Loop ending**: the last 0.25 s cross-fades into the first frame, so a replay feels seamless.
+* The writer is told to put a new visual beat on screen every 2-4 seconds.
+
+## Trending topics
+
+The second video of each day is **timely**: `wcs/trends.py` reads Google Trends (US) and Google News
+money headlines (no API key), keeps money topics (no stocks/crypto/politics/tragedies) and the writer
+builds the video around the *timeless lesson* behind one of them - never quoting news facts it can't verify.
+
+## Weekly long video (Sundays)
+
+`.github/workflows/weekly-video.yml` (Sundays 09:17 Sri Lanka) takes this week's best public autopilot
+Shorts (up to 10, most viewed first), re-renders them from their specs, and builds one 16:9 video:
+blurred background, "Lesson 3 of 8" + title on the left, subscribe prompt on the right, intro and
+outro cards with music, chapters in the description and a generated 1280x720 thumbnail. It is
+scheduled for 18:30 on YouTube (added to "Weekly Money Recaps") and on the Facebook Page as a normal
+video. Needs at least 3 public autopilot videos that week. Custom thumbnails need a phone-verified channel.
 
 ## Channel growth basics
 
