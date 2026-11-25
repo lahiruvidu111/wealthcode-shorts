@@ -116,7 +116,8 @@
   "video_id": "Td70uWFA2OA",
   "publish_at": "2026-11-25T17:00:00Z",
   "fb_video_id": "1183016948004338",
-  "playlist_id": "PLGzHXfsMHRQ4"
+  "playlist_id": "PLGzHXfsMHRQ4",
+  "comment_id": "UgyV-UVp_3jDdJwjUxZ4AaABAg"
  },
  {
   "id": "auto_20261126_0530",
@@ -167,5 +168,55 @@
   "publish_at": "2026-11-26T17:00:00Z",
   "fb_video_id": "997023622961026",
   "playlist_id": "PLYCaBVvUhMGI"
+ },
+ {
+  "id": "auto_20261127_0530",
+  "date": "2026-11-27",
+  "slot": "05:30",
+  "title": "Why Detailed Budgets Always Fail 📊",
+  "topic": "the 2-account buffer budget trap (why detailed category budgeting fails vs fixed bills split)",
+  "theme": "paper",
+  "category": "budgeting systems",
+  "trend": "",
+  "hook": "a quick story about one person and one decision",
+  "scene_types": [
+   "big_number",
+   "story_text",
+   "bar_chart",
+   "statement",
+   "flow",
+   "versus",
+   "checklist",
+   "cta"
+  ],
+  "video_id": "1_iEXI18dDI",
+  "publish_at": "2026-11-27T00:00:00Z",
+  "fb_video_id": "1190839586850133",
+  "playlist_id": "skipped"
+ },
+ {
+  "id": "auto_20261127_2230",
+  "date": "2026-11-27",
+  "slot": "22:30",
+  "title": "The Hidden Inflation Trap Nobody Talks About 💸",
+  "topic": "how inflation and central bank interest rate hikes increase debt costs",
+  "theme": "alert",
+  "category": "inflation and prices",
+  "trend": "Another Hot Inflation Reading Keeps Fed on Track to Raise Rates Again",
+  "hook": "a myth stated, then busted",
+  "scene_types": [
+   "story_text",
+   "talk",
+   "flow",
+   "big_number",
+   "versus",
+   "checklist",
+   "bar_chart",
+   "cta"
+  ],
+  "video_id": "MIKcariZ89g",
+  "publish_at": "2026-11-27T17:00:00Z",
+  "fb_video_id": "1693628478957784",
+  "playlist_id": "PLGzHXfsMHRQ4"
  }
 ]

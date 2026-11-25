@@ -1,0 +1,254 @@
+{
+ "id": "auto_20261127_0530",
+ "theme": "paper",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "categories",
+  "friction",
+  "two",
+  "bills",
+  "automated"
+ ],
+ "publish": {
+  "date": "2026-11-27",
+  "time": "05:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "Why Detailed Budgets Always Fail 📊",
+  "description": "Tracking twenty tiny budget categories feels productive until one unexpected bill ruins everything. Here is why splitting your pay into two automated accounts beats 20 categories every time.\n\nHow do you budget your paycheck? Comment below 👇\n\n#budgeting #personalfinance #moneytips #wealthbuilding #shorts",
+  "tags": [
+   "budgeting systems",
+   "two account budget",
+   "budgeting tips",
+   "money management",
+   "personal finance",
+   "how to budget",
+   "the wealth code",
+   "saving money"
+  ],
+  "fb_caption": "Tracking 20 budget categories feels productive until one grocery trip ruins it all. 📊 Here is the two-account system that actually works. How do you track your money? Comment below 👇\n\nEducational only, not financial advice.\n\n#budgeting #moneytips #personalfinance #wealthcode",
+  "topic": "the 2-account buffer budget trap (why detailed category budgeting fails vs fixed bills split)",
+  "category": "budgeting systems",
+  "hook": "a quick story about one person and one decision",
+  "hook_text": "YOUR BUDGET IS TOO DETAILED",
+  "trend": ""
+ },
+ "scenes": [
+  {
+   "type": "big_number",
+   "say": "Sarah built twenty detailed budget categories, but quit after just twelve days.",
+   "headline": "Over-budgeting trap",
+   "params": {
+    "value": 20,
+    "from": 1,
+    "decimals": 0,
+    "size": 210,
+    "y": 720,
+    "count_at": "@twenty",
+    "count_dur": 0.8,
+    "label_top": "Budget categories",
+    "label_bottom": "Gave up in 12 days",
+    "label_bottom_at": "@twelve",
+    "tone": "bad"
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "BURNED OUT",
+     "tone": "bad",
+     "at": "@quit",
+     "x": 540,
+     "y": 1080
+    }
+   ]
+  },
+  {
+   "type": "story_text",
+   "say": "Every coffee and grocery trip forced manual logging, creating mental friction every single day.",
+   "tag": "The Friction",
+   "headline": "Why it breaks",
+   "params": {
+    "lines": [
+     {
+      "text": "Manual logging every day",
+      "size": 75
+     },
+     {
+      "text": "causes decision fatigue.",
+      "tone": "bad",
+      "size": 75,
+      "at": "@friction"
+     }
+    ],
+    "y": 540
+   },
+   "character": {
+    "x": 540,
+    "y": 1420,
+    "scale": 1.05,
+    "mood": "neutral",
+    "mood_after": "shock",
+    "mood_at": "@friction",
+    "pose": "shrug"
+   }
+  },
+  {
+   "type": "bar_chart",
+   "say": "When one category goes ten dollars over, your brain treats the entire budget as blown.",
+   "headline": "The 'What-The-Hell' Effect",
+   "params": {
+    "title": "Monthly Category Spends",
+    "bars": [
+     {
+      "label": "Rent",
+      "value": 1200
+     },
+     {
+      "label": "Food",
+      "value": 460
+     },
+     {
+      "label": "Gas",
+      "value": 140
+     },
+     {
+      "label": "Fun",
+      "value": 200
+     }
+    ],
+    "prefix": "$",
+    "show_values": true,
+    "grow_at": "@goes",
+    "highlight": 1,
+    "threshold": {
+     "value": 400,
+     "label": "Food Limit: $400",
+     "at": "@over"
+    },
+    "note": "A $10 miss causes total abandonment"
+   }
+  },
+  {
+   "type": "statement",
+   "say": "Tracking twenty line items takes hours of work, yet gives zero protection against surprise bills.",
+   "tag": "Reality Check",
+   "params": {
+    "title": "Spreadsheet Fatigue",
+    "rows": [
+     {
+      "name": "Dining out",
+      "amount": "$142.10"
+     },
+     {
+      "name": "Groceries",
+      "amount": "$410.50"
+     },
+     {
+      "name": "Snacks & Coffee",
+      "amount": "$48.25"
+     },
+     {
+      "name": "Car maintenance",
+      "amount": "$195.00"
+     }
+    ],
+    "highlight": 3,
+    "highlight_at": "@surprise",
+    "total": {
+     "label": "Hours spent",
+     "amount": "4.5 hrs",
+     "at": "@hours",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "flow",
+   "say": "The smarter fix is a two-account system: one for fixed bills, one for daily guilt-free spending.",
+   "tag": "The Solution",
+   "headline": "Split on payday",
+   "params": {
+    "from": {
+     "label": "Paycheck",
+     "icon": "bank"
+    },
+    "to": {
+     "label": "Bills Account",
+     "icon": "wallet"
+    },
+    "coins": 6,
+    "start_at": "@two-account",
+    "end_at": "@fixed",
+    "counter": {
+     "from": 0,
+     "to": 2000,
+     "prefix": "$",
+     "label": "Auto-transferred",
+     "tone": "good"
+    }
+   }
+  },
+  {
+   "type": "versus",
+   "say": "Automate all fixed bills into account one, and whatever sits in account two is yours to spend freely.",
+   "headline": "The Simple Rule",
+   "params": {
+    "left": {
+     "label": "Account 1",
+     "value": "Fixed Bills",
+     "sub": "Auto-paid 100%",
+     "tone": "blue"
+    },
+    "right": {
+     "label": "Account 2",
+     "value": "Free Cash",
+     "sub": "Spend to $0",
+     "tone": "good"
+    },
+    "left_at": "@bills",
+    "right_at": "@sits",
+    "highlight": "right",
+    "highlight_at": "@freely",
+    "verdict": {
+     "text": "Zero tracking needed",
+     "tone": "good",
+     "at": "@freely"
+    }
+   }
+  },
+  {
+   "type": "checklist",
+   "say": "A budget should remove daily friction, not turn you into an unpaid accountant.",
+   "headline": "Budget Rule",
+   "params": {
+    "items": [
+     {
+      "text": "Separate bills instantly",
+      "at": "@friction"
+     },
+     {
+      "text": "No micro-tracking",
+      "at": "@accountant"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "cta",
+   "say": "Do you prefer detailed spreadsheets, or simple two-account budgeting? Comment below.",
+   "params": {
+    "line1": "Spreadsheet or",
+    "line2": "Two Accounts?",
+    "sub_at": "@comment"
+   }
+  }
+ ]
+}

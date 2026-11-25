@@ -1,0 +1,213 @@
+{
+ "id": "auto_20261127_2230",
+ "theme": "alert",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "inflation",
+  "debt",
+  "interest",
+  "rates",
+  "credit",
+  "card"
+ ],
+ "publish": {
+  "date": "2026-11-27",
+  "time": "22:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "The Hidden Inflation Trap Nobody Talks About 💸",
+  "description": "High inflation doesn't just raise grocery bills—it triggers rate hikes that make your debt more expensive. Here is how rate hikes quietly drain your money and how to protect yourself.\n\nHas your credit card interest rate increased this year? Comment below 👇\n\n#personalfinance #inflation #interestrates #moneytips #shorts",
+  "tags": [
+   "inflation impact",
+   "interest rate hikes",
+   "credit card debt",
+   "personal finance",
+   "money tips",
+   "financial literacy",
+   "wealth code",
+   "understanding interest"
+  ],
+  "fb_caption": "High inflation doesn't just raise grocery bills—it triggers rate hikes that make your debt far more expensive. 💸 Here is how it works and what to do. Has your credit card interest rate increased this year? Comment below 👇\n\nNot financial advice.\n\n#personalfinance #inflation #moneytips #reels",
+  "topic": "how inflation and central bank interest rate hikes increase debt costs",
+  "category": "inflation and prices",
+  "hook": "a myth stated, then busted",
+  "hook_text": "INFLATION SPIKES DEBT",
+  "trend": "Another Hot Inflation Reading Keeps Fed on Track to Raise Rates Again"
+ },
+ "scenes": [
+  {
+   "type": "story_text",
+   "say": "Myth: High inflation only hurts grocery bills. Busted: It spikes your debt costs too.",
+   "params": {
+    "lines": [
+     {
+      "text": "Myth: Inflation hits food",
+      "size": 75
+     },
+     {
+      "text": "Busted: It spikes debt!",
+      "tone": "accent",
+      "size": 75,
+      "at": "@Busted"
+     }
+    ],
+    "y": 520
+   },
+   "character": {
+    "x": 540,
+    "y": 1400,
+    "mood": "neutral",
+    "mood_after": "shock",
+    "mood_at": "@spikes",
+    "scale": 1.0
+   }
+  },
+  {
+   "type": "talk",
+   "say": "When inflation stays high, central banks raise interest rates to force everyone to slow down spending.",
+   "headline": "The Rate Connection",
+   "params": {
+    "mood": "neutral",
+    "mood_after": "unsure",
+    "mood_at": "@raise",
+    "pose": "point",
+    "bubble": "Raising rates to cool prices!",
+    "bubble_at": "@raise"
+   }
+  },
+  {
+   "type": "flow",
+   "say": "That rate hike travels fast, causing credit cards and variable loans to raise their APRs.",
+   "headline": "How it passes to you",
+   "params": {
+    "from": {
+     "label": "Central Bank",
+     "icon": "bank"
+    },
+    "to": {
+     "label": "Your Credit Card",
+     "icon": "card"
+    },
+    "coins": 5,
+    "start_at": "@travels",
+    "end_at": "@raise#2",
+    "counter": {
+     "from": 18,
+     "to": 22,
+     "prefix": "APR ",
+     "label": "% APR",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "big_number",
+   "say": "On a five thousand dollar balance, a four percent rate jump adds two hundred dollars in extra yearly fees.",
+   "headline": "The Real Dollar Cost",
+   "params": {
+    "value": 200,
+    "from": 0,
+    "prefix": "$",
+    "decimals": 0,
+    "count_at": "@adds",
+    "count_dur": 1,
+    "label_top": "$5,000 Credit Card Balance",
+    "label_bottom": "Extra interest paid per year",
+    "label_bottom_at": "@extra",
+    "tone": "bad",
+    "size": 200,
+    "y": 760
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "PURE COST",
+     "tone": "bad",
+     "at": "@yearly",
+     "until": "@fees",
+     "x": 540,
+     "y": 1080
+    }
+   ]
+  },
+  {
+   "type": "versus",
+   "say": "That is two hundred dollars lost to interest, without paying down even one dollar of your principal.",
+   "headline": "Where the money goes",
+   "params": {
+    "left": {
+     "label": "Extra Fee",
+     "value": "$200",
+     "sub": "Bank interest",
+     "tone": "bad"
+    },
+    "right": {
+     "label": "Debt Paid",
+     "value": "$0",
+     "sub": "Principal reduction",
+     "tone": "neutral"
+    },
+    "left_at": "@hundred",
+    "right_at": "@principal",
+    "highlight": "left",
+    "highlight_at": "@lost"
+   }
+  },
+  {
+   "type": "checklist",
+   "say": "The fix: pay off high-interest variable debt before rate hikes make it even harder to escape.",
+   "headline": "Your Action Plan",
+   "params": {
+    "items": [
+     {
+      "text": "Target variable debt first"
+     },
+     {
+      "text": "Pay extra on high APR cards",
+      "at": "@harder"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "bar_chart",
+   "say": "Inflation cuts into your buying power, but rising interest rates quietly drain your future wealth.",
+   "headline": "The Inflation Trap",
+   "params": {
+    "title": "Double Impact on Cash",
+    "bars": [
+     {
+      "label": "Store Prices",
+      "value": 120
+     },
+     {
+      "label": "Debt Costs",
+      "value": 160
+     }
+    ],
+    "highlight": 1,
+    "prefix": "+",
+    "suffix": "%",
+    "show_values": true,
+    "grow_at": "@quietly"
+   }
+  },
+  {
+   "type": "cta",
+   "say": "Has your credit card interest rate increased this year? Comment below.",
+   "params": {
+    "line1": "Did your APR jump?",
+    "line2": "Share your story",
+    "sub_at": "@comment"
+   }
+  }
+ ]
+}
