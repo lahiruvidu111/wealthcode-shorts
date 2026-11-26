@@ -148,6 +148,21 @@ viewed if the token can read insights) against Facebook's usual 10,000 followers
 Week-over-week changes come from `data/monetization.json`. Analytics figures are close to YouTube's
 "qualified" counts; YouTube Studio > Earn is the official number.
 
+## TikTok (drafts to the inbox)
+
+Each daily Short is also sent to The Wealth Code's TikTok inbox as a draft (`wcs/tiktok.py`, Content Posting
+API "Upload"). Open TikTok, tap the inbox notification, paste the caption from the run summary
+("TikTok captions") and Post. Until TikTok audits the app, apps can't post publicly, so drafts are the route.
+
+* App "Wealth Code Autopilot" on developers.tiktok.com, used in its **Sandbox** (target user the.wealth.code31).
+  Secrets: TT_CLIENT_KEY / TT_CLIENT_SECRET (Sandbox credentials, key starts with `sbaw`) and
+  TT_REFRESH_TOKEN (365 days) from the **TikTok sign-in** workflow.
+* Return address, privacy policy and terms: public site https://lahiruvidu111.github.io/thewealthcode/
+  (repo lahiruvidu111/thewealthcode).
+* TikTok blocks new drafts while 5 are waiting in the inbox - post or delete them.
+* If TikTok issues a new refresh token, the run fails on purpose and shows it in the summary: update the secret.
+* **TikTok test** workflow: renders the Day 7 example and sends it as a draft (checks the connection).
+
 ## Channel growth basics
 
 With the `youtube.force-ssl` permission (Actions -> **YouTube sign-in**, one time):
