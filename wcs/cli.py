@@ -95,6 +95,7 @@ def main(argv=None):
     pf.add_argument("--no-setup", action="store_true")
     pl = sub.add_parser("signin-link", help="print the Google consent link for the YouTube sign-in")
     pl.add_argument("client_id")
+    sub.add_parser("tiktok-signin", help="(GitHub Actions) exchange the pasted TikTok sign-in address")
     pw = sub.add_parser("weekly", help="build + upload the weekly long video from this week's Shorts")
     pw.add_argument("--mode", choices=["scheduled", "test"], default="scheduled")
     pw.add_argument("--time", default="18:30", help="publish time (Sri Lanka) for scheduled mode")
@@ -109,6 +110,31 @@ def main(argv=None):
             with open(summary, "a", encoding="utf-8") as f:
                 f.write("### Weekly video\n\n" + "\n".join(f"- **{k}**: {v}" for k, v in res.items()) + "\n")
         return 1 if res.get("fb_error") else 0
+
+    if args.cmd == "tiktok-signin":
+        from . import tiktok, youtube
+        env = os.environ
+        tok = tiktok.exchange_pasted(env["TT_CLIENT_KEY"], env["TT_CLIENT_SECRET"], env.get("REDIRECT_URL", ""))
+        name = "?"
+        try:
+            st, _, body = youtube._request("GET", f"{tiktok.API}/user/info/?fields=display_name",
+                                           {"Authorization": f"Bearer {tok['access_token']}"})
+            name = ((youtube._json(body).get("data") or {}).get("user") or {}).get("display_name") or "?"
+        except Exception:  # noqa: BLE001 - only for the confirmation line
+            pass
+        granted = set((tok.get("scope") or "").split(","))
+        missing = [s_ for s_ in tiktok.SCOPES.split(",") if s_ not in granted]
+        lines = [f"Signed in to TikTok as **{name}**.", "",
+                 "### Copy this into the GitHub secret TT_REFRESH_TOKEN", "", "```", tok["refresh_token"], "```", "",
+                 "Then tell Claude 'done' - it will delete this run so the value doesn't stay here."]
+        if missing:
+            lines += ["", "WARNING - these permissions were not granted: " + ", ".join(missing)]
+        summary = env.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as f:
+                f.write("\n".join(lines) + "\n")
+        print(f"Signed in to TikTok as {name}. The refresh token is in the run summary (not printed in the log).")
+        return 1 if missing else 0
 
     if args.cmd == "signin-link":
         from . import youtube
@@ -202,9 +228,16 @@ def main(argv=None):
                 for r in res:
                     fbs = f" - Facebook: {r['fb']}" if r.get("fb") else ""
                     fbs += f" - Facebook FAILED: {r['fb_error']}" if r.get("fb_error") else ""
+                    fbs += f" - TikTok: {r['tt']}" if r.get("tt") else ""
+                    fbs += f" - TikTok FAILED: {r['tt_error']}" if r.get("tt_error") else ""
                     f.write(f"| {r['slot']} | {r['status']} | {r.get('title') or r.get('reason', '')} "
                             f"{r.get('url', '')}{fbs} |\n")
-        return 1 if any(r["status"] == "failed" or r.get("fb_error") for r in res) else 0
+                caps = [r for r in res if r.get("tt_caption")]
+                if caps:
+                    f.write("\n### TikTok captions (tap the inbox notification in TikTok, paste, Post)\n\n")
+                    for r in caps:
+                        f.write(f"**{r['slot']}**\n\n```\n{r['tt_caption']}\n```\n\n")
+        return 1 if any(r["status"] in ("failed", "action needed") or r.get("fb_error") for r in res) else 0
 
     if args.cmd == "auth-youtube":
         from . import youtube

@@ -15,7 +15,7 @@ import json
 import os
 from zoneinfo import ZoneInfo
 
-from . import facebook, growth, writer, youtube
+from . import facebook, growth, tiktok, writer, youtube
 
 HISTORY = os.path.join("data", "history.json")
 GAP = dt.timedelta(minutes=90)
@@ -126,7 +126,7 @@ def render_spec(raw, out_root="out", workers=4, log=print):
 def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="scheduled",
         history_path=HISTORY, out_root="out", env=None, now=None, _req=None,
         render=render_spec, upload=youtube.publish_dir, fb_publish=facebook.publish_reel, log=print,
-        fetch_trends=True):
+        fetch_trends=True, tt_publish=tiktok.publish):
     env = os.environ if env is None else env
     _req = _req or youtube._request
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -165,6 +165,8 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
     seq = find_sequel(token, history, now, _req, log)
     day = now.astimezone(ZoneInfo(tz)).date() + dt.timedelta(days=days_ahead)
     results = []
+    tt_env = {k: env.get(k) for k in ("TT_CLIENT_KEY", "TT_CLIENT_SECRET", "TT_REFRESH_TOKEN")}
+    tt_token_changed = []
     for k, slot in enumerate(slots if mode == "scheduled" else slots[:1]):
         publish = {"date": day.isoformat(), "time": slot, "tz": tz}
         spec_id = f"auto_{day:%Y%m%d}_{slot.replace(':', '')}" + ("_test" if mode != "scheduled" else "")
@@ -206,6 +208,19 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
                 except Exception as e:  # YouTube is already done; report and carry on
                     fb_error = f"{type(e).__name__}: {e}"
                     log(f"[{res['slot']}] Facebook FAILED: {fb_error}")
+            tt, tt_error = None, None
+            if tiktok.enabled(tt_env):
+                try:
+                    with open(os.path.join(outdir, "meta.json"), encoding="utf-8") as f:
+                        meta = json.load(f)
+                    tt = tt_publish(os.path.join(outdir, "video.mp4"), meta, tt_env, _req)
+                    log(f"[{res['slot']}] TikTok draft sent to your inbox ({tt['publish_id']})")
+                    if tt.get("new_refresh_token"):
+                        tt_env["TT_REFRESH_TOKEN"] = tt["new_refresh_token"]
+                        tt_token_changed.append(tt["new_refresh_token"])
+                except Exception as e:  # noqa: BLE001 - YouTube/Facebook are done; report and carry on
+                    tt_error = f"{type(e).__name__}: {e}"
+                    log(f"[{res['slot']}] TikTok FAILED: {tt_error}")
             if mode == "scheduled":
                 os.makedirs(os.path.join("specs", "auto"), exist_ok=True)
                 with open(os.path.join("specs", "auto", f"{spec_id}.json"), "w", encoding="utf-8") as f:
@@ -216,6 +231,7 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
                     "hook": p["hook"], "scene_types": [s["type"] for s in raw["scenes"]],
                     "video_id": up.get("video_id"), "publish_at": up.get("publish_at"),
                     "fb_video_id": (fb or {}).get("video_id"),
+                    "tt_publish_id": (tt or {}).get("publish_id"),
                     **({"sequel_of": raw["meta"]["sequel_of"]} if raw["meta"].get("sequel_of") else {}),
                 })
                 if growth_ok:
@@ -231,10 +247,20 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
                 save_history(history, history_path)
                 taken.append(pub)
             results.append(dict(res, status="ok", title=raw["meta"]["title"], url=up.get("url"),
-                                fb=(fb or {}).get("state"), fb_error=fb_error))
+                                fb=(fb or {}).get("state"), fb_error=fb_error,
+                                tt="DRAFT in inbox" if tt else None, tt_caption=(tt or {}).get("caption"),
+                                tt_error=tt_error))
         except Exception as e:  # one bad slot must not stop the other
             log(f"[{res['slot']}] FAILED: {type(e).__name__}: {e}")
             results.append(dict(res, status="failed", reason=f"{type(e).__name__}: {e}"))
+    if tt_token_changed:  # TikTok rotated the refresh token: the secret must be updated
+        summary = env.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as f:
+                f.write("\n### TikTok gave a new sign-in token - copy it into the TT_REFRESH_TOKEN secret\n\n```\n"
+                        + tt_token_changed[-1] + "\n```\n\nThen ask Claude to delete this run.\n\n")
+        log("TikTok issued a new refresh token - update TT_REFRESH_TOKEN (see the run summary)")
+        results.append({"slot": "-", "status": "action needed", "reason": "update the TT_REFRESH_TOKEN secret"})
     u = gem.usage
     log(f"Gemini: {u['calls']} calls, {u['input']} input + {u['output']} output tokens ({gem.model_used})")
     return results
