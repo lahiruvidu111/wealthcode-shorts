@@ -1,0 +1,34 @@
+name: TikTok sign-in
+
+# One-time TikTok sign-in (no terminal needed):
+#  1. open the TikTok consent link Claude gives you, approve, copy the address you land on
+#     (https://lahiruvidu111.github.io/thewealthcode/callback/?code=...)
+#  2. paste it here and run. The new refresh token appears in the run summary -> copy it into the
+#     TT_REFRESH_TOKEN secret, then delete the run.
+on:
+  workflow_dispatch:
+    inputs:
+      redirect_url:
+        description: "The whole address your browser showed after approving (starts with https://lahiruvidu111.github.io/thewealthcode/callback/?code=)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  signin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Exchange the code
+        env:
+          REDIRECT_URL: ${{ github.event.inputs.redirect_url }}
+          TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
+          TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
+        run: python -m wcs tiktok-signin
