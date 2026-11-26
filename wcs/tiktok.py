@@ -50,6 +50,11 @@ def _token_call(params, _req):
     data = youtube._json(body)
     if status != 200 or not data.get("access_token"):
         msg = data.get("error_description") or data.get("error") or str(data)[:200]
+        if "client key does not match" in str(msg).lower():
+            msg += (" (the sign-in link and TT_CLIENT_KEY/TT_CLIENT_SECRET must come from the same app"
+                    " environment - for the Sandbox the key starts with 'sbaw')")
+        elif "code" in str(msg).lower() and "expired" in str(msg).lower():
+            msg += " (sign-in codes expire within minutes - open the link again and run straight away)"
         raise TikTokError(f"TikTok token request failed ({status}): {msg}")
     return data
 

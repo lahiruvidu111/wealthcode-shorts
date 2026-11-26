@@ -96,6 +96,8 @@ def main(argv=None):
     pl = sub.add_parser("signin-link", help="print the Google consent link for the YouTube sign-in")
     pl.add_argument("client_id")
     sub.add_parser("tiktok-signin", help="(GitHub Actions) exchange the pasted TikTok sign-in address")
+    pts = sub.add_parser("tiktok-send", help="send out/<id>/video.mp4 to the TikTok inbox as a draft")
+    pts.add_argument("outdir")
     pw = sub.add_parser("weekly", help="build + upload the weekly long video from this week's Shorts")
     pw.add_argument("--mode", choices=["scheduled", "test"], default="scheduled")
     pw.add_argument("--time", default="18:30", help="publish time (Sri Lanka) for scheduled mode")
@@ -135,6 +137,34 @@ def main(argv=None):
                 f.write("\n".join(lines) + "\n")
         print(f"Signed in to TikTok as {name}. The refresh token is in the run summary (not printed in the log).")
         return 1 if missing else 0
+
+    if args.cmd == "tiktok-send":
+        from . import tiktok
+        env = os.environ
+        if not tiktok.enabled(env):
+            sys.exit("TT_CLIENT_KEY / TT_CLIENT_SECRET / TT_REFRESH_TOKEN are not set")
+        with open(os.path.join(args.outdir, "meta.json"), encoding="utf-8") as f:
+            meta = json.load(f)
+        r = tiktok.publish(os.path.join(args.outdir, "video.mp4"), meta, env)
+        lines = ["### TikTok draft sent - open TikTok, tap the inbox notification, paste the caption, Post", "",
+                 "```", r["caption"], "```", ""]
+        if r.get("new_refresh_token"):
+            lines += ["### TikTok gave a new sign-in token - copy it into the TT_REFRESH_TOKEN secret", "",
+                      "```", r["new_refresh_token"], "```", ""]
+        summary = env.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as f:
+                f.write("\n".join(lines) + "\n")
+        print(f"TikTok draft sent (publish_id {r['publish_id']})")
+        try:
+            import time as _t
+            _t.sleep(20)
+            tok = tiktok.refresh(env["TT_CLIENT_KEY"], env["TT_CLIENT_SECRET"],
+                                 r.get("new_refresh_token") or env["TT_REFRESH_TOKEN"])
+            print("TikTok status:", json.dumps(tiktok.status(r["publish_id"], tok["access_token"])))
+        except Exception as e:  # noqa: BLE001 - status is informational
+            print(f"status check skipped: {e}")
+        return 1 if r.get("new_refresh_token") else 0
 
     if args.cmd == "signin-link":
         from . import youtube
