@@ -1,0 +1,262 @@
+{
+ "id": "auto_20261128_2230",
+ "theme": "dusk",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "saved",
+  "three hundred",
+  "spent",
+  "zero",
+  "forty-eight"
+ ],
+ "publish": {
+  "date": "2026-11-28",
+  "time": "22:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "What If You Skipped Black Friday? 🛍️",
+  "description": "Retailers love advertising how much money you 'saved'. But spending $300 to save $200 still leaves your wallet down $300. Here is how phantom discounts work and the 48-hour rule to beat them.\n\nWhat sale purchase do you regret most? Comment below 👇\n\n#personalfinance #moneytips #shorts #spendinghabits",
+  "tags": [
+   "black friday",
+   "holiday shopping",
+   "spending psychology",
+   "money habits",
+   "saving money",
+   "consumer mindset",
+   "personal finance",
+   "the wealth code"
+  ],
+  "fb_caption": "What happens if you skip Black Friday deals this year? Retailers want you focused on what you 'saved', but your bank account only tracks what left. Here's how phantom savings trick your brain. What sale purchase do you regret most? Comment below 👇\n\nNot financial advice.\n\n#personalfinance #moneytips #shopping #reels",
+  "topic": "the holiday spending illusion and phantom savings",
+  "category": "spending psychology and marketing tricks",
+  "hook": "'what happens if...' scenario",
+  "hook_text": "YOU DID NOT SAVE $200",
+  "trend": "Cautious consumers gear up for Black Friday as inflation woes bite"
+ },
+ "scenes": [
+  {
+   "type": "story_text",
+   "say": "What happens if you completely ignore every single Black Friday deal this year?",
+   "headline": "The Sale Paradox",
+   "tag": "Psychology",
+   "params": {
+    "lines": [
+     {
+      "text": "What happens if you",
+      "size": 75
+     },
+     {
+      "text": "skip holiday sales?",
+      "tone": "accent",
+      "size": 80
+     }
+    ],
+    "y": 500
+   },
+   "character": {
+    "x": 540,
+    "y": 1400,
+    "scale": 1.05,
+    "mood": "neutral",
+    "mood_after": "unsure",
+    "mood_at": "@ignore",
+    "pose": "shrug"
+   }
+  },
+  {
+   "type": "statement",
+   "say": "Stores flash massive discount banners, making you feel guilty for walking away from instant savings.",
+   "headline": "The Illusion",
+   "tag": "Retail Tricks",
+   "params": {
+    "title": "Store Receipt",
+    "rows": [
+     {
+      "name": "Smart Speaker",
+      "amount": "$99.00"
+     },
+     {
+      "name": "Noise Headset",
+      "amount": "$199.00"
+     },
+     {
+      "name": "Instant Discount",
+      "amount": "-$150.00"
+     }
+    ],
+    "highlight": 2,
+    "highlight_at": "@instant",
+    "total": {
+     "label": "You Saved",
+     "amount": "$150.00",
+     "at": "@savings",
+     "tone": "good"
+    }
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "40% OFF",
+     "tone": "bad",
+     "at": "@massive",
+     "until": "@walking",
+     "x": 780,
+     "y": 720
+    }
+   ]
+  },
+  {
+   "type": "versus",
+   "say": "Retail psychology relies on anchoring. You focus on the markdown instead of what actually leaves your pocket.",
+   "headline": "Mind Game",
+   "tag": "Anchoring",
+   "params": {
+    "left": {
+     "label": "Store Says",
+     "value": "Saved $200",
+     "sub": "original $500",
+     "tone": "good"
+    },
+    "right": {
+     "label": "Your Bank",
+     "value": "Lost $300",
+     "sub": "real cash gone",
+     "tone": "bad"
+    },
+    "left_at": "@focus",
+    "right_at": "@leaves",
+    "highlight": "right",
+    "highlight_at": "@pocket",
+    "verdict": {
+     "text": "Cash Spent",
+     "tone": "bad",
+     "at": "@pocket"
+    }
+   }
+  },
+  {
+   "type": "big_number",
+   "say": "If a coat costs five hundred dollars on sale for three hundred, you did not save two hundred.",
+   "headline": "Simple Math",
+   "tag": "The Trap",
+   "params": {
+    "value": 300,
+    "from": 500,
+    "prefix": "$",
+    "size": 210,
+    "y": 720,
+    "tone": "bad",
+    "count_at": "@three",
+    "count_dur": 0.8,
+    "label_top": "Original Price: $500",
+    "label_bottom": "Net Outflow: -$300",
+    "label_bottom_at": "@not"
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "SPENT $300",
+     "tone": "bad",
+     "at": "@save",
+     "until": "@hundred#2",
+     "x": 540,
+     "y": 1080
+    }
+   ]
+  },
+  {
+   "type": "bar_chart",
+   "say": "Unplanned sale shopping drains hundreds of dollars every November that could have stayed in your emergency fund.",
+   "headline": "Holiday Drain",
+   "tag": "Total Outflow",
+   "params": {
+    "title": "Average Holiday Cart",
+    "bars": [
+     {
+      "label": "Gadgets",
+      "value": 240
+     },
+     {
+      "label": "Clothes",
+      "value": 180
+     },
+     {
+      "label": "Decor",
+      "value": 110
+     },
+     {
+      "label": "Extras",
+      "value": 70
+     }
+    ],
+    "prefix": "$",
+    "show_values": true,
+    "grow_at": "@hundreds",
+    "highlight": 0,
+    "threshold": {
+     "value": 450,
+     "label": "Cart Total: $600",
+     "at": "@emergency"
+    },
+    "note": "Typical unplanned holiday purchases"
+   }
+  },
+  {
+   "type": "checklist",
+   "say": "Use the forty-eight hour rule. Put the deal on hold and only buy if it was already budgeted.",
+   "headline": "The Defense",
+   "tag": "One Rule",
+   "params": {
+    "items": [
+     {
+      "text": "Wait 48 hours",
+      "at": "@forty-eight"
+     },
+     {
+      "text": "Check original budget",
+      "at": "@only"
+     },
+     {
+      "text": "No list, no buy",
+      "at": "@budgeted"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "talk",
+   "say": "Skipping a sale gives you an instant one hundred percent discount on everything you did not buy.",
+   "headline": "Golden Rule",
+   "tag": "Real Savings",
+   "params": {
+    "mood": "neutral",
+    "mood_after": "happy",
+    "mood_at": "@discount",
+    "bubble": "100% off everything you skip!",
+    "bubble_at": "@discount",
+    "pose": "point",
+    "thought": false
+   }
+  },
+  {
+   "type": "cta",
+   "say": "What is one holiday sale purchase you instantly regretted? Drop it in the comments below.",
+   "headline": "Your Turn",
+   "tag": "Share Below",
+   "params": {
+    "line1": "What sale",
+    "line2": "do you regret?",
+    "sub": "Comment below",
+    "sub_at": "@comments"
+   }
+  }
+ ]
+}

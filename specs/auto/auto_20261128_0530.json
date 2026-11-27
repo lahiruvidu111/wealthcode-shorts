@@ -1,0 +1,245 @@
+{
+ "id": "auto_20261128_0530",
+ "theme": "mint",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "cheap",
+  "deductible",
+  "cash",
+  "debt",
+  "emergency",
+  "match"
+ ],
+ "publish": {
+  "date": "2026-11-28",
+  "time": "05:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "The Hidden Cost of Cheap Insurance 🛡️",
+  "description": "Choosing the cheapest monthly insurance premium looks smart until disaster strikes. Without a matching emergency fund, a high deductible becomes high-interest debt. How much is your current deductible? Comment below 👇\n\n#personalfinance #emergencyfund #insurance #shorts",
+  "tags": [
+   "emergency fund",
+   "insurance tips",
+   "health insurance",
+   "car insurance deductible",
+   "personal finance",
+   "money habits",
+   "wealth code",
+   "debt prevention"
+  ],
+  "fb_caption": "Picking the lowest insurance premium feels like saving money—until an emergency strikes. 🛡️ Here is why your emergency fund and your deductible must match. How much is your current deductible? Comment below 👇\n\nNot financial advice.\n\n#personalfinance #insurance #emergencyfund #moneytips #reels",
+  "topic": "the deductible trap in cheap insurance",
+  "category": "emergency funds and insurance basics",
+  "hook": "a hidden cost revealed",
+  "hook_text": "CHEAP INSURANCE TRAP",
+  "trend": ""
+ },
+ "scenes": [
+  {
+   "type": "story_text",
+   "say": "Cheap insurance is often a trap that quietly destroys your emergency savings.",
+   "headline": "The Hidden Cost",
+   "tag": "Insurance Trap",
+   "params": {
+    "lines": [
+     {
+      "text": "Cheap insurance plans",
+      "size": 76
+     },
+     {
+      "text": "hide massive traps.",
+      "tone": "bad",
+      "size": 84,
+      "at": "@trap"
+     }
+    ],
+    "y": 520
+   },
+   "character": {
+    "x": 540,
+    "y": 1400,
+    "scale": 1.05,
+    "mood": "neutral",
+    "mood_after": "shock",
+    "mood_at": "@trap",
+    "pose": "point"
+   }
+  },
+  {
+   "type": "versus",
+   "say": "When you pick the lowest monthly payment, the company simply hikes your out-of-pocket deductible.",
+   "headline": "The Tradeoff",
+   "tag": "How It Works",
+   "params": {
+    "left": {
+     "label": "Monthly fee",
+     "value": "$40",
+     "sub": "Feels cheap",
+     "tone": "good"
+    },
+    "right": {
+     "label": "Deductible",
+     "value": "$2,000",
+     "sub": "You pay first",
+     "tone": "bad"
+    },
+    "left_at": "@lowest",
+    "right_at": "@hikes",
+    "highlight": "right",
+    "highlight_at": "@deductible",
+    "verdict": {
+     "text": "Higher risk",
+     "tone": "bad",
+     "at": "@deductible"
+    }
+   }
+  },
+  {
+   "type": "statement",
+   "say": "Say a sudden fender bender costs three thousand dollars to fix at the repair shop.",
+   "headline": "The Accident",
+   "tag": "The Scenario",
+   "params": {
+    "title": "Repair Estimate",
+    "rows": [
+     {
+      "name": "Bumper repair",
+      "amount": "$1,400"
+     },
+     {
+      "name": "Headlight assembly",
+      "amount": "$900"
+     },
+     {
+      "name": "Body labor",
+      "amount": "$700"
+     }
+    ],
+    "highlight": 0,
+    "highlight_at": "@costs",
+    "total": {
+     "label": "Total Bill",
+     "amount": "$3,000",
+     "at": "@repair",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "flow",
+   "say": "Insurance will not pay a single dime until you hand over two thousand dollars in upfront cash.",
+   "headline": "Pay First",
+   "tag": "The Gatekeeper",
+   "params": {
+    "from": {
+     "label": "Your Cash",
+     "icon": "wallet"
+    },
+    "to": {
+     "label": "Insurance",
+     "icon": "bank"
+    },
+    "coins": 5,
+    "start_at": "@hand",
+    "end_at": "@cash",
+    "counter": {
+     "from": 0,
+     "to": 2000,
+     "prefix": "$",
+     "label": "Deductible Owed",
+     "tone": "bad"
+    }
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "YOU PAY FIRST",
+     "tone": "bad",
+     "at": "@single",
+     "x": 540,
+     "y": 1050
+    }
+   ]
+  },
+  {
+   "type": "big_number",
+   "say": "If your emergency fund is empty, that deductible instantly lands on a credit card charging twenty-five percent interest.",
+   "headline": "The Debt Spiral",
+   "tag": "The Real Cost",
+   "params": {
+    "value": 25,
+    "from": 0,
+    "suffix": "%",
+    "count_at": "@twenty-five",
+    "count_dur": 0.6,
+    "tone": "bad",
+    "size": 210,
+    "y": 740,
+    "label_top": "Credit Card APR",
+    "label_bottom": "Your cheap plan now costs double",
+    "label_bottom_at": "@interest"
+   },
+   "character": {
+    "x": 540,
+    "y": 1410,
+    "scale": 1.0,
+    "mood": "shock",
+    "pose": "hold"
+   }
+  },
+  {
+   "type": "checklist",
+   "say": "The rule is simple. Never raise your deductible higher than the liquid cash in your emergency buffer.",
+   "headline": "The Safe Formula",
+   "tag": "The Fix",
+   "params": {
+    "items": [
+     {
+      "text": "Check deductible total",
+      "at": "@simple"
+     },
+     {
+      "text": "Keep cash equal to it",
+      "at": "@raise"
+     },
+     {
+      "text": "Never rely on credit",
+      "at": "@buffer"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "talk",
+   "say": "Insurance protects your wealth, but only your emergency cash makes insurance actually work.",
+   "headline": "Key Rule",
+   "tag": "Takeaway",
+   "params": {
+    "mood": "neutral",
+    "mood_after": "happy",
+    "mood_at": "@actually",
+    "pose": "point",
+    "bubble": "Emergency cash unlocks insurance!",
+    "bubble_at": "@emergency"
+   }
+  },
+  {
+   "type": "cta",
+   "say": "Could you pay your deductible in cash tomorrow morning? Comment below.",
+   "params": {
+    "line1": "Got deductible",
+    "line2": "cash ready?",
+    "sub": "Comment below",
+    "sub_at": "@morning"
+   }
+  }
+ ]
+}

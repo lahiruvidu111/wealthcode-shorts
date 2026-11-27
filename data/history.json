@@ -194,7 +194,8 @@
   "video_id": "1_iEXI18dDI",
   "publish_at": "2026-11-27T00:00:00Z",
   "fb_video_id": "1190839586850133",
-  "playlist_id": "skipped"
+  "playlist_id": "skipped",
+  "comment_id": "Ugy1R-xANrkqRpvghNt4AaABAg"
  },
  {
   "id": "auto_20261127_2230",
@@ -220,5 +221,57 @@
   "publish_at": "2026-11-27T17:00:00Z",
   "fb_video_id": "1693628478957784",
   "playlist_id": "PLGzHXfsMHRQ4"
+ },
+ {
+  "id": "auto_20261128_0530",
+  "date": "2026-11-28",
+  "slot": "05:30",
+  "title": "The Hidden Cost of Cheap Insurance 🛡️",
+  "topic": "the deductible trap in cheap insurance",
+  "theme": "mint",
+  "category": "emergency funds and insurance basics",
+  "trend": "",
+  "hook": "a hidden cost revealed",
+  "scene_types": [
+   "story_text",
+   "versus",
+   "statement",
+   "flow",
+   "big_number",
+   "checklist",
+   "talk",
+   "cta"
+  ],
+  "video_id": "6vbKmoS1Lu4",
+  "publish_at": "2026-11-28T00:00:00Z",
+  "fb_video_id": "1853085102495623",
+  "tt_publish_id": "v_inbox_file~v2.7712644902533842975",
+  "playlist_id": "skipped"
+ },
+ {
+  "id": "auto_20261128_2230",
+  "date": "2026-11-28",
+  "slot": "22:30",
+  "title": "What If You Skipped Black Friday? 🛍️",
+  "topic": "the holiday spending illusion and phantom savings",
+  "theme": "dusk",
+  "category": "spending psychology and marketing tricks",
+  "trend": "Cautious consumers gear up for Black Friday as inflation woes bite",
+  "hook": "'what happens if...' scenario",
+  "scene_types": [
+   "story_text",
+   "statement",
+   "versus",
+   "big_number",
+   "bar_chart",
+   "checklist",
+   "talk",
+   "cta"
+  ],
+  "video_id": "yPkcnXCyMyQ",
+  "publish_at": "2026-11-28T17:00:00Z",
+  "fb_video_id": "2062607071119660",
+  "tt_publish_id": "v_inbox_file~v2.7712645912702748686",
+  "playlist_id": "PLYCaBVvUhMGI"
  }
 ]
