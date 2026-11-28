@@ -17,6 +17,12 @@ on:
         default: "test"
         type: choice
         options: [test, scheduled]
+      style:
+        description: "classic = drawn infographics; illustrated = AI picture per scene + big title"
+        required: false
+        default: ""
+        type: choice
+        options: ["", classic, illustrated]
 
 permissions:
   contents: write
@@ -31,6 +37,7 @@ jobs:
     timeout-minutes: 90
     env:
       MODE: ${{ github.event.inputs.mode || 'scheduled' }}
+      STYLE: ${{ github.event.inputs.style || vars.STYLE || 'classic' }}
       PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v4
@@ -44,6 +51,19 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
           pip install -r requirements.txt
+
+      - name: Install the picture model (illustrated style)
+        if: env.STYLE == 'illustrated'
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q diffusers transformers accelerate safetensors
+
+      - name: Cache the picture model
+        if: env.STYLE == 'illustrated'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-sd-turbo-v1
 
       - name: Run tests
         run: python -m pytest -q
@@ -61,7 +81,23 @@ jobs:
           TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
           TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
           TT_REFRESH_TOKEN: ${{ secrets.TT_REFRESH_TOKEN }}
-        run: python -m wcs daily --mode "$MODE"
+          TT_ENABLED: ${{ vars.TT_ENABLED }}
+        run: python -m wcs daily --mode "$MODE" --style "$STYLE"
+
+      - name: Share test frames on the samples branch
+        if: always() && env.MODE == 'test'
+        run: |
+          mkdir -p /tmp/share && cp out/*/sheet.jpg /tmp/share/ 2>/dev/null || true
+          cp out/*/pictures/*.jpg /tmp/share/ 2>/dev/null || true
+          ls /tmp/share | head -1 >/dev/null || exit 0
+          git config user.name "wealthcode-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin samples || true
+          git checkout -q -B samples
+          git rm -rq --cached . >/dev/null
+          rm -rf samples && mkdir samples && cp /tmp/share/* samples/
+          git add samples
+          git commit -q -m "Test frames (${STYLE})" && git push -q -f origin samples || true
 
       - name: Save history and scripts to the repo
         if: always() && env.MODE == 'scheduled'
@@ -89,5 +125,6 @@ jobs:
             out/*/sheet.jpg
             out/*/qa.json
             out/*/youtube.json
+            out/*/pictures/*.jpg
           if-no-files-found: ignore
           retention-days: 30
