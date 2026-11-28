@@ -128,16 +128,18 @@ def main(argv=None):
             pass
         granted = set((tok.get("scope") or "").split(","))
         missing = [s_ for s_ in tiktok.SCOPES.split(",") if s_ not in granted]
-        lines = [f"Signed in to TikTok as **{name}**.", "",
-                 "### Copy this into the GitHub secret TT_REFRESH_TOKEN", "", "```", tok["refresh_token"], "```", "",
-                 "Then tell Claude 'done' - it will delete this run so the value doesn't stay here."]
+        from . import ghadmin
+        ghadmin.save_secret(env.get("GITHUB_REPOSITORY", ""), "TT_REFRESH_TOKEN", tok["refresh_token"],
+                            env.get("GH_ADMIN_TOKEN"))
+        lines = [f"Signed in to TikTok as **{name}**. The new token was saved to the TT_REFRESH_TOKEN secret "
+                 "(it is never shown)."]
         if missing:
             lines += ["", "WARNING - these permissions were not granted: " + ", ".join(missing)]
         summary = env.get("GITHUB_STEP_SUMMARY")
         if summary:
             with open(summary, "a", encoding="utf-8") as f:
                 f.write("\n".join(lines) + "\n")
-        print(f"Signed in to TikTok as {name}. The refresh token is in the run summary (not printed in the log).")
+        print(f"Signed in to TikTok as {name}. Token saved to the TT_REFRESH_TOKEN secret.")
         return 1 if missing else 0
 
     if args.cmd == "tiktok-send":
@@ -151,8 +153,10 @@ def main(argv=None):
         lines = ["### TikTok draft sent - open TikTok, tap the inbox notification, paste the caption, Post", "",
                  "```", r["caption"], "```", ""]
         if r.get("new_refresh_token"):
-            lines += ["### TikTok gave a new sign-in token - copy it into the TT_REFRESH_TOKEN secret", "",
-                      "```", r["new_refresh_token"], "```", ""]
+            from . import ghadmin
+            ghadmin.save_secret(env.get("GITHUB_REPOSITORY", ""), "TT_REFRESH_TOKEN", r["new_refresh_token"],
+                                env.get("GH_ADMIN_TOKEN"))
+            lines += ["TikTok issued a new sign-in token; it was saved to the TT_REFRESH_TOKEN secret.", ""]
         summary = env.get("GITHUB_STEP_SUMMARY")
         if summary:
             with open(summary, "a", encoding="utf-8") as f:
@@ -166,7 +170,7 @@ def main(argv=None):
             print("TikTok status:", json.dumps(tiktok.status(r["publish_id"], tok["access_token"])))
         except Exception as e:  # noqa: BLE001 - status is informational
             print(f"status check skipped: {e}")
-        return 1 if r.get("new_refresh_token") else 0
+        return 0
 
     if args.cmd == "signin-link":
         from . import youtube
@@ -191,11 +195,11 @@ def main(argv=None):
                 with open(summary, "a", encoding="utf-8") as f:
                     f.write("\n".join(lines) + "\n")
 
-        # the token goes to the summary FIRST, so a later setup problem can never lose it
-        out([f"Signed in as **{ch_title}** ({ch_id}).", "",
-             "### Copy this into the GitHub secret YT_REFRESH_TOKEN (replace the old value)", "",
-             "```", tok["refresh_token"], "```", "",
-             "Then tell Claude 'done' - it will delete this run so the value doesn't stay here.", ""])
+        # save the token FIRST, so a later setup problem can never lose it (never printed: the repo is public)
+        from . import ghadmin
+        ghadmin.save_secret(env.get("GITHUB_REPOSITORY", ""), "YT_REFRESH_TOKEN", tok["refresh_token"],
+                            env.get("GH_ADMIN_TOKEN"))
+        out([f"Signed in as **{ch_title}** ({ch_id}). The new token was saved to the YT_REFRESH_TOKEN secret.", ""])
         if missing:
             out(["WARNING - these permissions were not ticked: " + ", ".join(missing)])
         elif not args.no_setup:
@@ -212,7 +216,7 @@ def main(argv=None):
                 out([f"Channel setup problem (the daily run will retry the parts it can): {e}"])
             with open(hist_path, "w", encoding="utf-8") as f:
                 json.dump(history, f, indent=1, ensure_ascii=False)
-        print(f"Signed in as {ch_title}. The new refresh token is in the run summary (not printed in the log).")
+        print(f"Signed in as {ch_title}. Token saved to the YT_REFRESH_TOKEN secret.")
         return 0
 
     if args.cmd == "report":
@@ -228,22 +232,24 @@ def main(argv=None):
         m = perf.get("monetization") or {}
         monetize.save_snapshot(snaps, m.get("youtube") or {}, m.get("facebook") or {},
                                dt.datetime.fromisoformat(perf["updated"]))
-        os.makedirs("reports", exist_ok=True)
-        path = os.path.join("reports", f"{perf['updated'][:10]}.md")
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(md)
         os.makedirs("data", exist_ok=True)
         with open(report.PERF, "w", encoding="utf-8") as f:
             json.dump(perf, f, indent=1, ensure_ascii=False)
-        print(md)
+        from . import ghadmin
         summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if os.environ.get("GITHUB_ACTIONS") and not os.environ.get("GH_ADMIN_TOKEN"):
+            note = "Report not saved: GH_ADMIN_TOKEN is missing (reports go to the private reports repo)."
+            url = None
+        else:
+            url = ghadmin.save_report(md, f"reports/{perf['updated'][:10]}.md", os.environ)
+            note = f"Weekly report saved privately: {url}" if url else "Report built (not running in GitHub)."
+        if not os.environ.get("GITHUB_ACTIONS"):
+            print(md)  # local runs: show it; in GitHub the log is public, so only the link
+        print(note)
         if summary:
             with open(summary, "a", encoding="utf-8") as f:
-                f.write(md)
-        url = report.post_issue(md, os.environ)
-        if url:
-            print(f"posted {url}")
-        return 0
+                f.write(note + "\n")
+        return 0 if url or not os.environ.get("GITHUB_ACTIONS") else 1
 
     if args.cmd == "daily":
         from . import daily, gemini

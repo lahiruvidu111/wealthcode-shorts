@@ -255,14 +255,16 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
         except Exception as e:  # one bad slot must not stop the other
             log(f"[{res['slot']}] FAILED: {type(e).__name__}: {e}")
             results.append(dict(res, status="failed", reason=f"{type(e).__name__}: {e}"))
-    if tt_token_changed:  # TikTok rotated the refresh token: the secret must be updated
-        summary = env.get("GITHUB_STEP_SUMMARY")
-        if summary:
-            with open(summary, "a", encoding="utf-8") as f:
-                f.write("\n### TikTok gave a new sign-in token - copy it into the TT_REFRESH_TOKEN secret\n\n```\n"
-                        + tt_token_changed[-1] + "\n```\n\nThen ask Claude to delete this run.\n\n")
-        log("TikTok issued a new refresh token - update TT_REFRESH_TOKEN (see the run summary)")
-        results.append({"slot": "-", "status": "action needed", "reason": "update the TT_REFRESH_TOKEN secret"})
+    if tt_token_changed:  # TikTok rotated the refresh token: store it (never printed - the repo is public)
+        from . import ghadmin
+        try:
+            ghadmin.save_secret(env.get("GITHUB_REPOSITORY", ""), "TT_REFRESH_TOKEN", tt_token_changed[-1],
+                                env.get("GH_ADMIN_TOKEN"), _req)
+            log("TikTok issued a new refresh token - saved to the TT_REFRESH_TOKEN secret")
+        except Exception as e:  # noqa: BLE001
+            log(f"TikTok issued a new refresh token but saving it failed: {e}")
+            results.append({"slot": "-", "status": "action needed",
+                            "reason": "TikTok token could not be saved - run the TikTok sign-in again"})
     u = gem.usage
     log(f"Gemini: {u['calls']} calls, {u['input']} input + {u['output']} output tokens ({gem.model_used})")
     return results
