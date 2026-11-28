@@ -13,8 +13,8 @@ import zlib
 
 MODEL = os.environ.get("IMG_MODEL", "stabilityai/sd-turbo")
 SIZE = (576, 1024)  # 9:16, upscaled to 1080x1920 by the renderer
-STYLE = ("flat 2D cartoon illustration, bold clean outlines, expressive character, vibrant colors, simple "
-         "background, high contrast, editorial explainer style, no text")
+STYLE = ("flat 2D cartoon illustration, centered composition, medium shot, bold clean outlines, expressive "
+         "character, vibrant colors, simple background, high contrast, editorial explainer style, no text")
 _PIPE = {}
 
 
