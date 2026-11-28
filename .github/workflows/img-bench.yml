@@ -1,0 +1,47 @@
+name: Image bench
+
+# Tries free local image generation on the GitHub runner and commits samples to the 'samples' branch.
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Hugging Face model id"
+        required: true
+        default: "stabilityai/sd-turbo"
+
+permissions:
+  contents: write
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PYTHONUNBUFFERED: "1"
+      IMG_MODEL: ${{ github.event.inputs.model }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install CPU torch + diffusers
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q diffusers transformers accelerate safetensors
+
+      - name: Show machine
+        run: nproc && free -g
+
+      - name: Generate samples
+        run: python tools/img_bench.py
+
+      - name: Commit samples to the samples branch
+        run: |
+          git config user.name "wealthcode-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B samples
+          git add samples
+          git commit -q -m "Image samples ($IMG_MODEL)"
+          git push -f origin samples
