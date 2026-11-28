@@ -46,7 +46,10 @@ jobs:
         run: |
           git config user.name "wealthcode-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B samples
+          mkdir -p /tmp/share && cp samples/* /tmp/share/
+          git checkout -q --orphan samples-new
+          git rm -rq --cached . >/dev/null
+          rm -rf samples && mkdir samples && cp /tmp/share/* samples/
           git add samples
           git commit -q -m "Image samples ($IMG_MODEL)"
-          git push -f origin samples
+          git push -q -f origin samples-new:samples

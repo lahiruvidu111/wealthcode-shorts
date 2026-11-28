@@ -93,12 +93,11 @@ jobs:
           ls /tmp/share | head -1 >/dev/null || exit 0
           git config user.name "wealthcode-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch -q origin samples || true
-          git checkout -q -B samples
+          git checkout -q --orphan samples-new
           git rm -rq --cached . >/dev/null
           rm -rf samples && mkdir samples && cp /tmp/share/* samples/
           git add samples
-          git commit -q -m "Test frames (${STYLE})" && git push -q -f origin samples || true
+          git commit -q -m "Test frames (${STYLE})" && git push -q -f origin samples-new:samples || true
 
       - name: Save history and scripts to the repo
         if: always() && env.MODE == 'scheduled'
