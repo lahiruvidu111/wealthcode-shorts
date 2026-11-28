@@ -88,6 +88,8 @@ def main(argv=None):
     pd.add_argument("--days-ahead", type=int, default=1)
     pd.add_argument("--mode", choices=["scheduled", "test"], default="scheduled",
                     help="test = one private video with no publish date, nothing recorded")
+    pd.add_argument("--style", choices=["classic", "illustrated"], default=os.environ.get("STYLE") or "classic",
+                    help="classic = drawn infographics; illustrated = an AI picture per scene + big title")
     pd.add_argument("--model", default=os.environ.get("GEMINI_MODEL", ""),
                     help="Gemini model id(s), comma separated (default gemini-3.8-flash, then 3.6-flash, then 3.5-flash-lite)")
     sub.add_parser("report", help="weekly YouTube numbers -> reports/ + data/performance.json (+ issue in CI)")
@@ -249,7 +251,7 @@ def main(argv=None):
         models = [m.strip() for m in args.model.split(",") if m.strip()] or None
         gem = gemini.Gemini(key, models)
         res = daily.run(gem, slots=[s.strip() for s in args.slots.split(",") if s.strip()], tz=args.tz,
-                        days_ahead=args.days_ahead, mode=args.mode)
+                        days_ahead=args.days_ahead, mode=args.mode, style=args.style)
         print(json.dumps(res, indent=1, ensure_ascii=False))
         summary = os.environ.get("GITHUB_STEP_SUMMARY")
         if summary:

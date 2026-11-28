@@ -35,6 +35,7 @@ class Scene:
     overlays: list = field(default_factory=list)
     character: dict | None = None
     brand: bool = True
+    image: str | None = None  # illustrated style: path of this scene's picture
 
 
 @dataclass
@@ -47,6 +48,7 @@ class Spec:
     publish: dict = field(default_factory=dict)
     emphasis: list = field(default_factory=list)
     tail: float = 0.6  # seconds of hold after the last word
+    style: str = "classic"  # "classic" (drawn infographics) or "illustrated" (a picture per scene)
 
     @property
     def full_script(self) -> str:
@@ -85,9 +87,9 @@ def load(path_or_dict) -> Spec:
             raise SpecError(f"scene {i}: 'say' (narration) is required")
         scenes.append(Scene(type=t, say=say, params=s.get("params", {}), headline=s.get("headline"),
                             tag=s.get("tag"), overlays=s.get("overlays", []), character=s.get("character"),
-                            brand=s.get("brand", i > 0)))
+                            brand=s.get("brand", i > 0), image=s.get("image")))
     if not scenes:
         raise SpecError("spec has no scenes")
     return Spec(id=raw["id"], theme=theme, scenes=scenes, meta=raw.get("meta", {}), voice=raw.get("voice", {}),
                 publish=raw.get("publish", {}), emphasis=[e.lower() for e in raw.get("emphasis", [])],
-                tail=float(raw.get("tail", 0.6)))
+                tail=float(raw.get("tail", 0.6)), style=raw.get("style", "classic"))

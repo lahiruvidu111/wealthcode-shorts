@@ -6,9 +6,9 @@ import os
 import subprocess
 import tempfile
 
-from PIL import Image
+from PIL import Image, ImageFilter
 
-from .canvas import FPS, H, THEMES, W, Canvas
+from .canvas import FPS, H, SS, THEMES, W, Canvas, back_out, prog
 from .captions import Captions
 from .scenes import REGISTRY
 from .scenes.base import Ctx, background, brand, draw_character, draw_overlays, header
@@ -17,6 +17,9 @@ FADE_IN = 0.15
 PUNCH = 0.045      # scene-start punch-in (zoom out from 104.5% to 100%) - pairs with the whoosh
 DRIFT = 0.018      # slow camera drift (zoom in by 1.8% across a scene) - keeps the frame alive
 LOOP = 0.25        # last 0.25 s cross-fades into the first frame so replays feel seamless
+KB_ZOOM = 0.10     # illustrated style: Ken Burns zoom across a scene (100% -> 110%)
+KB_PAN = 0.035     # ... plus a slow sideways pan (fraction of the width), alternating direction
+TITLE_Y = 150      # illustrated style: top of the big title block
 
 
 class Composer:
@@ -24,7 +27,7 @@ class Composer:
         self.spec = spec
         self.tl = timeline
         self.theme = THEMES[spec.theme]
-        self.captions = Captions(timeline, spec.emphasis)
+        self.captions = Captions(timeline, spec.emphasis, size=88 if spec.style == "illustrated" else 66)
         self.ctxs = [Ctx(spec, i, timeline) for i in range(len(spec.scenes))]
 
     def scene_at(self, T):
@@ -39,6 +42,12 @@ class Composer:
         ctx = self.ctxs[idx]
         rel = T - self.tl.windows[idx][0]
         c = Canvas(self.theme)
+        if self.spec.style == "illustrated":
+            self._illustrated(c, T, idx, rel)
+            self.captions.draw(c, T)
+            if not self.spec.meta.get("no_progress"):
+                self._progress(c, T)
+            return c, idx, rel
         background(c)
         if sc.brand:
             brand(c, ctx)
@@ -54,6 +63,102 @@ class Composer:
         if not self.spec.meta.get("no_progress"):
             self._progress(c, T)
         return c, idx, rel
+
+    # ------------------------------------------------------------ illustrated style
+    def _picture(self, idx):
+        """Scene picture cover-fitted to a slightly larger-than-frame canvas (room for zoom/pan), cached."""
+        cache = self.__dict__.setdefault("_pics", {})
+        if idx in cache:
+            return cache[idx]
+        path = self.spec.scenes[idx].image
+        pic = None
+        if path and os.path.exists(path):
+            im = Image.open(path).convert("RGB")
+            tw, th = int(W * SS * (1 + KB_ZOOM + KB_PAN * 2)), int(H * SS * (1 + KB_ZOOM + KB_PAN * 2))
+            k = max(tw / im.width, th / im.height)
+            im = im.resize((max(tw, int(im.width * k + 1)), max(th, int(im.height * k + 1))), Image.LANCZOS)
+            im = im.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
+            x0, y0 = (im.width - tw) // 2, (im.height - th) // 2
+            pic = im.crop((x0, y0, x0 + tw, y0 + th))
+        cache[idx] = pic
+        return pic
+
+    def _shade(self):
+        """Dark gradients behind the title (top) and captions (bottom), cached as a paste mask."""
+        if getattr(self, "_shade_mask", None) is None:
+            col = Image.new("L", (1, H * SS))
+            for y in range(H * SS):
+                yy = y / SS
+                top = max(0.0, 1 - yy / 620) ** 1.4 * 0.78
+                bot = max(0.0, (yy - 1180) / 740) ** 1.3 * 0.82
+                col.putpixel((0, y), int(255 * max(top, bot)))
+            self._shade_mask = col.resize((W * SS, H * SS))
+            self._shade_black = Image.new("RGB", (W * SS, H * SS), (6, 8, 16))
+        return self._shade_black, self._shade_mask
+
+    def _illustrated(self, c, T, idx, rel):
+        a, b = self.tl.windows[idx]
+        k = max(0.0, min(1.0, rel / max(b - a, 0.01)))
+        pic = self._picture(idx)
+        if pic is None:
+            background(c)
+        else:
+            z = 1 + KB_ZOOM * k
+            if idx > 0:
+                p = max(0.0, 1 - rel / 0.28)
+                z += PUNCH * p * p
+            cw, ch = W * SS / z, H * SS / z  # the picture is oversized, so z=1 already crops a little
+            pan = KB_PAN * W * SS * (1 if idx % 2 == 0 else -1) * (k - 0.5) * 2
+            x0 = (pic.width - cw) / 2 + pan
+            y0 = (pic.height - ch) / 2
+            x0 = max(0.0, min(pic.width - cw, x0))
+            frame = pic.resize((W * SS, H * SS), Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch))
+            c.im.paste(frame, (0, 0))
+        black, mask = self._shade()
+        c.im.paste(black, (0, 0), mask)
+        self._title_block(c, T)
+        sc = self.spec.scenes[idx]
+        if sc.headline:
+            self._pill(c, sc.headline, rel)
+
+    def _title_block(self, c, T):
+        """The video's big title, on screen the whole time (also what the Shorts grid shows)."""
+        txt = (self.spec.meta.get("title_text") or self.spec.meta.get("hook_text") or "").strip().upper()
+        if not txt:
+            return
+        th = self.theme
+        c.owner = "title"
+        pop = back_out(prog(T, 0.0, 0.35))
+        size = 112
+        lines = c.wrap(txt, size, 940)
+        while len(lines) > 2 and size > 64:
+            size -= 6
+            lines = c.wrap(txt, size, 940)
+        lines = lines[:3]
+        size *= 0.9 + 0.1 * pop
+        y = TITLE_Y + size * 0.6
+        for i, ln in enumerate(lines):
+            col = (255, 255, 255) if i < len(lines) - 1 or len(lines) == 1 else th.accent
+            s2 = c.fit_size(ln, size, 980)
+            c.text(W / 2, y, ln, s2, col, stroke=9, stroke_fill=(8, 10, 18))
+            y += size * 1.08
+        c.owner = "scene"
+
+    def _pill(self, c, text, rel):
+        th = self.theme
+        c.owner = "headline"
+        pop = back_out(prog(rel, 0.05, 0.3))
+        if pop <= 0:
+            c.owner = "scene"
+            return
+        size = c.fit_size(text.upper(), 62, 900) * (0.8 + 0.2 * pop)
+        w = c.text_width(text.upper(), size) + 64
+        h = size * 1.55
+        y = 1390
+        c.rect(W / 2 - w / 2, y - h / 2, w, h, th.accent, r=h / 2)
+        ink = (255, 255, 255) if sum(th.accent) / 3 < 140 else (16, 18, 28)
+        c.text(W / 2, y, text.upper(), size, ink)
+        c.owner = "scene"
 
     def _hook_banner(self, c, rel):
         """Scroll-stopper text at the top of the first scene, visible from the very first frame."""
@@ -81,7 +186,7 @@ class Composer:
     def frame(self, T, idx=None, motion=True):
         c, idx, rel = self.canvas_at(T, idx)
         im = c.output()
-        if motion:
+        if motion and self.spec.style != "illustrated":  # illustrated scenes move inside the picture
             a, b = self.tl.windows[idx]
             k = max(0.0, min(1.0, rel / max(b - a, 0.01)))
             z = 1 + DRIFT * k

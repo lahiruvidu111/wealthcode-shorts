@@ -85,7 +85,9 @@ def render_spec(raw, out_root="out", workers=4, log=print):
     from .cli import build_meta
     from .render import Composer, render_video
 
+    from . import images
     key = "".join(os.environ.get("GOOGLE_TTS_API_KEY", "").split())
+    images.ensure(raw, os.path.join(out_root, raw["id"], "pictures"), log=log)
     sp = specmod.load(raw)
     outdir = os.path.join(out_root, sp.id)
     os.makedirs(outdir, exist_ok=True)
@@ -126,7 +128,7 @@ def render_spec(raw, out_root="out", workers=4, log=print):
 def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="scheduled",
         history_path=HISTORY, out_root="out", env=None, now=None, _req=None,
         render=render_spec, upload=youtube.publish_dir, fb_publish=facebook.publish_reel, log=print,
-        fetch_trends=True, tt_publish=tiktok.publish):
+        fetch_trends=True, tt_publish=tiktok.publish, style="classic"):
     env = os.environ if env is None else env
     _req = _req or youtube._request
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -187,7 +189,7 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
             raw, p = writer.write(gem, channel_titles + history, spec_id,
                                   publish if mode == "scheduled" else {}, slot_index=k,
                                   log=lambda m, s=res["slot"]: log(f"[{s}] {m}"), performance=performance,
-                                  trends=hot, sequel=seq if k == 0 else None)
+                                  trends=hot, sequel=seq if k == 0 else None, style=style)
             log(f"[{res['slot']}] script ({p['theme']}):")
             for i, sc in enumerate(raw["scenes"], 1):
                 log(f"    {i}. [{sc['type']}] {sc['say']}")
@@ -209,7 +211,7 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
                     fb_error = f"{type(e).__name__}: {e}"
                     log(f"[{res['slot']}] Facebook FAILED: {fb_error}")
             tt, tt_error = None, None
-            if tiktok.enabled(tt_env):
+            if env.get("TT_ENABLED") == "1" and tiktok.enabled(tt_env):
                 try:
                     with open(os.path.join(outdir, "meta.json"), encoding="utf-8") as f:
                         meta = json.load(f)

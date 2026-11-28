@@ -69,6 +69,22 @@ LAYOUT: 1080x1920 frame. Captions are drawn automatically at the bottom; keep vi
 """
 
 
+ILLUSTRATED_GUIDE = """
+VISUAL STYLE FOR THIS VIDEO: ILLUSTRATED. Every scene is shown as a full-screen cartoon illustration, with the
+narration as big captions and one big title at the top for the whole video. Scene graphics are NOT drawn, so
+params can be {} and overlays/character are not needed (the scene type still has to be a valid one).
+- image_prompt (EVERY scene): 8-20 words describing ONE simple picture: one main subject (a person, an object or
+  a place) with a clear emotion or action, e.g. "a shocked young man staring at a long restaurant bill" or
+  "a giant smiling bank building swallowing gold coins". No text, numbers, logos or brand names in the picture.
+  Avoid hands doing detailed things. When a person appears, use the same character: "a young man in a blue hoodie".
+  Make the first scene's picture the most eye-catching.
+- headline (optional, <= 22 chars): a pill on screen for that scene's key fact or number, e.g. "$1,200 A YEAR".
+- title_text: the big on-screen title for the whole video, 3-7 words, max 40 characters, curiosity, no emoji,
+  e.g. "WHY YOUR BUDGET KEEPS FAILING". It is also what people see in the Shorts grid.
+"""
+ILLUSTRATED_KEYS = " Also title_text, and image_prompt in every scene."
+
+
 class WriterError(RuntimeError):
     pass
 
@@ -183,11 +199,11 @@ SCRIPT RULES
 - Use varied scene types; no two consecutive scenes of the same type.
 
 {SCENE_GUIDE}
-OUTPUT: only a JSON object (no markdown) with keys:
+{ILLUSTRATED_GUIDE if p.get("style") == "illustrated" else ""}OUTPUT: only a JSON object (no markdown) with keys:
 topic (short), category (copy exactly one of: {" | ".join(CATEGORIES)}),
 trend (the current topic you used, or ""), hook_text, title (<= 60 chars, curiosity, max 1 emoji), description (2-3 sentences + a comment question +
 3-4 hashtags incl. #shorts), tags (6-10 short tags), fb_caption, emphasis (3-6 key words from the narration),
-scenes (list of {{type, say, headline?, tag?, params, overlays?, character?}}).
+scenes (list of {{type, say, headline?, tag?, params, overlays?, character?}}).{ILLUSTRATED_KEYS if p.get("style") == "illustrated" else ""}
 
 EXAMPLE of the JSON format only (an older, SHORTER video - yours must be longer and follow the arc above;
 do not copy its topic):
@@ -302,6 +318,7 @@ def to_spec(draft, p, spec_id, publish=None, voice=None):
     return {
         "id": spec_id,
         "theme": p["theme"],
+        "style": p.get("style", "classic"),
         "voice": voice or {"google": {"name": "en-US-Chirp3-HD-Charon", "gap": 0.25}},
         "tail": 1.6,  # hold the closing question on screen after the last word
         "emphasis": draft.get("emphasis") or [],
@@ -310,6 +327,7 @@ def to_spec(draft, p, spec_id, publish=None, voice=None):
                  "tags": draft.get("tags") or [], "fb_caption": draft.get("fb_caption", ""),
                  "topic": draft.get("topic", ""), "category": cat, "hook": p["hook"],
                  "hook_text": (draft.get("hook_text") or "").strip(),
+                 "title_text": (draft.get("title_text") or "").strip(),
                  "trend": (draft.get("trend") or "").strip() if p.get("trend_options") else ""},
         "scenes": draft.get("scenes") or [],
     }
@@ -335,9 +353,20 @@ def check(raw_spec, history, layout=True):
         issues.append("scene 1 cannot be a cta")
     if sp.scenes[-1].type != "cta":
         issues.append("the last scene must be type cta")
+    illustrated = raw_spec.get("style") == "illustrated"
     for i in range(1, len(sp.scenes)):
-        if sp.scenes[i].type == sp.scenes[i - 1].type:
+        if not illustrated and sp.scenes[i].type == sp.scenes[i - 1].type:
             issues.append(f"scenes {i} and {i + 1} are both {sp.scenes[i].type}; vary the scene types")
+    if illustrated:
+        tt = (m.get("title_text") or "").strip()
+        if not tt or len(tt) > 44 or len(tt.split()) > 8:
+            issues.append("add title_text: 3-7 words, max 40 characters (the big on-screen title)")
+        for i, s in enumerate(raw_spec["scenes"]):
+            ip = (s.get("image_prompt") or "").split()
+            if not 4 <= len(ip) <= 30:
+                issues.append(f"scene {i + 1}: add image_prompt (8-20 words, one simple picture)")
+            if s.get("headline") and len(s["headline"]) > 26:
+                issues.append(f"scene {i + 1}: headline '{s['headline']}' is too long; max 22 characters")
     for i, s in enumerate(sp.scenes):
         nw = len(_words(s.say))
         if nw > 30:
@@ -374,7 +403,7 @@ def check(raw_spec, history, layout=True):
             issues.append(f"too similar to a past video: '{old_t}'; choose a different angle")
             break
     seq = [s.type for s in sp.scenes]
-    for h in history[-6:]:
+    for h in ([] if illustrated else history[-6:]):
         if h.get("scene_types") == seq:
             issues.append("same scene sequence as a recent video; change the scene types or order")
             break
@@ -428,8 +457,9 @@ def review(gem, raw_spec):
 
 # ---------------------------------------------------------------- main entry
 def write(gem, history, spec_id, publish=None, attempts=4, rng=None, slot_index=0, log=print, performance=None,
-          trends=None, sequel=None):
+          trends=None, sequel=None, style="classic"):
     p = plan(history, rng, slot_index, performance)
+    p["style"] = style
     check_history = history
     if sequel and slot_index == 0:  # first video of the day: Part 2 of a recent winner
         p["sequel"] = sequel
