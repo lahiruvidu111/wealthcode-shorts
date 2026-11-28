@@ -76,7 +76,8 @@ params can be {} and overlays/character are not needed (the scene type still has
 - image_prompt (EVERY scene): 8-20 words describing ONE simple picture: one main subject (a person, an object or
   a place) with a clear emotion or action, e.g. "a shocked young man staring at a long restaurant bill" or
   "a giant smiling bank building swallowing gold coins". No text, numbers, logos or brand names in the picture.
-  Avoid hands doing detailed things. When a person appears, use the same character: "a young man in a blue hoodie".
+  Avoid hands doing detailed things, and anything that needs readable writing (calendars, receipts, bills,
+  phone or computer screens, signs, charts) - the picture can't draw letters or numbers. When a person appears, use the same character: "a young man in a blue hoodie".
   Make the first scene's picture the most eye-catching.
 - headline (optional, <= 22 chars): a pill on screen for that scene's key fact or number, e.g. "$1,200 A YEAR".
 - title_text: the big on-screen title for the whole video, 3-7 words, max 40 characters, curiosity, no emoji,
