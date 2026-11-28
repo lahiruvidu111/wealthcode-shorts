@@ -82,6 +82,7 @@ jobs:
           TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
           TT_REFRESH_TOKEN: ${{ secrets.TT_REFRESH_TOKEN }}
           TT_ENABLED: ${{ vars.TT_ENABLED }}
+          GH_ADMIN_TOKEN: ${{ secrets.GH_ADMIN_TOKEN }}
         run: python -m wcs daily --mode "$MODE" --style "$STYLE"
 
       - name: Share test frames on the samples branch

@@ -3,8 +3,8 @@ name: TikTok sign-in
 # One-time TikTok sign-in (no terminal needed):
 #  1. open the TikTok consent link Claude gives you, approve, copy the address you land on
 #     (https://lahiruvidu111.github.io/thewealthcode/callback/?code=...)
-#  2. paste it here and run. The new refresh token appears in the run summary -> copy it into the
-#     TT_REFRESH_TOKEN secret, then delete the run.
+#  2. paste it here and run. The new refresh token is saved straight into the TT_REFRESH_TOKEN secret
+#     (never shown - this repo is public).
 on:
   workflow_dispatch:
     inputs:
@@ -26,8 +26,12 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install PyNaCl (encrypts the new token for GitHub secrets)
+        run: pip install -q PyNaCl
+
       - name: Exchange the code
         env:
+          GH_ADMIN_TOKEN: ${{ secrets.GH_ADMIN_TOKEN }}
           REDIRECT_URL: ${{ github.event.inputs.redirect_url }}
           TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
           TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}

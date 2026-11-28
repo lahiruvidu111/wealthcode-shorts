@@ -2,8 +2,8 @@ name: YouTube sign-in
 
 # One-time (re)sign-in that adds a permission, without any terminal:
 #  1. open the Google consent link, approve, copy the http://127.0.0.1:8765/?code=... address
-#  2. paste it here and run. The run sets up the channel and puts the new refresh token in its
-#     summary -> copy it into the YT_REFRESH_TOKEN secret, then delete the run.
+#  2. paste it here and run. The run sets up the channel and saves the new refresh token straight into
+#     the YT_REFRESH_TOKEN secret (never shown - this repo is public).
 on:
   workflow_dispatch:
     inputs:
@@ -29,8 +29,12 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install PyNaCl (encrypts the new token for GitHub secrets)
+        run: pip install -q PyNaCl
+
       - name: Exchange the code and set up the channel
         env:
+          GH_ADMIN_TOKEN: ${{ secrets.GH_ADMIN_TOKEN }}
           REDIRECT_URL: ${{ github.event.inputs.redirect_url }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}

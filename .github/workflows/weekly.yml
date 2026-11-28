@@ -1,8 +1,8 @@
 name: Weekly Report
 
-# Mondays 04:23 UTC (09:53 Sri Lanka): YouTube numbers -> reports/<date>.md,
-# data/performance.json (the autopilot uses it to favour what holds viewers),
-# and an issue in this repo so the report arrives by email.
+# Mondays 04:23 UTC (09:53 Sri Lanka): YouTube numbers -> data/performance.json (the autopilot uses it
+# to favour what holds viewers). The report itself goes to the PRIVATE repo wealthcode-reports
+# (reports/<date>.md + an issue, so it arrives by email) - this repo is public.
 on:
   schedule:
     - cron: "23 4 * * 1"
@@ -39,13 +39,14 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_ADMIN_TOKEN: ${{ secrets.GH_ADMIN_TOKEN }}
         run: python -m wcs report
 
       - name: Save report and performance data
         run: |
           git config user.name "wealthcode-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A reports data/performance.json data/monetization.json
+          git add -A data/performance.json data/monetization.json
           if git diff --cached --quiet; then
             echo "nothing new"
           else
