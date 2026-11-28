@@ -92,6 +92,7 @@ def main(argv=None):
                     help="classic = drawn infographics; illustrated = an AI picture per scene + big title")
     pd.add_argument("--model", default=os.environ.get("GEMINI_MODEL", ""),
                     help="Gemini model id(s), comma separated (default gemini-3.8-flash, then 3.6-flash, then 3.5-flash-lite)")
+    sub.add_parser("seo-audit", help="why aren't the Shorts found? traffic sources, search terms, metadata -> private repo")
     sub.add_parser("report", help="weekly YouTube numbers -> reports/ + data/performance.json (+ issue in CI)")
     pf = sub.add_parser("signin-finish", help="(GitHub Actions) exchange the pasted sign-in address, set up channel")
     pf.add_argument("--no-setup", action="store_true")
@@ -218,6 +219,18 @@ def main(argv=None):
                 json.dump(history, f, indent=1, ensure_ascii=False)
         print(f"Signed in as {ch_title}. Token saved to the YT_REFRESH_TOKEN secret.")
         return 0
+
+    if args.cmd == "seo-audit":
+        from . import ghadmin, seo, youtube
+        env = os.environ
+        token = youtube.access_token(env["YT_CLIENT_ID"], env["YT_CLIENT_SECRET"], env["YT_REFRESH_TOKEN"])
+        now = dt.datetime.now(dt.timezone.utc)
+        md = seo.report(seo.collect(token, env["YT_CHANNEL_ID"], now), now)
+        url = ghadmin.save_report(md, f"seo/{now.date().isoformat()}.md", env)
+        if not env.get("GITHUB_ACTIONS"):
+            print(md)
+        print(f"SEO audit saved privately: {url}" if url else "SEO audit built (not saved: GH_ADMIN_TOKEN missing).")
+        return 0 if url or not env.get("GITHUB_ACTIONS") else 1
 
     if args.cmd == "report":
         from . import report  # standard library only - no Pillow/ffmpeg needed
