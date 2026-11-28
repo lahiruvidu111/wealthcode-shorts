@@ -98,6 +98,11 @@ def test_report_command_saves_tracker_snapshot(tmp_path, monkeypatch):
     for k, v in ENV.items():
         monkeypatch.setenv(k, v)
     monkeypatch.setattr(youtube, "_request", fake_req([]))
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    from wcs import ghadmin
+    got = []
+    monkeypatch.setattr(ghadmin, "save_report", lambda md, path, env, _req=None: got.append((md, path)) or "u")
     assert cli.main(["report"]) == 0
     snaps = monetize.load_snapshots(str(tmp_path / "data" / "monetization.json"))
-    assert len(snaps) == 1 and "Road to monetization" in open(next((tmp_path / "reports").iterdir())).read()
+    assert len(snaps) == 1 and "Road to monetization" in got[0][0] and got[0][1].startswith("reports/")
+    assert not (tmp_path / "reports").exists()  # reports never land in the (public) repo

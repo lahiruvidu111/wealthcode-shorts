@@ -84,8 +84,11 @@ def test_publish_reports_rotated_token_and_pending_limit(tmp_path):
         tiktok.publish(str(v), {}, TT, _req=fake_tt([], init_error="spam_risk_too_many_pending_share"))
 
 
-def test_daily_sends_tiktok_drafts_and_flags_new_token(tmp_path, monkeypatch):
+def test_daily_sends_tiktok_drafts_and_saves_new_token(tmp_path, monkeypatch):
+    from wcs import ghadmin
     monkeypatch.chdir(tmp_path)
+    saved = []
+    monkeypatch.setattr(ghadmin, "save_secret", lambda repo, name, value, token, _req=None: saved.append((name, value)))
     summary = tmp_path / "summary.md"
     env = dict(ENV, **TT, TT_ENABLED="1", GITHUB_STEP_SUMMARY=str(summary))
     sent = []
@@ -108,9 +111,10 @@ def test_daily_sends_tiktok_drafts_and_flags_new_token(tmp_path, monkeypatch):
                                                              "publish_at": "2026-11-24T00:00:00Z"},
                     tt_publish=fake_tt_publish, log=lambda m: None)
     assert sent == ["rt1", "rt2"]  # the second slot already uses the new token
-    assert [r["status"] for r in res] == ["ok", "ok", "action needed"]
+    assert [r["status"] for r in res] == ["ok", "ok"]
     assert res[0]["tt"] == "DRAFT in inbox" and res[0]["tt_caption"] == "cap"
-    assert "rt2" in summary.read_text() and "rt2" not in json.dumps(res)  # token only in the summary
+    assert saved == [("TT_REFRESH_TOKEN", "rt2")]  # stored straight into the secret
+    assert "rt2" not in json.dumps(res) and (not summary.exists() or "rt2" not in summary.read_text())
     h = json.load(open("data/history.json"))
     assert [x["tt_publish_id"] for x in h] == ["p1", "p2"]
 
