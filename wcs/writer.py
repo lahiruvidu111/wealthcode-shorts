@@ -202,8 +202,14 @@ SCRIPT RULES
 {SCENE_GUIDE}
 {ILLUSTRATED_GUIDE if p.get("style") == "illustrated" else ""}OUTPUT: only a JSON object (no markdown) with keys:
 topic (short), category (copy exactly one of: {" | ".join(CATEGORIES)}),
-trend (the current topic you used, or ""), hook_text, title (<= 60 chars, curiosity, max 1 emoji), description (2-3 sentences + a comment question +
-3-4 hashtags incl. #shorts), tags (6-10 short tags), fb_caption, emphasis (3-6 key words from the narration),
+trend (the current topic you used, or ""), hook_text,
+title (<= 65 chars; SEARCH-FIRST: start with the plain phrase a person would type into YouTube for this topic, e.g.
+"credit card minimum payment trap" / "how grocery inflation works"; then a curiosity twist. Don't open with "The Hidden",
+"The True", "Why You" or "What If" every time; a number or a dollar figure helps; at most 1 emoji, at the end),
+description (400-900 chars: line 1 = one keyword-rich sentence saying exactly what the Short explains and for whom (US
+viewers), then 2-3 sentences of value using the topic words naturally, then a comment question, then 6-8 relevant
+hashtags incl. #shorts #money #personalfinance), tags (12-16 tags: the main keyword phrase, 3-4 long-tail questions
+people ask, related terms, "personal finance", "money tips", "usa"), fb_caption, emphasis (3-6 key words from the narration),
 scenes (list of {{type, say, headline?, tag?, params, overlays?, character?}}).{ILLUSTRATED_KEYS if p.get("style") == "illustrated" else ""}
 
 EXAMPLE of the JSON format only (an older, SHORTER video - yours must be longer and follow the arc above;
@@ -382,11 +388,15 @@ def check(raw_spec, history, layout=True):
     elif len(hook_text) > 28 or len(hook_text.split()) > 6:
         issues.append(f"hook_text '{hook_text}' is too long; max 28 characters, 2-5 words")
     desc = m.get("description") or ""
-    if len(desc) < 60:
-        issues.append("description too short")
+    if len(desc) < 300:
+        issues.append("description too short: 400-900 chars, keyword sentence first, 6-8 hashtags at the end")
+    elif len(re.findall(r"#\w+", desc)) < 4:
+        issues.append("description needs 6-8 hashtags at the end (incl. #shorts)")
     tags = m.get("tags") or []
-    if not 4 <= len(tags) <= 14 or sum(len(t) for t in tags) > 450:
-        issues.append("use 6-10 short tags")
+    if not 8 <= len(tags) <= 18 or sum(len(t) for t in tags) > 450:
+        issues.append("use 12-16 tags (main keyword phrase, long-tail questions, related terms)")
+    if re.match(r"(the hidden|the true|why you|what if)\b", title, re.I):
+        issues.append("title: lead with the searchable topic phrase, not 'The Hidden/The True/Why You/What If'")
     if not m.get("fb_caption"):
         issues.append("fb_caption missing")
     text_all = " ".join([title, desc, m.get("fb_caption", ""), sp.full_script,
