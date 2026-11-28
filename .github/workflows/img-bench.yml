@@ -8,6 +8,10 @@ on:
         description: "Hugging Face model id"
         required: true
         default: "stabilityai/sd-turbo"
+      steps:
+        description: "inference steps to try, comma separated"
+        required: true
+        default: "2"
 
 permissions:
   contents: write
@@ -15,10 +19,11 @@ permissions:
 jobs:
   bench:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     env:
       PYTHONUNBUFFERED: "1"
       IMG_MODEL: ${{ github.event.inputs.model }}
+      IMG_STEPS: ${{ github.event.inputs.steps }}
     steps:
       - uses: actions/checkout@v4
 
