@@ -1,0 +1,226 @@
+{
+ "id": "auto_20261129_2230",
+ "theme": "paper",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "grocery",
+  "budget",
+  "prices",
+  "thirty",
+  "fifteen hundred",
+  "pantry"
+ ],
+ "publish": {
+  "date": "2026-11-29",
+  "time": "22:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "How Grocery Inflation Steals Your Holiday Budget 🛒",
+  "description": "Rising food bills quietly drain money from your discretionary budget before you even start shopping. Here is how essential inflation works and the simple habit to fix it.\n\nHave food prices cut into your spending this year? Comment below 👇\n\n#personalfinance #inflation #moneytips #shorts",
+  "tags": [
+   "grocery inflation",
+   "food prices",
+   "inflation trap",
+   "holiday budget",
+   "budgeting tips",
+   "personal finance",
+   "wealth code",
+   "money advice"
+  ],
+  "fb_caption": "Rising grocery costs are quietly draining holiday budgets before shopping even starts. Here is how essential inflation works and how to protect your money. Have food prices changed your habits? Comment below 👇\n\nNot financial advice.\n\n#personalfinance #inflation #money #reels",
+  "topic": "grocery inflation squeezing holiday discretionary spending",
+  "category": "inflation and prices",
+  "hook": "a side-by-side comparison (choice A vs choice B)",
+  "hook_text": "GROCERY INFLATION TRAP",
+  "trend": "Inflation is squeezing Americans so bad grocery bills are reason Black Friday shoppers cut back"
+ },
+ "scenes": [
+  {
+   "type": "story_text",
+   "say": "High grocery prices are destroying your holiday budget before you even start shopping.",
+   "params": {
+    "lines": [
+     {
+      "text": "High grocery prices are",
+      "size": 75
+     },
+     {
+      "text": "destroying your budget.",
+      "tone": "bad",
+      "size": 80,
+      "at": "@destroying"
+     }
+    ],
+    "y": 520
+   },
+   "character": {
+    "x": 540,
+    "y": 1400,
+    "scale": 1.0,
+    "mood": "neutral",
+    "mood_after": "shock",
+    "mood_at": "@destroying",
+    "pose": "idle"
+   }
+  },
+  {
+   "type": "versus",
+   "say": "When essential costs jump, your fun money is the first thing that silently gets wiped out.",
+   "headline": "The Grocery Squeeze",
+   "params": {
+    "left": {
+     "label": "Essentials",
+     "value": "+$150",
+     "sub": "Groceries & rent",
+     "tone": "bad"
+    },
+    "right": {
+     "label": "Fun Money",
+     "value": "-$150",
+     "sub": "Shopping & gifts",
+     "tone": "good"
+    },
+    "left_at": "@essential",
+    "right_at": "@fun",
+    "highlight": "right",
+    "highlight_at": "@wiped",
+    "verdict": {
+     "text": "Discretionary Gone",
+     "tone": "bad",
+     "at": "@silently"
+    }
+   }
+  },
+  {
+   "type": "bar_chart",
+   "say": "Here is why: companies raise grocery prices gradually, so you pay more for the exact same food.",
+   "headline": "Creeping Inflation",
+   "params": {
+    "title": "Weekly Grocery Cost",
+    "bars": [
+     {
+      "label": "Year 1",
+      "value": 100
+     },
+     {
+      "label": "Year 2",
+      "value": 115
+     },
+     {
+      "label": "Year 3",
+      "value": 130
+     }
+    ],
+    "highlight": 2,
+    "prefix": "$",
+    "show_values": true,
+    "grow_at": "@gradually",
+    "note": "Same items, higher cost"
+   }
+  },
+  {
+   "type": "statement",
+   "say": "If your weekly food bill goes from one hundred dollars to one hundred thirty dollars, that extra thirty dollars seems small.",
+   "headline": "The Small Increase",
+   "params": {
+    "title": "Weekly Food Squeeze",
+    "rows": [
+     {
+      "name": "Base Food Bill",
+      "amount": "$100"
+     },
+     {
+      "name": "New Food Bill",
+      "amount": "$130"
+     }
+    ],
+    "total": {
+     "label": "Weekly Difference",
+     "amount": "+$30",
+     "at": "@thirty#2",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "big_number",
+   "say": "But over a full year, that quiet bump steals over fifteen hundred dollars directly out of your wallet.",
+   "headline": "The Annual Drain",
+   "params": {
+    "value": 1560,
+    "from": 0,
+    "prefix": "$",
+    "decimals": 0,
+    "size": 200,
+    "y": 760,
+    "count_at": "@steals",
+    "count_dur": 1.2,
+    "label_top": "Annual Food Squeeze",
+    "label_bottom": "Stolen from holiday money",
+    "label_bottom_at": "@wallet",
+    "tone": "bad"
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "HOLIDAY BUDGET",
+     "sub": "Gone",
+     "tone": "bad",
+     "at": "@wallet",
+     "until": "@wallet",
+     "x": 540,
+     "y": 1080
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "say": "The fix: create an essential inflation buffer by auditing your pantry weekly before stepping into any store.",
+   "headline": "Regain Control",
+   "params": {
+    "items": [
+     {
+      "text": "Audit pantry weekly",
+      "at": "@audit"
+     },
+     {
+      "text": "Shop with a strict list",
+      "at": "@store"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "talk",
+   "say": "When food costs rise, tracking the small increases protects your big financial goals.",
+   "headline": "The Wealth Mindset",
+   "params": {
+    "mood": "neutral",
+    "mood_after": "happy",
+    "mood_at": "@protects",
+    "bubble": "Protect your baseline first!",
+    "bubble_at": "@small",
+    "pose": "point",
+    "thought": false
+   }
+  },
+  {
+   "type": "cta",
+   "say": "Have rising food prices changed how much you spend on holiday gifts? Comment below.",
+   "params": {
+    "line1": "Have food prices",
+    "line2": "cut your budget?",
+    "sub": "Comment below",
+    "sub_at": "@comment"
+   }
+  }
+ ]
+}

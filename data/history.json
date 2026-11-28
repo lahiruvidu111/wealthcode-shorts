@@ -274,5 +274,57 @@
   "fb_video_id": "2062607071119660",
   "tt_publish_id": "v_inbox_file~v2.7712645912702748686",
   "playlist_id": "PLYCaBVvUhMGI"
+ },
+ {
+  "id": "auto_20261129_0530",
+  "date": "2026-11-29",
+  "slot": "05:30",
+  "title": "The Fake Bank Text Draining Accounts 🚨",
+  "topic": "fake bank verification text scam (smishing spoofing)",
+  "theme": "navy_gold",
+  "category": "scams and money safety",
+  "trend": "",
+  "hook": "a direct question the viewer can't ignore",
+  "scene_types": [
+   "story_text",
+   "statement",
+   "talk",
+   "flow",
+   "big_number",
+   "checklist",
+   "versus",
+   "cta"
+  ],
+  "video_id": "CgmdeOPzPYg",
+  "publish_at": "2026-11-29T00:00:00Z",
+  "fb_video_id": "1122711593932467",
+  "tt_publish_id": "v_inbox_file~v2.7713007334578079758",
+  "playlist_id": "PLUlrh4VsPTJc"
+ },
+ {
+  "id": "auto_20261129_2230",
+  "date": "2026-11-29",
+  "slot": "22:30",
+  "title": "How Grocery Inflation Steals Your Holiday Budget 🛒",
+  "topic": "grocery inflation squeezing holiday discretionary spending",
+  "theme": "paper",
+  "category": "inflation and prices",
+  "trend": "Inflation is squeezing Americans so bad grocery bills are reason Black Friday shoppers cut back",
+  "hook": "a side-by-side comparison (choice A vs choice B)",
+  "scene_types": [
+   "story_text",
+   "versus",
+   "bar_chart",
+   "statement",
+   "big_number",
+   "checklist",
+   "talk",
+   "cta"
+  ],
+  "video_id": "PmpJ0uUaB90",
+  "publish_at": "2026-11-29T17:00:00Z",
+  "fb_video_id": "1459059289772942",
+  "tt_publish_id": "v_inbox_file~v2.7713007754952165390",
+  "playlist_id": "PLGzHXfsMHRQ4"
  }
 ]

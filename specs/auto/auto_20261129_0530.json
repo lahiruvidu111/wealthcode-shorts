@@ -1,0 +1,218 @@
+{
+ "id": "auto_20261129_0530",
+ "theme": "navy_gold",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "text",
+  "reply",
+  "code",
+  "phone",
+  "bank",
+  "hacker",
+  "shield"
+ ],
+ "publish": {
+  "date": "2026-11-29",
+  "time": "05:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "The Fake Bank Text Draining Accounts 🚨",
+  "description": "Received a text asking if you just spent $400 at a store? If you reply YES or NO, you might hand your account straight to a scammer. Here's how the authentication trap works and how to shield your cash.\n\nHave you ever received a suspicious text from your bank? Comment below 👇\n\n#moneytips #personalfinance #scamalert #shorts",
+  "tags": [
+   "bank scam",
+   "smishing",
+   "text scam",
+   "2fa scam",
+   "money safety",
+   "fraud prevention",
+   "wealth code",
+   "personal finance"
+  ],
+  "fb_caption": "Received a text asking if you just spent $400? 🚨 Responding could unlock your bank account for scammers. Here is how the spoofing trap works and how to protect your cash.\n\nNot financial advice.\n\n#moneytips #personalfinance #scams #reels",
+  "topic": "fake bank verification text scam (smishing spoofing)",
+  "category": "scams and money safety",
+  "hook": "a direct question the viewer can't ignore",
+  "hook_text": "DONT TEXT THIS BACK",
+  "trend": ""
+ },
+ "scenes": [
+  {
+   "type": "story_text",
+   "say": "Why is replying NO to a fake bank text a trap?",
+   "params": {
+    "lines": [
+     {
+      "text": "Replying NO to a bank text",
+      "size": 75
+     },
+     {
+      "text": "can drain your money.",
+      "tone": "bad",
+      "size": 80,
+      "at": "@trap"
+     }
+    ],
+    "y": 520
+   },
+   "character": {
+    "x": 540,
+    "y": 1400,
+    "mood": "shock",
+    "mood_after": "shock",
+    "mood_at": "@trap",
+    "scale": 1.0
+   }
+  },
+  {
+   "type": "statement",
+   "say": "You get a text asking: Did you just spend four hundred dollars at Target? Reply YES or NO.",
+   "headline": "The Fake Alert",
+   "tag": "SETUP",
+   "params": {
+    "title": "Incoming SMS",
+    "rows": [
+     {
+      "name": "Target Store",
+      "amount": "$400.00"
+     },
+     {
+      "name": "Reply YES or NO",
+      "amount": "ALERT"
+     }
+    ],
+    "highlight": 1,
+    "highlight_at": "@Reply"
+   }
+  },
+  {
+   "type": "talk",
+   "say": "You panic and reply NO. Seconds later, a scammer calls, pretending to be your bank's fraud team.",
+   "headline": "The Trap Triggered",
+   "params": {
+    "mood": "neutral",
+    "mood_after": "unsure",
+    "mood_at": "@scammer",
+    "pose": "point",
+    "bubble": "We need to secure your account!",
+    "bubble_at": "@bank's"
+   }
+  },
+  {
+   "type": "flow",
+   "say": "They request a security passcode to block the payment, while secretly logging into your bank portal.",
+   "headline": "Behind The Scenes",
+   "tag": "HOW IT WORKS",
+   "params": {
+    "from": {
+     "label": "Scammer",
+     "icon": "card"
+    },
+    "to": {
+     "label": "Your Account",
+     "icon": "bank"
+    },
+    "coins": 4,
+    "start_at": "@passcode",
+    "end_at": "@portal",
+    "counter": {
+     "from": 0,
+     "to": 1,
+     "prefix": "Login ",
+     "label": "Attempt",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "big_number",
+   "say": "You read them the six digit code. In five seconds, your three thousand dollar balance vanishes.",
+   "headline": "Instant Drain",
+   "tag": "THE COST",
+   "params": {
+    "value": 3000,
+    "from": 0,
+    "prefix": "$",
+    "decimals": 0,
+    "count_at": "@three",
+    "count_dur": 1.2,
+    "size": 180,
+    "y": 760,
+    "label_top": "Account Balance Left",
+    "label_bottom": "Stolen instantly",
+    "label_bottom_at": "@vanishes",
+    "tone": "bad"
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "STOLEN",
+     "tone": "bad",
+     "at": "@vanishes",
+     "x": 540,
+     "y": 1050
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "say": "Real banks will never call asking for text passcodes. Always hang up and call your card.",
+   "headline": "Protect Your Money",
+   "tag": "THE FIX",
+   "params": {
+    "style": "check",
+    "items": [
+     {
+      "text": "Never share login codes",
+      "at": "@never"
+     },
+     {
+      "text": "Call number on your card",
+      "at": "@card"
+     }
+    ]
+   }
+  },
+  {
+   "type": "versus",
+   "say": "Treat 2-step codes like your house keys. Never give them to anyone over the phone.",
+   "headline": "Remember This",
+   "params": {
+    "left": {
+     "label": "Text Code",
+     "value": "Key",
+     "sub": "Keep private",
+     "tone": "good"
+    },
+    "right": {
+     "label": "Caller",
+     "value": "Stranger",
+     "sub": "Never share",
+     "tone": "bad"
+    },
+    "left_at": "@codes",
+    "highlight": "left",
+    "verdict": {
+     "text": "Lock your account",
+     "tone": "good",
+     "at": "@phone"
+    }
+   }
+  },
+  {
+   "type": "cta",
+   "say": "Have you ever received a fake bank text? Comment below.",
+   "params": {
+    "line1": "Ever received a",
+    "line2": "fake bank text?",
+    "sub_at": "@comment"
+   }
+  }
+ ]
+}
