@@ -1,7 +1,13 @@
 {
- "updated": "2026-11-28T15:15:27.629863+00:00",
+ "updated": "2026-11-28T17:18:54.734968+00:00",
  "groups": {
   "theme": {
+   "navy_gold": {
+    "n": 2,
+    "avg_views": 14.5,
+    "avg_pct": 96.4,
+    "score": 96.36
+   },
    "dusk": {
     "n": 1,
     "avg_views": 2.0,
@@ -25,15 +31,15 @@
     "avg_views": 15.0,
     "avg_pct": null,
     "score": 15.0
-   },
-   "navy_gold": {
-    "n": 1,
-    "avg_views": 28.0,
-    "avg_pct": 96.4,
-    "score": 96.36
    }
   },
   "category": {
+   "spending psychology and marketing tricks": {
+    "n": 1,
+    "avg_views": 1.0,
+    "avg_pct": null,
+    "score": 1.0
+   },
    "saving habits": {
     "n": 1,
     "avg_views": 2.0,
@@ -66,6 +72,12 @@
    }
   },
   "hook": {
+   "a shocking number on screen in the first second": {
+    "n": 1,
+    "avg_views": 1.0,
+    "avg_pct": null,
+    "score": 1.0
+   },
    "a side-by-side comparison (choice A vs choice B)": {
     "n": 1,
     "avg_views": 2.0,
@@ -101,8 +113,8 @@
  "monetization": {
   "youtube": {
    "subs": 54,
-   "total_views": 8342,
-   "videos": 49,
+   "total_views": 8349,
+   "videos": 50,
    "shorts_90d": 200,
    "hours_365d": 0.4,
    "shorts_per_day": 6.9,
@@ -114,6 +126,16 @@
   }
  },
  "videos": [
+  {
+   "id": "yPkcnXCyMyQ",
+   "title": "What If You Skipped Black Friday? 🛍️",
+   "published": "2026-11-28T17:00:05Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "PmpJ0uUaB90",
    "title": "How Grocery Inflation Steals Your Holiday Budget 🛒",
@@ -140,9 +162,9 @@
    "published": "2026-11-28T00:00:06Z",
    "privacy": "public",
    "publish_at": null,
-   "views": 7,
+   "views": 9,
    "likes": 0,
-   "comments": 0
+   "comments": 1
   },
   {
    "id": "MIKcariZ89g",
@@ -153,16 +175,6 @@
    "views": 0,
    "likes": 0,
    "comments": 1
-  },
-  {
-   "id": "yPkcnXCyMyQ",
-   "title": "What If You Skipped Black Friday? 🛍️",
-   "published": "2026-11-27T00:45:38Z",
-   "privacy": "private",
-   "publish_at": "2026-11-28T17:00:00Z",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
   },
   {
    "id": "1_iEXI18dDI",
