@@ -94,6 +94,7 @@ def test_report_command_saves_tracker_snapshot(tmp_path, monkeypatch):
     from tests.test_report import ENV, fake_req
     from wcs import cli, youtube
     monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)  # don't print a fake report into a real CI run
     for k, v in ENV.items():
         monkeypatch.setenv(k, v)
     monkeypatch.setattr(youtube, "_request", fake_req([]))
