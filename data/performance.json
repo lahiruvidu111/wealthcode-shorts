@@ -1,18 +1,111 @@
 {
- "updated": "2026-11-24T07:58:44.586323+00:00",
+ "updated": "2026-11-28T15:15:27.629863+00:00",
  "groups": {
-  "theme": {},
-  "category": {},
-  "hook": {}
+  "theme": {
+   "dusk": {
+    "n": 1,
+    "avg_views": 2.0,
+    "avg_pct": 236.7,
+    "score": 236.71
+   },
+   "mint": {
+    "n": 1,
+    "avg_views": 79.0,
+    "avg_pct": 49.3,
+    "score": 49.28
+   },
+   "alert": {
+    "n": 1,
+    "avg_views": 40.0,
+    "avg_pct": 65.3,
+    "score": 65.32
+   },
+   "paper": {
+    "n": 1,
+    "avg_views": 15.0,
+    "avg_pct": null,
+    "score": 15.0
+   },
+   "navy_gold": {
+    "n": 1,
+    "avg_views": 28.0,
+    "avg_pct": 96.4,
+    "score": 96.36
+   }
+  },
+  "category": {
+   "saving habits": {
+    "n": 1,
+    "avg_views": 2.0,
+    "avg_pct": 236.7,
+    "score": 236.71
+   },
+   "inflation and prices": {
+    "n": 1,
+    "avg_views": 79.0,
+    "avg_pct": 49.3,
+    "score": 49.28
+   },
+   "debt and credit cards": {
+    "n": 1,
+    "avg_views": 40.0,
+    "avg_pct": 65.3,
+    "score": 65.32
+   },
+   "big purchases (cars, phones, houses)": {
+    "n": 1,
+    "avg_views": 15.0,
+    "avg_pct": null,
+    "score": 15.0
+   },
+   "bank fees and how banks make money": {
+    "n": 1,
+    "avg_views": 28.0,
+    "avg_pct": 96.4,
+    "score": 96.36
+   }
+  },
+  "hook": {
+   "a side-by-side comparison (choice A vs choice B)": {
+    "n": 1,
+    "avg_views": 2.0,
+    "avg_pct": 236.7,
+    "score": 236.71
+   },
+   "a direct question the viewer can't ignore": {
+    "n": 1,
+    "avg_views": 79.0,
+    "avg_pct": 49.3,
+    "score": 49.28
+   },
+   "'what happens if...' scenario": {
+    "n": 1,
+    "avg_views": 40.0,
+    "avg_pct": 65.3,
+    "score": 65.32
+   },
+   "a hidden cost revealed": {
+    "n": 1,
+    "avg_views": 15.0,
+    "avg_pct": null,
+    "score": 15.0
+   },
+   "a myth stated, then busted": {
+    "n": 1,
+    "avg_views": 28.0,
+    "avg_pct": 96.4,
+    "score": 96.36
+   }
+  }
  },
  "monetization": {
   "youtube": {
    "subs": 54,
-   "total_views": 8168,
-   "videos": 41,
-   "shorts_90d": 57,
+   "total_views": 8342,
+   "videos": 49,
+   "shorts_90d": 200,
    "hours_365d": 0.4,
-   "shorts_per_day": 1.8,
+   "shorts_per_day": 6.9,
    "hours_per_day": 0.0,
    "subs_per_day": 0.0
   },
@@ -22,34 +115,126 @@
  },
  "videos": [
   {
-   "id": "bzRJq4gUIoo",
-   "title": "The Hidden Fee Stealing Your Side Hustle Profits 💸",
-   "published": "2026-11-24T07:13:52Z",
+   "id": "PmpJ0uUaB90",
+   "title": "How Grocery Inflation Steals Your Holiday Budget 🛒",
+   "published": "2026-11-28T00:09:46Z",
    "privacy": "private",
-   "publish_at": null,
+   "publish_at": "2026-11-29T17:00:00Z",
    "views": 0,
    "likes": 0,
    "comments": 0
+  },
+  {
+   "id": "CgmdeOPzPYg",
+   "title": "The Fake Bank Text Draining Accounts 🚨",
+   "published": "2026-11-28T00:08:01Z",
+   "privacy": "private",
+   "publish_at": "2026-11-29T00:00:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "6vbKmoS1Lu4",
+   "title": "The Hidden Cost of Cheap Insurance 🛡️",
+   "published": "2026-11-28T00:00:06Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 7,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "MIKcariZ89g",
+   "title": "The Hidden Inflation Trap Nobody Talks About 💸",
+   "published": "2026-11-27T17:00:35Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 0,
+   "likes": 0,
+   "comments": 1
+  },
+  {
+   "id": "yPkcnXCyMyQ",
+   "title": "What If You Skipped Black Friday? 🛍️",
+   "published": "2026-11-27T00:45:38Z",
+   "privacy": "private",
+   "publish_at": "2026-11-28T17:00:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "1_iEXI18dDI",
+   "title": "Why Detailed Budgets Always Fail 📊",
+   "published": "2026-11-27T00:00:04Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 8,
+   "likes": 0,
+   "comments": 1
+  },
+  {
+   "id": "lJcIYfs7Ol0",
+   "title": "The Hidden $5 Delivery Fee Surcharge 📦",
+   "published": "2026-11-26T17:00:11Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 1,
+   "likes": 0,
+   "comments": 1
+  },
+  {
+   "id": "t_0I07MP_Lg",
+   "title": "Why Saving Leftover Cash Keeps You Broke 💸",
+   "published": "2026-11-26T00:00:10Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 2,
+   "likes": 0,
+   "comments": 1,
+   "avg_pct": 236.71,
+   "avg_sec": 99.0,
+   "subs": 0
   },
   {
    "id": "Td70uWFA2OA",
    "title": "The Restaurant Menu Trick Hiding Inflation 🍽️",
-   "published": "2026-11-24T02:59:52Z",
-   "privacy": "private",
-   "publish_at": "2026-11-25T17:00:00Z",
-   "views": 0,
+   "published": "2026-11-25T17:00:37Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 79,
    "likes": 0,
-   "comments": 0
+   "comments": 1,
+   "avg_pct": 49.28,
+   "avg_sec": 18.0,
+   "subs": 0
   },
   {
    "id": "qY5F1KZc5mI",
    "title": "What Happens If You Only Pay The Minimum? 💳",
-   "published": "2026-11-24T02:57:10Z",
-   "privacy": "private",
-   "publish_at": "2026-11-25T00:00:00Z",
-   "views": 0,
+   "published": "2026-11-25T00:00:01Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 40,
    "likes": 0,
-   "comments": 0
+   "comments": 1,
+   "avg_pct": 65.32,
+   "avg_sec": 28.0,
+   "subs": 0
+  },
+  {
+   "id": "32REwbm2ixI",
+   "title": "The True Cost of Your New Phone 📱",
+   "published": "2026-11-24T17:00:28Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 15,
+   "likes": 0,
+   "comments": 1,
+   "avg_pct": 0.0,
+   "avg_sec": 0.0,
+   "subs": 0
   },
   {
    "id": "Lv_sbmk232k",
@@ -57,19 +242,12 @@
    "published": "2026-11-24T00:00:10Z",
    "privacy": "public",
    "publish_at": null,
-   "views": 16,
+   "views": 28,
    "likes": 0,
-   "comments": 1
-  },
-  {
-   "id": "32REwbm2ixI",
-   "title": "The True Cost of Your New Phone 📱",
-   "published": "2026-11-23T14:37:38Z",
-   "privacy": "private",
-   "publish_at": "2026-11-24T17:00:00Z",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
+   "comments": 1,
+   "avg_pct": 96.36,
+   "avg_sec": 41.0,
+   "subs": 0
   },
   {
    "id": "dW5DArpAKJc",
@@ -434,7 +612,10 @@
    "publish_at": null,
    "views": 936,
    "likes": 19,
-   "comments": 2
+   "comments": 2,
+   "avg_pct": 0.0,
+   "avg_sec": 0.0,
+   "subs": 0
   },
   {
    "id": "tfdyINInKDo",
@@ -497,26 +678,6 @@
    "publish_at": null,
    "views": 30,
    "likes": 1,
-   "comments": 0
-  },
-  {
-   "id": "UwiLXLFHgX0",
-   "title": "Top 5 Money Mistakes Keeping You Broke (Stop This Now) #shorts #moneywise #moneyguru #moneymindset",
-   "published": "2026-04-24T23:00:36Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 185,
-   "likes": 3,
-   "comments": 0
-  },
-  {
-   "id": "59sMCQ-bLjs",
-   "title": "facts: all these can be done within few hours 🤫 #shorts",
-   "published": "2026-04-24T04:08:22Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 1478,
-   "likes": 27,
    "comments": 0
   }
  ]
