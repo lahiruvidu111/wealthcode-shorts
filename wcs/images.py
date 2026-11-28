@@ -14,8 +14,9 @@ import zlib
 MODEL = os.environ.get("IMG_MODEL", "stabilityai/sdxl-turbo")
 STEPS = int(os.environ.get("IMG_STEPS", "2"))
 SIZE = (576, 1024)  # 9:16, upscaled to 1080x1920 by the renderer
-STYLE = ("flat 2D cartoon illustration, centered composition, medium shot, bold clean outlines, expressive "
-         "character, vibrant colors, simple background, high contrast, editorial explainer style, no text")
+STYLE = ("flat 2D cartoon illustration, medium shot, subject in the lower two thirds of the frame with plain "
+         "empty space at the top, whole head visible, bold clean outlines, expressive character, vibrant colors, "
+         "simple background, high contrast, editorial explainer style, no text")
 _PIPE = {}
 
 
