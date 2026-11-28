@@ -87,7 +87,7 @@ def test_publish_reports_rotated_token_and_pending_limit(tmp_path):
 def test_daily_sends_tiktok_drafts_and_flags_new_token(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     summary = tmp_path / "summary.md"
-    env = dict(ENV, **TT, GITHUB_STEP_SUMMARY=str(summary))
+    env = dict(ENV, **TT, TT_ENABLED="1", GITHUB_STEP_SUMMARY=str(summary))
     sent = []
 
     def fake_tt_publish(path, meta, tt_env, _req):
