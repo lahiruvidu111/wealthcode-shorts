@@ -63,7 +63,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: hf-sd-turbo-v1
+          key: hf-sdxl-turbo-v1
 
       - name: Run tests
         run: python -m pytest -q
