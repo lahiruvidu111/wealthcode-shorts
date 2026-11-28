@@ -274,7 +274,8 @@
   "publish_at": "2026-11-28T17:00:00Z",
   "fb_video_id": "2062607071119660",
   "tt_publish_id": "v_inbox_file~v2.7712645912702748686",
-  "playlist_id": "PLYCaBVvUhMGI"
+  "playlist_id": "PLYCaBVvUhMGI",
+  "comment_id": "UgwvXDEMlfkTRHkYrpt4AaABAg"
  },
  {
   "id": "auto_20261129_0530",
@@ -326,6 +327,58 @@
   "publish_at": "2026-11-29T17:00:00Z",
   "fb_video_id": "1459059289772942",
   "tt_publish_id": "v_inbox_file~v2.7713007754952165390",
+  "playlist_id": "PLGzHXfsMHRQ4"
+ },
+ {
+  "id": "auto_20261130_0530",
+  "date": "2026-11-30",
+  "slot": "05:30",
+  "title": "Forgotten Subscriptions: How Free Trials Steal $384 💸",
+  "topic": "the free trial auto-renew trap and forgotten subscriptions",
+  "theme": "alert",
+  "category": "subscriptions and hidden costs",
+  "trend": "",
+  "hook": "a shocking number on screen in the first second",
+  "scene_types": [
+   "big_number",
+   "talk",
+   "checklist",
+   "statement",
+   "tile_grid",
+   "versus",
+   "story_text",
+   "cta"
+  ],
+  "video_id": "P2HdPzk4odI",
+  "publish_at": "2026-11-30T00:00:00Z",
+  "fb_video_id": "1010723348164463",
+  "tt_publish_id": null,
+  "playlist_id": "skipped"
+ },
+ {
+  "id": "auto_20261130_2230",
+  "date": "2026-11-30",
+  "slot": "22:30",
+  "title": "inflation rate impact on cash savings exposed 💸",
+  "topic": "how inflation erodes cash savings",
+  "theme": "mint",
+  "category": "inflation and prices",
+  "trend": "Steady US Job Growth Set to Keep the Fed’s Focus on Inflation",
+  "hook": "a quick story about one person and one decision",
+  "scene_types": [
+   "big_number",
+   "story_text",
+   "flow",
+   "versus",
+   "line_chart",
+   "checklist",
+   "statement",
+   "cta"
+  ],
+  "video_id": "t6AfP4NLigo",
+  "publish_at": "2026-11-30T17:00:00Z",
+  "fb_video_id": "1697830895074408",
+  "tt_publish_id": null,
   "playlist_id": "PLGzHXfsMHRQ4"
  }
 ]

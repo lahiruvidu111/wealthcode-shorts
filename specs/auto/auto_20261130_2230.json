@@ -1,0 +1,235 @@
+{
+ "id": "auto_20261130_2230",
+ "theme": "mint",
+ "style": "classic",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "inflation",
+  "cash",
+  "drains",
+  "purchasing",
+  "ten",
+  "growth"
+ ],
+ "publish": {
+  "date": "2026-11-30",
+  "time": "22:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "inflation rate impact on cash savings exposed 💸",
+  "description": "Holding cash feels safe, but persistent inflation silently erodes your buying power every year. Learn how inflation drains idle money and how people protect their savings.\n\nHow are you shielding your cash from inflation this year? Comment below 👇\n\n#shorts #money #personalfinance #wealth #investing #inflation #savings",
+  "tags": [
+   "how inflation works",
+   "inflation impact on cash",
+   "purchasing power loss",
+   "is cash safe from inflation",
+   "how to beat inflation",
+   "personal finance",
+   "money tips",
+   "wealth code",
+   "usa"
+  ],
+  "fb_caption": "Holding cash feels safe, but constant inflation silently erodes your buying power every year. 💸 Here's how purchasing power drops and how smart savers defend their net worth.\n\nNot financial advice.\n\n#personalfinance #moneytips #wealth #inflation #reels",
+  "topic": "how inflation erodes cash savings",
+  "category": "inflation and prices",
+  "hook": "a quick story about one person and one decision",
+  "hook_text": "CASH LOSS TRAP",
+  "title_text": "",
+  "trend": "Steady US Job Growth Set to Keep the Fed’s Focus on Inflation"
+ },
+ "scenes": [
+  {
+   "type": "big_number",
+   "say": "When inflation stays high, holding cash silently drains your net worth.",
+   "headline": "The Silent Erosion",
+   "params": {
+    "value": 100,
+    "from": 100,
+    "prefix": "-",
+    "suffix": "%",
+    "decimals": 0,
+    "size": 200,
+    "y": 760,
+    "label_top": "Buying Power",
+    "label_bottom": "Silently dropping",
+    "label_bottom_at": "@drains",
+    "tone": "bad"
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "SILENT TAX",
+     "tone": "bad",
+     "at": "@drains",
+     "x": 540,
+     "y": 1080
+    }
+   ]
+  },
+  {
+   "type": "story_text",
+   "say": "Alex kept ten thousand dollars inside a zero-interest account, thinking his money was completely safe from risk.",
+   "headline": "Alex's Savings",
+   "params": {
+    "lines": [
+     {
+      "text": "Alex saved $10,000 cash",
+      "size": 75
+     },
+     {
+      "text": "Left in 0% interest account",
+      "tone": "bad",
+      "size": 75,
+      "at": "@zero-interest"
+     }
+    ],
+    "y": 520
+   },
+   "character": {
+    "x": 540,
+    "y": 1430,
+    "mood": "happy",
+    "mood_after": "unsure",
+    "mood_at": "@safe",
+    "scale": 1.1
+   }
+  },
+  {
+   "type": "flow",
+   "say": "As prices rise across the economy, the actual purchasing power of every saved dollar drops continuously over time.",
+   "headline": "Purchasing Power",
+   "params": {
+    "from": {
+     "label": "Your Cash",
+     "icon": "wallet"
+    },
+    "to": {
+     "label": "Higher Prices",
+     "icon": "store"
+    },
+    "coins": 5,
+    "start_at": "@purchasing",
+    "end_at": "@drops",
+    "counter": {
+     "from": 100,
+     "to": 96,
+     "prefix": "$",
+     "label": "Value",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "versus",
+   "say": "With basic inflation at four percent, ten thousand dollars loses four hundred dollars in purchasing power in the first year alone.",
+   "headline": "Year One Loss",
+   "params": {
+    "left": {
+     "label": "Starting Cash",
+     "value": "$10,000",
+     "sub": "Bank balance",
+     "tone": "neutral"
+    },
+    "right": {
+     "label": "Real Value",
+     "value": "$9,600",
+     "sub": "After 4% inflation",
+     "tone": "bad"
+    },
+    "left_at": "@ten",
+    "right_at": "@four",
+    "highlight": "right",
+    "highlight_at": "@loses",
+    "verdict": {
+     "text": "-$400 buying power",
+     "tone": "bad",
+     "at": "@year"
+    }
+   }
+  },
+  {
+   "type": "line_chart",
+   "say": "After ten years, that same ten thousand dollars only holds six thousand seven hundred dollars of actual value.",
+   "headline": "10-Year Purchasing Power",
+   "params": {
+    "years": 10,
+    "series": [
+     {
+      "label": "Cash Value",
+      "tone": "bad",
+      "kind": "linear",
+      "monthly": 833,
+      "rate": -4
+     }
+    ],
+    "draw_at": "@ten#2",
+    "prefix": "$",
+    "note": "Example based on 4% annual inflation"
+   }
+  },
+  {
+   "type": "checklist",
+   "say": "Many people keep short-term savings in high-yield accounts, and allocate long-term capital toward growth assets to match inflation.",
+   "headline": "Common Defenses",
+   "params": {
+    "style": "check",
+    "items": [
+     {
+      "text": "High-yield account for emergency",
+      "at": "@high-yield"
+     },
+     {
+      "text": "Growth assets for long term",
+      "at": "@growth"
+     }
+    ]
+   }
+  },
+  {
+   "type": "statement",
+   "say": "Leaving all your savings idle might feel safe, but inflation quietly taxes your future wealth every day.",
+   "headline": "The Wealth Lesson",
+   "params": {
+    "title": "Cash Realities",
+    "rows": [
+     {
+      "name": "Bank Balance",
+      "amount": "$10,000"
+     },
+     {
+      "name": "Inflation Loss",
+      "amount": "-$3,300"
+     },
+     {
+      "name": "Real Worth",
+      "amount": "$6,700"
+     }
+    ],
+    "highlight": 2,
+    "highlight_at": "@taxes",
+    "total": {
+     "label": "Silent Tax",
+     "amount": "Loss",
+     "at": "@wealth",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "cta",
+   "say": "How are you beating inflation with your savings this year? Comment below.",
+   "params": {
+    "line1": "How do you beat",
+    "line2": "inflation today?",
+    "sub_at": "@comment"
+   }
+  }
+ ]
+}

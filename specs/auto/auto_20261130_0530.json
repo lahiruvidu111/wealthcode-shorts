@@ -1,0 +1,246 @@
+{
+ "id": "auto_20261130_0530",
+ "theme": "alert",
+ "style": "classic",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "three hundred",
+  "forget",
+  "credit card",
+  "virtual",
+  "calendar"
+ ],
+ "publish": {
+  "date": "2026-11-30",
+  "time": "05:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "Forgotten Subscriptions: How Free Trials Steal $384 💸",
+  "description": "Learn how free trials silently convert into recurring monthly charges and how much forgotten subscriptions cost the average American. Many subscription services rely on inertia: once you input your card for a 7-day trial, the company bills you automatically until you manually cancel. We break down the simple math behind forgotten micro-charges and show you how virtual cards stop subscription leakage instantly. How many unused subscriptions did you find when you last checked your statement? Let us know below!\n\n#shorts #money #personalfinance #financialtips #wealthcode #budgeting #spending #subscriptions",
+  "tags": [
+   "forgotten subscriptions",
+   "cancel unused subscriptions",
+   "free trial trap",
+   "how to stop auto renew",
+   "subscription hidden costs",
+   "cancel subscriptions app",
+   "recurring charges trap",
+   "personal finance",
+   "money tips",
+   "usa",
+   "wealth building",
+   "save money fast"
+  ],
+  "fb_caption": "Free trials aren't designed to give you free stuff—they're designed to make you forget. 💳 Here is how a tiny $16 recurring charge turns into a $384 hole in your budget, and how to stop it today. What subscription did you forget to cancel? Tell us below! 👇\n\nNot financial advice.\n\n#personalfinance #moneytips #subscriptions #reels",
+  "topic": "the free trial auto-renew trap and forgotten subscriptions",
+  "category": "subscriptions and hidden costs",
+  "hook": "a shocking number on screen in the first second",
+  "hook_text": "YOUR CARD IS LEAKING CASH",
+  "title_text": "",
+  "trend": ""
+ },
+ "scenes": [
+  {
+   "type": "big_number",
+   "say": "Americans waste three hundred eighty-four dollars every year on forgotten subscriptions.",
+   "headline": "Subscription Trap",
+   "tag": "Hidden Leak",
+   "params": {
+    "value": 384,
+    "from": 0,
+    "prefix": "$",
+    "count_at": "@waste",
+    "count_dur": 1.4,
+    "size": 210,
+    "y": 740,
+    "label_bottom": "Wasted yearly on forgotten apps",
+    "label_bottom_at": "@forgotten",
+    "tone": "bad"
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "WASTED CASH",
+     "tone": "bad",
+     "at": "@forgotten",
+     "x": 540,
+     "y": 1060
+    }
+   ]
+  },
+  {
+   "type": "talk",
+   "say": "It starts with a free seven-day trial for an editing app, gym plan, or streaming service.",
+   "headline": "The Setup",
+   "tag": "Day 1",
+   "params": {
+    "mood": "neutral",
+    "mood_after": "happy",
+    "mood_at": "@editing",
+    "bubble": "Just 7 days free!",
+    "bubble_at": "@trial",
+    "pose": "point",
+    "thought": false
+   }
+  },
+  {
+   "type": "checklist",
+   "say": "They require your credit card upfront because they bet on human inertia: you simply forget to cancel.",
+   "headline": "The Silent Trap",
+   "tag": "Behavioral",
+   "params": {
+    "items": [
+     {
+      "text": "Card required upfront",
+      "at": "@credit"
+     },
+     {
+      "text": "Silent auto-renew on",
+      "at": "@inertia"
+     },
+     {
+      "text": "Memory fades fast",
+      "at": "@forget"
+     }
+    ],
+    "style": "cross"
+   }
+  },
+  {
+   "type": "statement",
+   "say": "On day eight, a tiny sixteen-dollar charge hits your statement. It blends in, so you never notice.",
+   "headline": "Monthly Leak",
+   "tag": "Day 8",
+   "params": {
+    "title": "Pending Charges",
+    "rows": [
+     {
+      "name": "Coffee Shop",
+      "amount": "$4.50"
+     },
+     {
+      "name": "Groceries",
+      "amount": "$42.10"
+     },
+     {
+      "name": "Unused App Sub",
+      "amount": "$16.00"
+     },
+     {
+      "name": "Gas Station",
+      "amount": "$35.00"
+     }
+    ],
+    "highlight": 2,
+    "highlight_at": "@sixteen-dollar",
+    "total": {
+     "label": "Auto Billed",
+     "amount": "$16.00",
+     "at": "@notice",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "tile_grid",
+   "say": "Two forgotten apps costing thirty-two dollars a month silently drain three hundred and eighty-four dollars in one year.",
+   "headline": "Annual Drain",
+   "tag": "The Math",
+   "params": {
+    "count": 12,
+    "cols": 4,
+    "label_fmt": "M{i}",
+    "tile_text": "-$32",
+    "tone": "bad",
+    "fill_at": "@costing",
+    "per_tile": 32,
+    "counter": {
+     "label": "Total Lost",
+     "prefix": "$"
+    },
+    "total": {
+     "text": "$384 Gone / Year",
+     "at": "@three"
+    }
+   }
+  },
+  {
+   "type": "versus",
+   "say": "The fix is simple: use a burner virtual card with a one-dollar limit, or set a calendar reminder right away.",
+   "headline": "Take Control",
+   "tag": "The Strategy",
+   "params": {
+    "left": {
+     "label": "Real Card",
+     "value": "Auto-Billed",
+     "sub": "Charges repeat",
+     "tone": "bad"
+    },
+    "right": {
+     "label": "Virtual Card",
+     "value": "$1 Limit",
+     "sub": "Blocks renewals",
+     "tone": "good"
+    },
+    "left_at": "@simple",
+    "right_at": "@burner",
+    "highlight": "right",
+    "highlight_at": "@calendar",
+    "verdict": {
+     "text": "Zero Unwanted Fees",
+     "tone": "good",
+     "at": "@reminder"
+    }
+   }
+  },
+  {
+   "type": "story_text",
+   "say": "Set a reminder for day six: while many apps let you keep trial access, some cancel it immediately.",
+   "headline": "Smart Habit",
+   "tag": "Rule of Thumb",
+   "params": {
+    "lines": [
+     {
+      "text": "Set reminder for Day 6.",
+      "tone": "accent",
+      "size": 84
+     },
+     {
+      "text": "Avoid early access loss.",
+      "tone": "good",
+      "size": 76,
+      "at": "@access"
+     }
+    ],
+    "y": 520
+   },
+   "character": {
+    "x": 540,
+    "y": 1380,
+    "scale": 1.05,
+    "mood": "neutral",
+    "mood_after": "happy",
+    "mood_at": "@access",
+    "pose": "hold"
+   }
+  },
+  {
+   "type": "cta",
+   "say": "How many unused subscriptions did you find on your last statement? Comment below.",
+   "headline": "Check Your Card",
+   "params": {
+    "line1": "How many unused",
+    "line2": "subscriptions?",
+    "sub": "Comment below",
+    "sub_at": "@Comment"
+   }
+  }
+ ]
+}
