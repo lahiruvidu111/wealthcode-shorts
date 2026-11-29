@@ -34,6 +34,10 @@ def good_draft(title="The Coffee Math Nobody Does", topic="daily coffee cost"):
     d["tags"] = ["price psychology", "why prices end in 99", "how stores trick you", "grocery budget tips",
                  "personal finance", "money tips", "saving money", "budgeting", "consumer psychology", "usa",
                  "money habits", "shopping tricks"]
+    d["fb_caption"] = ("Why prices end in .99: the nine-dollar illusion that quietly costs US shoppers hundreds a year. "
+                       "Your brain reads the first digit and files $9.99 under nine dollars, so small tags add up over "
+                       "weekly shopping. Say the real number out loud before you buy. Which price trick fooled you last? "
+                       "#pricepsychology #savingmoney #personalfinance #reels Not financial advice.")
     d.update(title=title, topic=topic, emphasis=["nine"], hook_text="NOT NINE DOLLARS",
              scenes=[sc[0], sc[1], sc[2], extra_story, sc[3], talk, sc[4], sc[5]])
     return d
