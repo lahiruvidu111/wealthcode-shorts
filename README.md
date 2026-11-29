@@ -163,6 +163,21 @@ API "Upload"). Open TikTok, tap the inbox notification, paste the caption from t
 * If TikTok issues a new refresh token, the run fails on purpose and shows it in the summary: update the secret.
 * **TikTok test** workflow: renders the Day 7 example and sends it as a draft (checks the connection).
 
+## Title experiments (daily A/B tests)
+
+Workflow **Title experiments** (`wcs/experiments.py`, daily 08:47 Sri Lanka) tests a new title on a live Short
+against its original. The live title follows A B B A (one day each; A = original, B = new), so the slow daily
+drop in views affects both titles equally. Views gained while a title is live count for that title. After the
+4th day the new title is kept only if it got more views and the difference is real at 95% confidence (exact
+binomial test); otherwise the original stays. Up to 2 tests run at a time, on public Shorts aged 7-60 days with
+at least 20 views. Gemini writes the new title, which must follow the channel title rules (ends with a topic
+hashtag and #shorts). If a title is edited by hand during a test, that test stops and nothing is touched.
+Only the title changes; description, tags and category are sent back unchanged. State: `data/experiments.json`.
+Run it by hand with mode `test` to see what it would do without changing anything.
+
+Tags are also cleaned before every upload (`youtube.clean_tags`): no `#`, quotes or `< >`, no duplicates, and the
+list is kept under YouTube's 500-character limit (when the list is too long, YouTube drops every tag).
+
 ## Channel growth basics
 
 With the `youtube.force-ssl` permission (Actions -> **YouTube sign-in**, one time):
