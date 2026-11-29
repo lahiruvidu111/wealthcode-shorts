@@ -1,0 +1,13 @@
+{
+ "week_2026_48": {
+  "status": "ok",
+  "video_id": "u5EbdGiR5rU",
+  "url": "https://youtu.be/u5EbdGiR5rU",
+  "publish_at": "2026-11-29T13:00:00Z",
+  "title": "10 Money Lessons in 7 Minutes",
+  "minutes": 7.0,
+  "lessons": 10,
+  "thumbnail": "set",
+  "fb_error": "FacebookError: Page video upload failed: (#200) User does not have sufficient administrative permission for this action on this page. If the page business requires Two Factor Authentication, the user also needs to enable Two Factor Authentication. [code 200] (the token is missing the pages_manage_posts permission for this Page)"
+ }
+}
