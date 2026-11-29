@@ -1,0 +1,77 @@
+name: Extra Pages
+
+# Once a day: one Reel for every extra Facebook Page listed in data/pages.json (Pages with an empty page_id are
+# skipped). Facebook only - nothing goes to YouTube. 09:03 UTC = 14:33 Sri Lanka.
+on:
+  schedule:
+    - cron: "3 9 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "test = a draft Reel per Page, nothing recorded; scheduled = tomorrow's Reels"
+        required: true
+        default: "test"
+        type: choice
+        options: [test, scheduled]
+      only:
+        description: "only this page key from data/pages.json (blank = all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-shorts   # never write data/ at the same time as the daily run
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      MODE: ${{ github.event.inputs.mode || 'scheduled' }}
+      ONLY: ${{ github.event.inputs.only || '' }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ffmpeg and Python packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Write, render and schedule one Reel per Page
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python -m wcs pages-daily --mode "$MODE" --only "$ONLY"
+      - name: Save each Page's history
+        if: always() && env.MODE == 'scheduled'
+        run: |
+          git config user.name "wealthcode-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "nothing new to save"
+          else
+            git commit -m "Extra Pages: scheduled Reels for $(TZ=Asia/Colombo date -d tomorrow +%F)"
+            git pull --rebase -q
+            git push
+          fi
+      - name: Keep the videos (30 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-${{ github.run_number }}
+          path: |
+            out/*/video.mp4
+            out/*/spec.json
+            out/*/sheet.jpg
+          if-no-files-found: ignore
+          retention-days: 30
