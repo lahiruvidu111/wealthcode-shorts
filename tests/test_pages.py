@@ -80,3 +80,20 @@ def test_missing_token_is_reported(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     res = pages.run(FakeGem([]), PAGES[:1], env={}, now=NOW, _req=fb_req, render=render, log=lambda m: None)
     assert res[0]["status"] == "failed" and "FB_PAGE_TOKEN" in res[0]["reason"]
+
+
+
+def test_what_if_titles_may_start_with_what_if():
+    from tests.test_writer_daily import good_draft
+    n = niches.NICHES["what_if"]
+    p = {"theme": "navy_gold", "category": n["categories"][0], "hook": writer.HOOKS[0], "slot_index": 0,
+         "style": "classic", "niche": n}
+    d = good_draft(title="What If the Moon Vanished Tonight", topic="moon")
+    d["fb_caption"] = "What if the Moon disappeared? " + d["fb_caption"]
+    raw = writer.to_spec(d, p, "t")
+    issues = writer.check(raw, [], layout=False)
+    assert not [i for i in issues if "lead with" in i or "opener" in i], issues
+    d2 = dict(d, title="What If the Moon Vanished Tonight")
+    p2 = dict(p, niche=None)
+    raw2 = writer.to_spec(d2, p2, "t2")
+    assert any("lead with" in i for i in writer.check(raw2, [], layout=False))
