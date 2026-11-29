@@ -95,7 +95,7 @@ MIN_GAP = {"theme": 2, "category": 4, "hook": 2}  # don't reuse within this many
 EXPLOIT = 0.6  # chance of picking the best-performing fresh option (else rotate: least recently used)
 
 
-def plan(history, rng=None, slot_index=0, performance=None):
+def plan(history, rng=None, slot_index=0, performance=None, categories=None):
     """Pick theme, topic area and hook style.
 
     Rotation keeps videos varied (nothing reused within MIN_GAP videos). Once the weekly report has
@@ -123,7 +123,7 @@ def plan(history, rng=None, slot_index=0, performance=None):
         best = max(age(o) for o in fresh)
         return rng.choice([o for o in fresh if age(o) == best])
 
-    return {"theme": pick(sorted(THEMES), "theme"), "category": pick(CATEGORIES, "category"),
+    return {"theme": pick(sorted(THEMES), "theme"), "category": pick(categories or CATEGORIES, "category"),
             "hook": pick(HOOKS, "hook"), "slot_index": slot_index}
 
 
@@ -141,7 +141,28 @@ def _example():
     return json.dumps(ex, ensure_ascii=False, indent=1)
 
 
+FINANCE_INTRO = ('You write YouTube Shorts scripts for "The Wealth Code", a personal-finance education channel.\n'
+                 'Audience: young adults worldwide, English. Goal: viewers watch to the end.')
+FINANCE_ARC = '- Follow this arc (one or two scenes per beat), so the explanation is never rushed or cut short:\n  1. HOOK (scene 1): max 12 words, states the surprising thing immediately. No greeting, no channel name.\n  2. SETUP: the everyday situation the viewer recognises.\n  3. HOW IT WORKS: explain the WHY step by step - the mechanism, not just the claim.\n  4. THE NUMBERS: one concrete worked example with simple maths the viewer can check.\n  5. THE TWIST/COST: what it adds up to over a month, a year or ten years.\n  6. THE FIX: one simple, practical habit (educational, not personal advice).\n  7. TAKEAWAY: one memorable sentence that sums it up.\n  8. CTA (last scene): a question that invites comments.\n'
+FINANCE_SAFETY = '- Use round, realistic example numbers in US dollars and say they are examples where it matters.\n- Educational only: explain how money works. Never tell the viewer to buy/sell a specific stock, coin or product,\n  never promise returns, never say "guaranteed". No real company is accused of anything.\n- Don\'t overgeneralise: fees and practices vary, so say "some banks", "many stores", "a typical card" -\n  never imply every bank or company does it. Example fee amounts must be realistic for the US.\n'
+
+
+def _kit(p):
+    """Wording that depends on the page: the finance channel's built-ins, or a niche profile (wcs/niches.py)."""
+    n = p.get("niche")
+    if not n:
+        return {"intro": FINANCE_INTRO, "arc": FINANCE_ARC, "safety": FINANCE_SAFETY, "cats": CATEGORIES,
+                "desc_tags": "#shorts #money #personalfinance", "ex_title": "credit card minimum payment trap",
+                "ex_fb": "Credit card minimum payment trap: why paying only the minimum can keep you in debt for years.",
+                "disclaimer": "Not financial advice."}
+    return {"intro": n["intro"], "arc": n["arc"], "safety": n["safety"], "cats": n["categories"],
+            "desc_tags": n["desc_tags"], "ex_title": n["ex_title"], "ex_fb": n["ex_fb"],
+            "disclaimer": n["disclaimer"]}
+
+
 def build_prompt(p, history, feedback=None):
+    K = _kit(p)
+    K["end_line"] = f'; end with "{K["disclaimer"]}"' if K["disclaimer"] else ""
     past = "\n".join(f"- {h.get('title')} ({h.get('topic', '')})" for h in history[-80:]) or "- (none yet)"
     if p.get("trend_options"):
         opts = "\n".join(f"  - {t}" for t in p["trend_options"])
@@ -166,8 +187,7 @@ def build_prompt(p, history, feedback=None):
             "  past videos does not apply to Part 1, only to the others.\n")
     else:
         topic_block = f"- Topic area: {p['category']}. Pick a specific, concrete, surprising angle inside it.\n"
-    prompt = f"""You write YouTube Shorts scripts for "The Wealth Code", a personal-finance education channel.
-Audience: young adults worldwide, English. Goal: viewers watch to the end.
+    prompt = f"""{K["intro"]}
 
 Write ONE new Short.
 {topic_block}- Opening style: {p['hook']}.
@@ -176,45 +196,30 @@ Write ONE new Short.
 
 SCRIPT RULES
 - 110-140 words total, 7-9 scenes, about 45-55 seconds spoken. One story, one idea, fully explained.
-- Follow this arc (one or two scenes per beat), so the explanation is never rushed or cut short:
-  1. HOOK (scene 1): max 12 words, states the surprising thing immediately. No greeting, no channel name.
-  2. SETUP: the everyday situation the viewer recognises.
-  3. HOW IT WORKS: explain the WHY step by step - the mechanism, not just the claim.
-  4. THE NUMBERS: one concrete worked example with simple maths the viewer can check.
-  5. THE TWIST/COST: what it adds up to over a month, a year or ten years.
-  6. THE FIX: one simple, practical habit (educational, not personal advice).
-  7. TAKEAWAY: one memorable sentence that sums it up.
-  8. CTA (last scene): a question that invites comments.
-- Each scene's narration should be 12-22 words: give every idea room to land.
+{K["arc"]}- Each scene's narration should be 12-22 words: give every idea room to land.
 - Keep the screen moving: in every scene give at least one element an *_at cue or an overlay, so something
   new appears every 2-4 seconds (a stamp, a number, a ticked item, a highlighted card).
 - hook_text: 2-5 punchy words (max 28 characters) shown as a banner at the top from the very first frame,
   e.g. "THIS FEE IS A TRAP" or "STOP ROUNDING DOWN". It must make a scroller stop; no emoji.
 - Plain spoken English, short sentences. Numbers must be correct; show simple maths so a viewer can check it.
-- Use round, realistic example numbers in US dollars and say they are examples where it matters.
-- Educational only: explain how money works. Never tell the viewer to buy/sell a specific stock, coin or product,
-  never promise returns, never say "guaranteed". No real company is accused of anything.
-- Don't overgeneralise: fees and practices vary, so say "some banks", "many stores", "a typical card" -
-  never imply every bank or company does it. Example fee amounts must be realistic for the US.
-- Last scene is type "cta" with a question that invites comments.
+{K["safety"]}- Last scene is type "cta" with a question that invites comments.
 - Use varied scene types; no two consecutive scenes of the same type.
 
 {SCENE_GUIDE}
 {ILLUSTRATED_GUIDE if p.get("style") == "illustrated" else ""}OUTPUT: only a JSON object (no markdown) with keys:
-topic (short), category (copy exactly one of: {" | ".join(CATEGORIES)}),
+topic (short), category (copy exactly one of: {" | ".join(K["cats"])}),
 trend (the current topic you used, or ""), hook_text,
 title (<= 65 chars; SEARCH-FIRST: start with the plain phrase a person would type into YouTube for this topic, e.g.
-"credit card minimum payment trap" / "how grocery inflation works"; then a curiosity twist. Don't open with "The Hidden",
+"{K["ex_title"]}"; then a curiosity twist. Don't open with "The Hidden",
 "The True", "Why You" or "What If" every time; a number or a dollar figure helps; at most 1 emoji, at the end),
 description (400-900 chars: line 1 = one keyword-rich sentence saying exactly what the Short explains and for whom (US
 viewers), then 2-3 sentences of value using the topic words naturally, then a comment question, then 6-8 relevant
-hashtags incl. #shorts #money #personalfinance), tags (12-16 tags: the main keyword phrase, 3-4 long-tail questions
+hashtags incl. {K["desc_tags"]}), tags (12-16 tags: the main keyword phrase, 3-4 long-tail questions
 people ask, related terms, "personal finance", "money tips", "usa"),
 fb_caption (Facebook Reel caption, 250-600 chars, search-first: the first 120 chars - all that shows before "See more" -
-must hold the main keyword phrase people search on Facebook plus the hook, e.g. "Credit card minimum payment trap: why
-paying only the minimum can keep you in debt for years."; then 2-3 plain sentences with the key numbers and related
+must hold the main keyword phrase people search on Facebook plus the hook, e.g. "{K["ex_fb"]}"; then 2-3 plain sentences with the key numbers and related
 terms, one specific comment question (invites a real answer), then 3-5 hashtags: the main keyword hashtag, 2-3 topic
-hashtags, #reels; no #shorts; at most 1 emoji at the start; end with "Not financial advice."), emphasis (3-6 key words from the narration),
+hashtags, #reels; no #shorts; at most 1 emoji at the start{K["end_line"]}), emphasis (3-6 key words from the narration),
 scenes (list of {{type, say, headline?, tag?, params, overlays?, character?}}).{ILLUSTRATED_KEYS if p.get("style") == "illustrated" else ""}
 
 EXAMPLE of the JSON format only (an older, SHORTER video - yours must be longer and follow the arc above;
@@ -227,7 +232,7 @@ do not copy its topic):
     return prompt
 
 
-REVIEW_PROMPT = """You are a strict editor for a personal-finance YouTube Shorts channel. Review this script.
+REVIEW_PROMPT = """You are a strict editor for a short-video channel about {subject}. Review this script.
 
 NARRATION (scene by scene):
 {narration}
@@ -326,7 +331,8 @@ def fix_cues(raw_spec, log=None):
 
 
 def to_spec(draft, p, spec_id, publish=None, voice=None):
-    cat = draft.get("category") if draft.get("category") in CATEGORIES else p["category"]
+    cats = (p.get("niche") or {}).get("categories") or CATEGORIES
+    cat = draft.get("category") if draft.get("category") in cats else p["category"]
     return {
         "id": spec_id,
         "theme": p["theme"],
@@ -458,12 +464,12 @@ def check(raw_spec, history, layout=True):
     return issues
 
 
-def review(gem, raw_spec):
+def review(gem, raw_spec, subject="personal finance"):
     narration = "\n".join(f"{i + 1}. [{s['type']}] {s['say']}" for i, s in enumerate(raw_spec["scenes"]))
     scenes = json.dumps([{k: v for k, v in s.items() if k != "say"} for s in raw_spec["scenes"]],
                         ensure_ascii=False)
     try:
-        res = extract_json(gem.ask(REVIEW_PROMPT.format(narration=narration, scenes=scenes)))
+        res = extract_json(gem.ask(REVIEW_PROMPT.format(subject=subject, narration=narration, scenes=scenes)))
     except ValueError:
         return ["the editor could not read the script; rewrite it more clearly"]
     issues = [str(x) for x in (res.get("issues") or [])]
@@ -481,9 +487,11 @@ def review(gem, raw_spec):
 
 # ---------------------------------------------------------------- main entry
 def write(gem, history, spec_id, publish=None, attempts=4, rng=None, slot_index=0, log=print, performance=None,
-          trends=None, sequel=None, style="classic"):
-    p = plan(history, rng, slot_index, performance)
+          trends=None, sequel=None, style="classic", niche=None):
+    p = plan(history, rng, slot_index, performance, categories=(niche or {}).get("categories"))
     p["style"] = style
+    if niche:
+        p["niche"] = niche
     check_history = history
     if sequel and slot_index == 0:  # first video of the day: Part 2 of a recent winner
         p["sequel"] = sequel
@@ -512,7 +520,7 @@ def write(gem, history, spec_id, publish=None, attempts=4, rng=None, slot_index=
         if not issues and p.get("sequel") and f"part {p['sequel']['part']}" not in raw["meta"]["title"].lower():
             issues = [f"the title must contain 'Part {p['sequel']['part']}'"]
         if not issues:
-            issues = review(gem, raw)
+            issues = review(gem, raw, (niche or {}).get("review") or "personal finance")
             stage = "review"
         else:
             stage = "checks"

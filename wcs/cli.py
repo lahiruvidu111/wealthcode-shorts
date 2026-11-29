@@ -92,6 +92,10 @@ def main(argv=None):
                     help="classic = drawn infographics; illustrated = an AI picture per scene + big title")
     pd.add_argument("--model", default=os.environ.get("GEMINI_MODEL", ""),
                     help="Gemini model id(s), comma separated (default gemini-3.8-flash, then 3.6-flash, then 3.5-flash-lite)")
+    pp = sub.add_parser("pages-daily", help="one Reel per extra Facebook Page (data/pages.json), Facebook only")
+    pp.add_argument("--mode", choices=["test", "scheduled"], default="scheduled")
+    pp.add_argument("--only", default="", help="only this page key")
+    pp.add_argument("--model", default="")
     sub.add_parser("seo-audit", help="why aren't the Shorts found? traffic sources, search terms, metadata -> private repo")
     sub.add_parser("report", help="weekly YouTube numbers -> reports/ + data/performance.json (+ issue in CI)")
     pf = sub.add_parser("signin-finish", help="(GitHub Actions) exchange the pasted sign-in address, set up channel")
@@ -219,6 +223,20 @@ def main(argv=None):
                 json.dump(history, f, indent=1, ensure_ascii=False)
         print(f"Signed in as {ch_title}. Token saved to the YT_REFRESH_TOKEN secret.")
         return 0
+
+    if args.cmd == "pages-daily":
+        from . import gemini, pages
+        key = "".join((os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_TTS_API_KEY") or "").split())
+        models = [m.strip() for m in args.model.split(",") if m.strip()] or None
+        res = pages.run(gemini.Gemini(key, models), mode=args.mode, only=args.only or None)
+        print(json.dumps(res, indent=1, ensure_ascii=False))
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as f:
+                f.write("| page | status | title / reason |\n|---|---|---|\n")
+                for r in res:
+                    f.write(f"| {r['page']} | {r['status']} | {r.get('title') or r.get('reason', '')} {r.get('fb', '')} |\n")
+        return 1 if any(r["status"] == "failed" for r in res) else 0
 
     if args.cmd == "seo-audit":
         from . import ghadmin, seo, youtube

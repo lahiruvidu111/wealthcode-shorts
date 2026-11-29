@@ -44,8 +44,9 @@ def _err(data):
 
 def caption(meta):
     text = (meta.get("fb_caption") or meta.get("description") or meta.get("title") or "").strip()
-    if DISCLAIMER.lower() not in text.lower() and "not financial advice" not in text.lower():
-        text = (text + "\n\n" + DISCLAIMER).strip()
+    disclaimer = meta.get("fb_disclaimer", DISCLAIMER)  # extra Pages set their own ("" = none)
+    if disclaimer and disclaimer.lower() not in text.lower() and "not financial advice" not in text.lower():
+        text = (text + "\n\n" + disclaimer).strip()
     return text[:2200]
 
 
