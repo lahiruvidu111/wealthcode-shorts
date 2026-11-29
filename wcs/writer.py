@@ -209,7 +209,12 @@ title (<= 65 chars; SEARCH-FIRST: start with the plain phrase a person would typ
 description (400-900 chars: line 1 = one keyword-rich sentence saying exactly what the Short explains and for whom (US
 viewers), then 2-3 sentences of value using the topic words naturally, then a comment question, then 6-8 relevant
 hashtags incl. #shorts #money #personalfinance), tags (12-16 tags: the main keyword phrase, 3-4 long-tail questions
-people ask, related terms, "personal finance", "money tips", "usa"), fb_caption, emphasis (3-6 key words from the narration),
+people ask, related terms, "personal finance", "money tips", "usa"),
+fb_caption (Facebook Reel caption, 250-600 chars, search-first: the first 120 chars - all that shows before "See more" -
+must hold the main keyword phrase people search on Facebook plus the hook, e.g. "Credit card minimum payment trap: why
+paying only the minimum can keep you in debt for years."; then 2-3 plain sentences with the key numbers and related
+terms, one specific comment question (invites a real answer), then 3-5 hashtags: the main keyword hashtag, 2-3 topic
+hashtags, #reels; no #shorts; at most 1 emoji at the start; end with "Not financial advice."), emphasis (3-6 key words from the narration),
 scenes (list of {{type, say, headline?, tag?, params, overlays?, character?}}).{ILLUSTRATED_KEYS if p.get("style") == "illustrated" else ""}
 
 EXAMPLE of the JSON format only (an older, SHORTER video - yours must be longer and follow the arc above;
@@ -397,8 +402,16 @@ def check(raw_spec, history, layout=True):
         issues.append("use 12-16 tags (main keyword phrase, long-tail questions, related terms)")
     if re.match(r"(the hidden|the true|why you|what if)\b", title, re.I):
         issues.append("title: lead with the searchable topic phrase, not 'The Hidden/The True/Why You/What If'")
-    if not m.get("fb_caption"):
+    fb = (m.get("fb_caption") or "").strip()
+    if not fb:
         issues.append("fb_caption missing")
+    else:
+        if len(fb) < 200:
+            issues.append("fb_caption too short: 250-600 chars, keyword phrase in the first sentence")
+        if not 3 <= len(re.findall(r"#\w+", fb)) <= 6:
+            issues.append("fb_caption needs 3-5 hashtags at the end (incl. #reels)")
+        if re.match(r"\W*(the hidden|the true|why you|what if)\b", fb, re.I):
+            issues.append("fb_caption: open with the searchable topic phrase, not a generic opener")
     text_all = " ".join([title, desc, m.get("fb_caption", ""), sp.full_script,
                          json.dumps(raw_spec["scenes"], ensure_ascii=False)]).lower()
     for b in BANNED:
