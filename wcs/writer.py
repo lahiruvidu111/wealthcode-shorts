@@ -346,7 +346,8 @@ def to_spec(draft, p, spec_id, publish=None, voice=None):
                  "topic": draft.get("topic", ""), "category": cat, "hook": p["hook"],
                  "hook_text": (draft.get("hook_text") or "").strip(),
                  "title_text": (draft.get("title_text") or "").strip(),
-                 "trend": (draft.get("trend") or "").strip() if p.get("trend_options") else ""},
+                 "trend": (draft.get("trend") or "").strip() if p.get("trend_options") else "",
+                 **({"niche": p["niche"]["label"]} if p.get("niche") else {})},
         "scenes": draft.get("scenes") or [],
     }
 
@@ -406,7 +407,8 @@ def check(raw_spec, history, layout=True):
     tags = m.get("tags") or []
     if not 8 <= len(tags) <= 18 or sum(len(t) for t in tags) > 450:
         issues.append("use 12-16 tags (main keyword phrase, long-tail questions, related terms)")
-    if re.match(r"(the hidden|the true|why you|what if)\b", title, re.I):
+    generic = not (m.get("niche") or "")  # the What If Facts / other Pages are allowed their own openers
+    if generic and re.match(r"(the hidden|the true|why you|what if)\b", title, re.I):
         issues.append("title: lead with the searchable topic phrase, not 'The Hidden/The True/Why You/What If'")
     fb = (m.get("fb_caption") or "").strip()
     if not fb:
@@ -416,7 +418,7 @@ def check(raw_spec, history, layout=True):
             issues.append("fb_caption too short: 250-600 chars, keyword phrase in the first sentence")
         if not 3 <= len(re.findall(r"#\w+", fb)) <= 6:
             issues.append("fb_caption needs 3-5 hashtags at the end (incl. #reels)")
-        if re.match(r"\W*(the hidden|the true|why you|what if)\b", fb, re.I):
+        if generic and re.match(r"\W*(the hidden|the true|why you|what if)\b", fb, re.I):
             issues.append("fb_caption: open with the searchable topic phrase, not a generic opener")
     text_all = " ".join([title, desc, m.get("fb_caption", ""), sp.full_script,
                          json.dumps(raw_spec["scenes"], ensure_ascii=False)]).lower()
