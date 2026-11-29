@@ -15,6 +15,8 @@ D07 = json.load(open(os.path.join(ROOT, "specs", "d07_price_99.json"), encoding=
 def good_draft(title="The Coffee Math Nobody Does", topic="daily coffee cost"):
     """A full-length (8 scenes, ~120 words) draft built from the Day 7 scenes."""
     d = {k: copy.deepcopy(D07["meta"][k]) for k in ("description", "tags", "fb_caption")}
+    if "#shorts" not in title.lower():  # titles end with #shorts + a topic hashtag
+        title = f"{title} #money #shorts"
     sc = copy.deepcopy(D07["scenes"])
     sc[1]["say"] += " Your eyes see the nine first, and your brain files the price under nine dollars."
     extra_story = {"type": "story_text",
@@ -76,7 +78,7 @@ def test_write_retries_with_feedback_then_passes():
     gem = FakeGem([bad, "```json\n" + json.dumps(good_draft()) + "\n```", APPROVE])
     raw, p = writer.write(gem, [], "auto_x", {"date": "2026-11-26", "time": "05:30", "tz": "Asia/Colombo"},
                           rng=random.Random(0), log=lambda m: None)
-    assert raw["meta"]["title"] == "The Coffee Math Nobody Does"
+    assert raw["meta"]["title"] == "The Coffee Math Nobody Does #money #shorts"
     assert raw["theme"] == p["theme"] and raw["publish"]["time"] == "05:30"
     assert "last scene must be type cta" in gem.prompts[1]  # problems were sent back
     assert gem.usage["calls"] == 3
@@ -186,7 +188,7 @@ def test_daily_skips_taken_slot_and_records_history(tmp_path, monkeypatch):
     assert [r["status"] for r in res] == ["skipped", "ok"]
     assert uploads == [(str(tmp_path / "auto_20261124_2230"), False)]
     hist = json.load(open(tmp_path / "data" / "history.json"))
-    assert hist[0]["title"] == "The Coffee Math Nobody Does" and hist[0]["video_id"] == "NEW"
+    assert hist[0]["title"] == "The Coffee Math Nobody Does #money #shorts" and hist[0]["video_id"] == "NEW"
     assert os.path.exists(tmp_path / "specs" / "auto" / "auto_20261124_2230.json")
     # the channel's existing titles were given to the writer to avoid repeats
     assert "Why Prices End in .99" in gem.prompts[0]
