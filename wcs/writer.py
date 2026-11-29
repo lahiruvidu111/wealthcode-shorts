@@ -209,9 +209,10 @@ SCRIPT RULES
 {ILLUSTRATED_GUIDE if p.get("style") == "illustrated" else ""}OUTPUT: only a JSON object (no markdown) with keys:
 topic (short), category (copy exactly one of: {" | ".join(K["cats"])}),
 trend (the current topic you used, or ""), hook_text,
-title (<= 65 chars; SEARCH-FIRST: start with the plain phrase a person would type into YouTube for this topic, e.g.
+title (<= 65 chars INCLUDING hashtags; SEARCH-FIRST: start with the plain phrase a person would type into YouTube for this topic, e.g.
 "{K["ex_title"]}"; then a curiosity twist. Don't open with "The Hidden",
-"The True", "Why You" or "What If" every time; a number or a dollar figure helps; at most 1 emoji, at the end),
+"The True", "Why You" or "What If" every time; a number or a dollar figure helps; at most 1 emoji; END the title with
+#shorts plus 1 topic hashtag, e.g. "... #scams #shorts"),
 description (400-900 chars: line 1 = one keyword-rich sentence saying exactly what the Short explains and for whom (US
 viewers), then 2-3 sentences of value using the topic words naturally, then a comment question, then 6-8 relevant
 hashtags incl. {K["desc_tags"]}), tags (12-16 tags: the main keyword phrase, 3-4 long-tail questions
@@ -392,8 +393,9 @@ def check(raw_spec, history, layout=True):
             issues.append(f"scene {i + 1} narration has {nw} words; max 30")
     if not title or len(title) > 70:
         issues.append("title missing or longer than 70 characters")
-    if "#" in title:
-        issues.append("no hashtags in the title")
+    tail_tags = re.findall(r"#\w+", title)
+    if not re.search(r"#shorts\s*$", title, re.I) or not 2 <= len(tail_tags) <= 3:
+        issues.append("title must end with #shorts plus 1 topic hashtag (2-3 hashtags total)")
     hook_text = (m.get("hook_text") or "").strip()
     if not hook_text:
         issues.append("add hook_text: 2-5 punchy words for the top banner")
