@@ -328,7 +328,8 @@
   "publish_at": "2026-11-29T17:00:00Z",
   "fb_video_id": "1459059289772942",
   "tt_publish_id": "v_inbox_file~v2.7713007754952165390",
-  "playlist_id": "PLGzHXfsMHRQ4"
+  "playlist_id": "PLGzHXfsMHRQ4",
+  "comment_id": "UgyIsoTbFfAYCzs6AIB4AaABAg"
  },
  {
   "id": "auto_20261130_0530",
@@ -381,5 +382,57 @@
   "fb_video_id": "1697830895074408",
   "tt_publish_id": null,
   "playlist_id": "PLGzHXfsMHRQ4"
+ },
+ {
+  "id": "auto_20261201_0530",
+  "date": "2026-12-01",
+  "slot": "05:30",
+  "title": "1% investment fee compound interest trap 📈 #investing #shorts",
+  "topic": "how 1% investment fees destroy compound growth",
+  "theme": "navy_gold",
+  "category": "compound interest and investing basics",
+  "trend": "",
+  "hook": "a myth stated, then busted",
+  "scene_types": [
+   "story_text",
+   "talk",
+   "flow",
+   "bar_chart",
+   "versus",
+   "checklist",
+   "big_number",
+   "cta"
+  ],
+  "video_id": "yjh1aRmA3yY",
+  "publish_at": "2026-12-01T00:00:00Z",
+  "fb_video_id": "2717859702063680",
+  "tt_publish_id": null,
+  "playlist_id": "skipped"
+ },
+ {
+  "id": "auto_20261201_2230",
+  "date": "2026-12-01",
+  "slot": "22:30",
+  "title": "Gas tax suspension trick: why temporary cheap gas hurts #money #shorts",
+  "topic": "gas tax suspensions and true fuel costs",
+  "theme": "dusk",
+  "category": "spending psychology and marketing tricks",
+  "trend": "Fuel prices fall as Georgia gas tax suspension nears end",
+  "hook": "a hidden cost revealed",
+  "scene_types": [
+   "story_text",
+   "versus",
+   "flow",
+   "statement",
+   "big_number",
+   "checklist",
+   "talk",
+   "cta"
+  ],
+  "video_id": "0356LKabsm8",
+  "publish_at": "2026-12-01T17:00:00Z",
+  "fb_video_id": "1673820494155389",
+  "tt_publish_id": null,
+  "playlist_id": "PLYCaBVvUhMGI"
  }
 ]

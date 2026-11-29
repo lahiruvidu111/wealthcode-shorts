@@ -1,0 +1,220 @@
+{
+ "id": "auto_20261201_2230",
+ "theme": "dusk",
+ "style": "classic",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "temporary",
+  "cheap",
+  "tax",
+  "twenty-four",
+  "jump",
+  "budget"
+ ],
+ "publish": {
+  "date": "2026-12-01",
+  "time": "22:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "Gas tax suspension trick: why temporary cheap gas hurts #money #shorts",
+  "description": "Gas tax suspensions make fuel look cheap today, but temporary gas tax relief hides the true cost of your daily drive. Here is how gas tax holidays work and how to protect your monthly commute budget when fuel prices jump back up.\n\nHas gas gotten cheaper or more expensive where you live? Comment below 👇\n\n#gasprices #inflation #money #personalfinance #budgeting #shorts",
+  "tags": [
+   "gas tax suspension",
+   "why gas prices change",
+   "cheap gas trap",
+   "fuel prices explained",
+   "cost of driving",
+   "commute budget",
+   "personal finance",
+   "money tips",
+   "usa"
+  ],
+  "fb_caption": "Gas tax suspension trick: why cheap gas costs you more. ⛽ When temporary gas tax suspensions end, fuel prices instantly bounce back. Here is the math behind temporary fuel relief and how to budget for gas spikes. Are gas prices changing near you? Comment below 👇\n\nNot financial advice.\n\n#gasprices #personalfinance #moneytips #reels",
+  "topic": "gas tax suspensions and true fuel costs",
+  "category": "spending psychology and marketing tricks",
+  "hook": "a hidden cost revealed",
+  "hook_text": "THE CHEAP GAS ILLUSION",
+  "title_text": "",
+  "trend": "Fuel prices fall as Georgia gas tax suspension nears end"
+ },
+ "scenes": [
+  {
+   "type": "story_text",
+   "say": "Temporary gas tax suspensions make fuel look cheap, but they hide a dangerous cost.",
+   "tag": "Current Trend",
+   "headline": "The Gas Tax Illusion",
+   "params": {
+    "lines": [
+     {
+      "text": "Gas tax suspensions",
+      "size": 75
+     },
+     {
+      "text": "hide a sudden spike...",
+      "tone": "bad",
+      "size": 75,
+      "at": "@hide"
+     }
+    ],
+    "y": 500
+   },
+   "character": {
+    "x": 540,
+    "y": 1400,
+    "mood": "shock",
+    "mood_after": "neutral",
+    "mood_at": "@hide",
+    "scale": 1.0
+   }
+  },
+  {
+   "type": "versus",
+   "say": "When state gas tax suspensions expire, fuel prices jump overnight while drivers keep driving habits unchanged.",
+   "headline": "The Hidden Shift",
+   "params": {
+    "left": {
+     "label": "Suspension",
+     "value": "Cheap Gas",
+     "sub": "Temporary relief",
+     "tone": "good"
+    },
+    "right": {
+     "label": "Tax Returns",
+     "value": "Price Jump",
+     "sub": "Instant hike",
+     "tone": "bad"
+    },
+    "left_at": "@expire",
+    "right_at": "@jump",
+    "highlight": "right",
+    "highlight_at": "@unchanged"
+   }
+  },
+  {
+   "type": "flow",
+   "say": "When the tax returns, every full tank quietly drains more cash straight out of your wallet.",
+   "headline": "Cost Flow Shift",
+   "params": {
+    "from": {
+     "label": "Gas Pump",
+     "icon": "store"
+    },
+    "to": {
+     "label": "State Tax",
+     "icon": "bank"
+    },
+    "coins": 5,
+    "start_at": "@returns",
+    "end_at": "@drains",
+    "counter": {
+     "from": 0,
+     "to": 24,
+     "prefix": "$",
+     "label": "Added Tax",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "statement",
+   "say": "Suppose saving thirty cents per gallon saves you six dollars per twenty gallon fill up today.",
+   "headline": "Temporary Relief",
+   "params": {
+    "title": "Gas Receipt Today",
+    "rows": [
+     {
+      "name": "Base Gas",
+      "amount": "$54.00"
+     },
+     {
+      "name": "Tax Suspended",
+      "amount": "-$6.00"
+     }
+    ],
+    "total": {
+     "label": "Paid Today",
+     "amount": "$48.00",
+     "at": "@today",
+     "tone": "good"
+    }
+   }
+  },
+  {
+   "type": "big_number",
+   "say": "Across four fill ups a month, that sudden jump adds twenty-four dollars to your monthly commute costs.",
+   "headline": "Monthly Shock",
+   "params": {
+    "value": 24,
+    "from": 0,
+    "prefix": "$",
+    "decimals": 0,
+    "size": 210,
+    "y": 760,
+    "count_at": "@twenty-four",
+    "count_dur": 0.8,
+    "label_top": "Extra Monthly Cost",
+    "label_bottom": "Added every month",
+    "label_bottom_at": "@commute",
+    "tone": "bad"
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "BUDGET BUSTED",
+     "tone": "bad",
+     "at": "@commute",
+     "until": "@costs",
+     "x": 540,
+     "y": 1080
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "say": "The fix: always budget for normal fuel prices instead of basing spending on temporary tax cuts.",
+   "headline": "Protect Your Wallet",
+   "params": {
+    "items": [
+     {
+      "text": "Budget normal gas prices",
+      "at": "@budget"
+     },
+     {
+      "text": "Treat tax cuts as extra savings",
+      "at": "@temporary"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "talk",
+   "say": "Temporary cheap prices fool your brain, but true financial security comes from planning for real costs.",
+   "headline": "The Takeaway",
+   "params": {
+    "mood": "neutral",
+    "mood_after": "happy",
+    "mood_at": "@real",
+    "pose": "point",
+    "bubble": "Plan for true gas costs!",
+    "bubble_at": "@fool"
+   }
+  },
+  {
+   "type": "cta",
+   "say": "Have gas prices changed recently in your area? Comment below.",
+   "params": {
+    "line1": "Are gas prices",
+    "line2": "rising near you?",
+    "sub_at": "@comment"
+   }
+  }
+ ]
+}
