@@ -235,6 +235,31 @@ def publish_at_utc(publish: dict, now=None) -> str | None:
     return utc.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+TAGS_LIMIT = 480   # YouTube allows 500; it counts commas and the quotes it adds around multi-word tags
+MAX_TAGS = 30
+
+
+def clean_tags(tags) -> list:
+    """Tags the way YouTube accepts them: no '#', quotes, < > or control characters, no duplicates
+    (case-insensitive), each <= 100 chars, and the whole list inside YouTube's 500-character budget.
+    YouTube silently drops ALL tags when the list is too long, so trimming here keeps the rest."""
+    if isinstance(tags, str):
+        tags = tags.split(",")
+    out, seen, used = [], set(), 0
+    for t in tags or []:
+        t = "".join(c if c.isprintable() else " " for c in str(t))
+        t = " ".join(t.replace('"', "").replace("<", "").replace(">", "").split()).lstrip("#").strip()[:100]
+        if not t or t.casefold() in seen:
+            continue
+        cost = len(t) + (2 if " " in t else 0) + (1 if out else 0)
+        if used + cost > TAGS_LIMIT or len(out) >= MAX_TAGS:
+            break
+        out.append(t)
+        seen.add(t.casefold())
+        used += cost
+    return out
+
+
 def build_body(meta: dict, publish_at: str | None, privacy_if_unscheduled="private"):
     title = meta.get("title", "").strip()
     if not title:
@@ -249,7 +274,7 @@ def build_body(meta: dict, publish_at: str | None, privacy_if_unscheduled="priva
     if "contains_synthetic_media" in meta:
         status["containsSyntheticMedia"] = bool(meta["contains_synthetic_media"])
     return {
-        "snippet": {"title": title, "description": meta.get("description", ""), "tags": meta.get("tags", []),
+        "snippet": {"title": title, "description": meta.get("description", ""), "tags": clean_tags(meta.get("tags", [])),
                     "categoryId": meta.get("category_id", CATEGORY_EDUCATION),
                     "defaultLanguage": "en", "defaultAudioLanguage": "en"},
         "status": status,
@@ -396,6 +421,37 @@ def update_branding(token, channel_id, description, keywords, _req=_request):
     ch.update(description=description[:1000], keywords=keywords[:500], defaultLanguage="en")
     return _write(_req, "PUT", f"{API}/channels?part=brandingSettings", token,
                   {"id": channel_id, "brandingSettings": {"channel": ch}})
+
+
+def video_info(token, video_ids, _req=_request):
+    """{id: {"snippet": ..., "views": int, "privacy": str}} for the given videos (owner view)."""
+    out = {}
+    ids = [v for v in video_ids if v]
+    for i in range(0, len(ids), 50):
+        chunk = ",".join(ids[i:i + 50])
+        status, _, body = _req("GET", f"{API}/videos?part=snippet,statistics,status&id={chunk}",
+                               {"Authorization": f"Bearer {token}"})
+        data = _json(body)
+        if status != 200:
+            raise YouTubeError(f"videos.list failed ({status}): {data}")
+        for it in data.get("items", []):
+            out[it["id"]] = {"snippet": it.get("snippet") or {},
+                             "views": int((it.get("statistics") or {}).get("viewCount") or 0),
+                             "privacy": (it.get("status") or {}).get("privacyStatus", "")}
+    return out
+
+
+def set_title(token, video_id, title, snippet, _req=_request):
+    """Change only the title. videos.update replaces the whole snippet, so the current description, tags,
+    category and languages are sent back unchanged (leaving them out would wipe them)."""
+    title = " ".join(title.split())
+    if not title or len(title) > 100:
+        raise YouTubeError(f"refusing to set an empty or too-long title: {title!r}")
+    keep = {k: snippet[k] for k in ("description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage")
+            if snippet.get(k) not in (None, "", [])}
+    keep.setdefault("categoryId", CATEGORY_EDUCATION)
+    return _write(_req, "PUT", f"{API}/videos?part=snippet", token,
+                  {"id": video_id, "snippet": dict(keep, title=title)})
 
 
 def set_thumbnail(token, video_id, jpeg_path, _req=_request):

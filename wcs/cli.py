@@ -96,6 +96,9 @@ def main(argv=None):
     pp.add_argument("--mode", choices=["test", "scheduled"], default="scheduled")
     pp.add_argument("--only", default="", help="only this page key")
     pp.add_argument("--model", default="")
+    px = sub.add_parser("experiments-daily", help="title A/B tests on live Shorts (data/experiments.json)")
+    px.add_argument("--mode", choices=["test", "live"], default="live",
+                    help="test = show what would happen; no title changes, nothing saved")
     sub.add_parser("seo-audit", help="why aren't the Shorts found? traffic sources, search terms, metadata -> private repo")
     sub.add_parser("report", help="weekly YouTube numbers -> reports/ + data/performance.json (+ issue in CI)")
     pf = sub.add_parser("signin-finish", help="(GitHub Actions) exchange the pasted sign-in address, set up channel")
@@ -237,6 +240,21 @@ def main(argv=None):
                 for r in res:
                     f.write(f"| {r['page']} | {r['status']} | {r.get('title') or r.get('reason', '')} {r.get('fb', '')} |\n")
         return 1 if any(r["status"] == "failed" for r in res) else 0
+
+    if args.cmd == "experiments-daily":
+        from . import experiments, gemini
+        key = "".join((os.environ.get("GEMINI_API_KEY") or "").split())
+        res = experiments.run(gemini.Gemini(key), live=(args.mode == "live"))
+        print(json.dumps(res, indent=1, ensure_ascii=False))
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as f:
+                f.write(f"### Title experiments ({args.mode})\n\n| video | original (A) | new (B) | result |\n|---|---|---|---|\n")
+                for r in res:
+                    f.write(f"| {r['video_id']} | {r['title']} | {r['challenger']} | {r['note']} |\n")
+                if not res:
+                    f.write("| - | - | - | nothing to do |\n")
+        return 0
 
     if args.cmd == "seo-audit":
         from . import ghadmin, seo, youtube
