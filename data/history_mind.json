@@ -20,5 +20,27 @@
   ],
   "fb_video_id": "1486629806766464",
   "publish_at": "2026-11-30T16:00:00Z"
+ },
+ {
+  "id": "mind_20261202",
+  "date": "2026-12-02",
+  "slot": "21:30",
+  "title": "night routine to fall asleep faster 🧠 1 simple habit #sleep #shorts",
+  "topic": "bedtime brain dump for faster sleep",
+  "theme": "navy_gold",
+  "category": "morning and evening routines",
+  "hook": "a quick story about one person and one decision",
+  "scene_types": [
+   "story_text",
+   "talk",
+   "bar_chart",
+   "checklist",
+   "versus",
+   "statement",
+   "big_number",
+   "cta"
+  ],
+  "fb_video_id": "1121161277406167",
+  "publish_at": "2026-12-02T16:00:00Z"
  }
 ]

@@ -20,5 +20,27 @@
   ],
   "fb_video_id": "1510193957840327",
   "publish_at": "2026-11-30T13:00:00Z"
+ },
+ {
+  "id": "fintech_20261202",
+  "date": "2026-12-02",
+  "slot": "18:30",
+  "title": "how online card payments work: why refunds take days #fintech #shorts",
+  "topic": "how online card payments work auth vs settlement",
+  "theme": "paper",
+  "category": "how online card payments work",
+  "hook": "a direct question the viewer can't ignore",
+  "scene_types": [
+   "talk",
+   "statement",
+   "flow",
+   "versus",
+   "tile_grid",
+   "checklist",
+   "story_text",
+   "cta"
+  ],
+  "fb_video_id": "1735260891596811",
+  "publish_at": "2026-12-02T13:00:00Z"
  }
 ]

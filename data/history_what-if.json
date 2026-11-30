@@ -1,0 +1,25 @@
+[
+ {
+  "id": "what-if_20261202",
+  "date": "2026-12-02",
+  "slot": "20:00",
+  "title": "How Touchscreens Work 📱 Why Gloves Block Your Taps #technology #shorts",
+  "topic": "how touchscreens work",
+  "theme": "alert",
+  "category": "how things work",
+  "hook": "a direct question the viewer can't ignore",
+  "scene_types": [
+   "story_text",
+   "talk",
+   "checklist",
+   "big_number",
+   "versus",
+   "progress",
+   "checklist",
+   "story_text",
+   "cta"
+  ],
+  "fb_video_id": "2131696284125222",
+  "publish_at": "2026-12-02T14:30:00Z"
+ }
+]
