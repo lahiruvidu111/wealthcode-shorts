@@ -1,0 +1,211 @@
+{
+ "id": "auto_20261202_2230",
+ "theme": "navy_gold",
+ "style": "classic",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "anxiety",
+  "groceries",
+  "thirty",
+  "hundred",
+  "impulse",
+  "list"
+ ],
+ "publish": {
+  "date": "2026-12-02",
+  "time": "22:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "Grocery Inflation Anxiety Trick 🛒 #inflation #shorts",
+  "description": "Grocery price inflation anxiety can quietly destroy your monthly budget through emotional impulse spending at checkout. Rising food costs trigger psychological stress, causing shoppers to add comfort items and unplanned snacks to their cart. By using a strict locked list and avoiding shopping on an empty stomach, you can eliminate checkout stress and save money every single week. How much have rising food prices changed your monthly spending habits? Comment below! #shorts #money #personalfinance #inflation #budgeting #groceryshopping #wealthcode",
+  "tags": [
+   "grocery price inflation anxiety",
+   "rising grocery prices",
+   "how to lower grocery bill",
+   "grocery budget tips",
+   "spending psychology",
+   "checkout anxiety",
+   "inflation spending habits",
+   "personal finance",
+   "money tips",
+   "usa"
+  ],
+  "fb_caption": "Grocery price inflation anxiety: why higher food costs lead to impulse spending. 🛒 Rising supermarket bills create psychological stress that pushes shoppers to overspend. Here is how a simple meal plan protects your cash. How much have grocery prices changed your budget? Comment below 👇\n\nNot financial advice.\n\n#inflation #budgeting #personalfinance #reels",
+  "topic": "grocery price inflation and anxiety spending",
+  "category": "spending psychology and marketing tricks",
+  "hook": "a direct question the viewer can't ignore",
+  "hook_text": "BEAT GROCERY ANXIETY",
+  "title_text": "",
+  "trend": "Higher Grocery Prices Are Linked to Anxiety"
+ },
+ "scenes": [
+  {
+   "type": "story_text",
+   "say": "Does seeing higher grocery bills at checkout give you a sudden wave of anxiety?",
+   "params": {
+    "lines": [
+     {
+      "text": "Grocery prices rising?",
+      "size": 80
+     },
+     {
+      "text": "Feeling checkout anxiety?",
+      "tone": "bad",
+      "size": 80,
+      "at": "@anxiety"
+     }
+    ],
+    "y": 520
+   },
+   "character": {
+    "x": 540,
+    "y": 1400,
+    "mood": "neutral",
+    "mood_after": "shock",
+    "mood_at": "@anxiety",
+    "scale": 1.0
+   }
+  },
+  {
+   "type": "bar_chart",
+   "say": "When prices jump on everyday essentials, financial stress triggers brain fatigue and impulse spending.",
+   "headline": "Supermarket Stress",
+   "params": {
+    "title": "Grocery Stress Impact",
+    "bars": [
+     {
+      "label": "Planned",
+      "value": 100
+     },
+     {
+      "label": "Stressed",
+      "value": 140
+     }
+    ],
+    "highlight": 1,
+    "prefix": "$",
+    "show_values": true,
+    "grow_at": "@stress",
+    "note": "Stress leads to unplanned additions"
+   }
+  },
+  {
+   "type": "statement",
+   "say": "Unplanned comfort items and stress buys quietly add thirty dollars to every single grocery trip.",
+   "headline": "Checkout Breakdown",
+   "params": {
+    "title": "Weekly Grocery Trip",
+    "rows": [
+     {
+      "name": "Essentials",
+      "amount": "$70.00"
+     },
+     {
+      "name": "Impulse items",
+      "amount": "$30.00"
+     }
+    ],
+    "highlight": 1,
+    "highlight_at": "@thirty",
+    "total": {
+     "label": "Total Bill",
+     "amount": "$100.00",
+     "at": "@trip",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "tile_grid",
+   "say": "Shopping once a week with that stress markup costs you one hundred twenty dollars every month.",
+   "headline": "Monthly Cost Leak",
+   "params": {
+    "count": 12,
+    "cols": 4,
+    "label_fmt": "M{i}",
+    "tile_text": "-$120",
+    "tone": "bad",
+    "fill_at": "@costs",
+    "per_tile": 120,
+    "counter": {
+     "label": "Monthly Drain",
+     "prefix": "$",
+     "tone": "bad"
+    },
+    "total": {
+     "text": "$120 / month wasted",
+     "at": "@month"
+    }
+   }
+  },
+  {
+   "type": "versus",
+   "say": "Over a full year, grocery anxiety spending quietly drains over fourteen hundred dollars from your wallet.",
+   "headline": "Annual Price Difference",
+   "params": {
+    "left": {
+     "label": "Planned",
+     "value": "$3,640",
+     "sub": "per year",
+     "tone": "good"
+    },
+    "right": {
+     "label": "With Stress",
+     "value": "$5,200",
+     "sub": "per year",
+     "tone": "bad"
+    },
+    "left_at": "@year",
+    "right_at": "@grocery",
+    "highlight": "right",
+    "highlight_at": "@fourteen"
+   }
+  },
+  {
+   "type": "checklist",
+   "say": "The fix: shop with a locked digital list and never enter the store hungry or stressed.",
+   "headline": "Defeat Store Anxiety",
+   "params": {
+    "items": [
+     {
+      "text": "Shop with locked list",
+      "at": "@locked"
+     },
+     {
+      "text": "Never shop when hungry",
+      "at": "@hungry"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "talk",
+   "say": "Controlling your grocery trips protects your mental health and preserves your hard earned cash every week.",
+   "params": {
+    "mood": "neutral",
+    "mood_after": "happy",
+    "mood_at": "@earned",
+    "bubble": "Protect your budget daily!",
+    "bubble_at": "@protects",
+    "pose": "point"
+   }
+  },
+  {
+   "type": "cta",
+   "say": "How much have rising grocery prices changed your monthly spending habits? Comment below.",
+   "params": {
+    "line1": "How are food",
+    "line2": "prices hurting you?",
+    "sub_at": "@comment"
+   }
+  }
+ ]
+}

@@ -1,0 +1,235 @@
+{
+ "id": "auto_20261202_0530",
+ "theme": "paper",
+ "style": "classic",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "thousand",
+  "side",
+  "half",
+  "fifteen",
+  "fifty-three",
+  "thirty"
+ ],
+ "publish": {
+  "date": "2026-12-02",
+  "time": "05:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "Side Hustle Tax Trap Exposed 💸 #money #shorts",
+  "description": "Earning extra money from a side hustle feels great until tax season hits. On 1099 income, you pay the full 15.3% self-employment tax yourself because no boss is splitting it with you. Here is how the math works and how to protect your profit legally with simple write-offs.\n\nWhat side hustle are you running this year? Comment below 👇\n\n#shorts #money #personalfinance #sidehustle #taxes #wealth #income",
+  "tags": [
+   "side hustle taxes",
+   "1099 self employment tax",
+   "how side hustle income is taxed",
+   "self employment tax explained",
+   "1099 vs w2 taxes",
+   "side hustle write offs",
+   "personal finance",
+   "money tips",
+   "usa"
+  ],
+  "fb_caption": "Side hustle tax trap: what happens if you earn $1,000 on the side? 💸 Here is why 1099 income surprises so many people and how to keep more of what you make.\n\nWhat side hustle are you running this year? Comment below 👇\n\nNot financial advice.\n\n#personalfinance #sidehustle #taxes #reels",
+  "topic": "side hustle self employment tax trap",
+  "category": "income and side income basics",
+  "hook": "'what happens if...' scenario",
+  "hook_text": "SIDE HUSTLE TAX TRAP",
+  "title_text": "",
+  "trend": ""
+ },
+ "scenes": [
+  {
+   "type": "big_number",
+   "say": "What happens if you earn one thousand dollars from a side hustle?",
+   "params": {
+    "value": 1000,
+    "from": 0,
+    "prefix": "$",
+    "decimals": 0,
+    "count_at": "@earn",
+    "count_dur": 1,
+    "label_top": "Side Hustle Earnings",
+    "label_bottom": "Gross Pay: $1,000",
+    "label_bottom_at": "@hustle",
+    "tone": "good",
+    "size": 200,
+    "y": 760
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "1099 INCOME",
+     "tone": "accent",
+     "at": "@side",
+     "until": "@hustle",
+     "x": 540,
+     "y": 1050
+    }
+   ]
+  },
+  {
+   "type": "story_text",
+   "say": "You think you kept the full grand, but side income is not taxed like regular pay.",
+   "headline": "The Paycheck Surprise",
+   "params": {
+    "lines": [
+     {
+      "text": "Side income is NOT taxed",
+      "size": 75
+     },
+     {
+      "text": "like a normal paycheck.",
+      "tone": "bad",
+      "size": 75,
+      "at": "@taxed"
+     }
+    ],
+    "y": 520
+   },
+   "character": {
+    "x": 540,
+    "y": 1400,
+    "scale": 1.0,
+    "mood": "neutral",
+    "mood_after": "unsure",
+    "mood_at": "@taxed",
+    "pose": "shrug"
+   }
+  },
+  {
+   "type": "versus",
+   "say": "At a normal job, your employer pays half of your Social Security and Medicare taxes.",
+   "tag": "TAX SPLIT",
+   "headline": "Who pays FICA?",
+   "params": {
+    "left": {
+     "label": "W-2 Job",
+     "value": "7.65%",
+     "sub": "Boss pays half",
+     "tone": "good"
+    },
+    "right": {
+     "label": "Employer",
+     "value": "7.65%",
+     "sub": "Other half paid",
+     "tone": "blue"
+    },
+    "left_at": "@normal",
+    "right_at": "@pays",
+    "highlight": "left",
+    "highlight_at": "@half",
+    "verdict": {
+     "text": "Split 50 / 50",
+     "tone": "good",
+     "at": "@taxes"
+    }
+   }
+  },
+  {
+   "type": "bar_chart",
+   "say": "On side income, you pay both halves yourself. That is fifteen point three percent self employment tax.",
+   "headline": "The Self-Employed Rate",
+   "params": {
+    "title": "Tax Percentage Owed",
+    "bars": [
+     {
+      "label": "W-2",
+      "value": 7.65
+     },
+     {
+      "label": "1099",
+      "value": 15.3
+     }
+    ],
+    "highlight": 1,
+    "prefix": "",
+    "suffix": "%",
+    "show_values": true,
+    "grow_at": "@both",
+    "note": "15.3% self-employment tax"
+   }
+  },
+  {
+   "type": "statement",
+   "say": "On one thousand dollars, that single fee steals one hundred fifty three dollars before income tax.",
+   "params": {
+    "title": "$1,000 Side Gig Breakdown",
+    "rows": [
+     {
+      "name": "Side Hustle Pay",
+      "amount": "$1,000"
+     },
+     {
+      "name": "Social Security",
+      "amount": "-$124"
+     },
+     {
+      "name": "Medicare Tax",
+      "amount": "-$29"
+     }
+    ],
+    "highlight": 2,
+    "highlight_at": "@steals",
+    "total": {
+     "label": "FICA Tax Owed",
+     "amount": "$153.00",
+     "at": "@fifty",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "checklist",
+   "say": "The fix: track your expenses. Mileage, software, and gear lower your taxable side income legally.",
+   "headline": "Lower Your Taxes",
+   "tag": "THE FIX",
+   "params": {
+    "items": [
+     {
+      "text": "Track mileage & gas",
+      "at": "@Mileage"
+     },
+     {
+      "text": "Deduct software & gear",
+      "at": "@software"
+     },
+     {
+      "text": "Tax on net profit only",
+      "at": "@taxable"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "talk",
+   "say": "Put thirty percent of every side hustle payout into a savings account for tax time.",
+   "params": {
+    "mood": "neutral",
+    "mood_after": "happy",
+    "mood_at": "@savings",
+    "pose": "point",
+    "bubble": "Save 30% for tax day!",
+    "bubble_at": "@thirty",
+    "thought": false
+   }
+  },
+  {
+   "type": "cta",
+   "say": "What side hustle are you running this year? Comment below.",
+   "params": {
+    "line1": "What side hustle",
+    "line2": "are you running?",
+    "sub": "Comment below",
+    "sub_at": "@Comment"
+   }
+  }
+ ]
+}
