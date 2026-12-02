@@ -436,7 +436,8 @@
   "publish_at": "2026-12-01T17:00:00Z",
   "fb_video_id": "1673820494155389",
   "tt_publish_id": null,
-  "playlist_id": "PLYCaBVvUhMGI"
+  "playlist_id": "PLYCaBVvUhMGI",
+  "comment_id": "UgykWOWcQq4QXK9geYd4AaABAg"
  },
  {
   "id": "auto_20261202_0530",
@@ -462,7 +463,8 @@
   "publish_at": "2026-12-02T00:00:00Z",
   "fb_video_id": "1920010155671867",
   "tt_publish_id": null,
-  "playlist_id": "skipped"
+  "playlist_id": "skipped",
+  "comment_id": "UgzE9wtUf0EsJdAR7iB4AaABAg"
  },
  {
   "id": "auto_20261202_2230",
