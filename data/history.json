@@ -491,5 +491,30 @@
   "fb_video_id": "3692321474252259",
   "tt_publish_id": null,
   "playlist_id": "PLYCaBVvUhMGI"
+ },
+ {
+  "id": "auto_20261203_2230",
+  "date": "2026-12-03",
+  "slot": "22:30",
+  "title": "Rising Electricity Bills: The Hidden Utility Trap #inflation #shorts",
+  "topic": "electricity price rising tools and energy inflation",
+  "theme": "alert",
+  "category": "inflation and prices",
+  "trend": "New online tool tracks rising electricity prices across the U.S.",
+  "hook": "a myth stated, then busted",
+  "scene_types": [
+   "big_number",
+   "story_text",
+   "statement",
+   "bar_chart",
+   "checklist",
+   "story_text",
+   "cta"
+  ],
+  "video_id": "1on1Ny_JKxI",
+  "publish_at": "2026-12-03T17:00:00Z",
+  "fb_video_id": "1213372801117892",
+  "tt_publish_id": null,
+  "playlist_id": "PLGzHXfsMHRQ4"
  }
 ]

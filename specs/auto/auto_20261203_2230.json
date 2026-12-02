@@ -1,0 +1,212 @@
+{
+ "id": "auto_20261203_2230",
+ "theme": "alert",
+ "style": "classic",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "power",
+  "bills",
+  "hidden",
+  "rate",
+  "month",
+  "habit"
+ ],
+ "publish": {
+  "date": "2026-12-03",
+  "time": "22:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "Rising Electricity Bills: The Hidden Utility Trap #inflation #shorts",
+  "description": "Electricity prices across the U.S. are quietly rising, and most families don't notice until their monthly utility bill spikes. This video breaks down how hidden energy inflation works, how it affects your household budget, and one simple habit to lower your power usage. What is your average electricity bill right now? Comment below.\n\n#inflation #electricity #personalfinance #utilitybills #moneytips #savingmoney #shorts #usa",
+  "tags": [
+   "rising electricity prices",
+   "electricity price tool",
+   "utility bill inflation",
+   "how to lower electric bill",
+   "energy inflation",
+   "household budget tips",
+   "inflation and prices",
+   "personal finance",
+   "money tips",
+   "saving money",
+   "wealth code",
+   "usa finance",
+   "utility costs",
+   "energy saving habits"
+  ],
+  "fb_caption": "Power bills are rising quietly across the U.S., and most households don't notice until the total spikes. ⚡ Here's how utility inflation works and one simple habit to lower your monthly electricity bill. What is your average electricity bill right now? Comment below 👇\n\nNot financial advice.\n\n#inflation #utilitybills #personalfinance #savingmoney #reels",
+  "topic": "electricity price rising tools and energy inflation",
+  "category": "inflation and prices",
+  "hook": "a myth stated, then busted",
+  "hook_text": "POWER BILLS ARE LYING",
+  "title_text": "",
+  "trend": "New online tool tracks rising electricity prices across the U.S."
+ },
+ "scenes": [
+  {
+   "type": "big_number",
+   "say": "Power bills are rising every single month, and most people have no idea why.",
+   "params": {
+    "value": 180,
+    "from": 120,
+    "prefix": "$",
+    "decimals": 0,
+    "size": 220,
+    "y": 760,
+    "label_bottom": "Average monthly bill",
+    "label_bottom_at": "@rising"
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "RISING FAST",
+     "tone": "bad",
+     "at": "@rising",
+     "until": "@why",
+     "x": 540,
+     "y": 1080
+    }
+   ]
+  },
+  {
+   "type": "story_text",
+   "say": "You keep using the exact same amount of energy in your home, but your monthly costs still climb higher.",
+   "params": {
+    "lines": [
+     {
+      "text": "Same energy use...",
+      "size": 80
+     },
+     {
+      "text": "Higher bills every month.",
+      "tone": "bad",
+      "size": 80,
+      "at": "@higher"
+     }
+    ],
+    "y": 520
+   },
+   "character": {
+    "x": 540,
+    "y": 1430,
+    "mood": "neutral",
+    "mood_after": "sad",
+    "mood_at": "@higher",
+    "scale": 1.1
+   }
+  },
+  {
+   "type": "statement",
+   "say": "Utility companies charge more per kilowatt hour, while adding hidden delivery fees and peak demand surcharges.",
+   "params": {
+    "title": "Your bill breakdown",
+    "rows": [
+     {
+      "name": "Energy charge",
+      "amount": "$110.00"
+     },
+     {
+      "name": "Delivery fee",
+      "amount": "$35.00"
+     },
+     {
+      "name": "Peak surcharge",
+      "amount": "$35.00"
+     }
+    ],
+    "total": {
+     "label": "Total",
+     "amount": "$180.00",
+     "at": "@surcharges",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "bar_chart",
+   "say": "Over one single year, those small monthly price hikes add up to hundreds of wasted dollars.",
+   "params": {
+    "title": "Annual utility cost",
+    "bars": [
+     {
+      "label": "Year 1",
+      "value": 1500
+     },
+     {
+      "label": "Year 2",
+      "value": 1800
+     },
+     {
+      "label": "Year 3",
+      "value": 2100
+     }
+    ],
+    "highlight": 2,
+    "prefix": "$",
+    "show_values": true,
+    "grow_at": "@hundreds",
+    "note": "Based on example rates"
+   }
+  },
+  {
+   "type": "checklist",
+   "say": "The fix is simple: track your usage online every week and shift heavy appliance use to off peak hours.",
+   "headline": "The fix",
+   "params": {
+    "items": [
+     {
+      "text": "Track usage online weekly",
+      "at": "@online"
+     },
+     {
+      "text": "Shift use to off-peak hours",
+      "at": "@hours"
+     }
+    ]
+   }
+  },
+  {
+   "type": "story_text",
+   "say": "Small adjustments protect your hard earned cash from invisible utility inflation every single month.",
+   "params": {
+    "lines": [
+     {
+      "text": "Protect your cash",
+      "size": 80
+     },
+     {
+      "text": "From invisible inflation.",
+      "tone": "good",
+      "size": 80,
+      "at": "@inflation"
+     }
+    ],
+    "y": 520
+   },
+   "character": {
+    "x": 540,
+    "y": 1430,
+    "mood": "neutral",
+    "mood_after": "happy",
+    "mood_at": "@inflation",
+    "scale": 1.1
+   }
+  },
+  {
+   "type": "cta",
+   "say": "What is your average electricity bill right now? Comment below.",
+   "params": {
+    "line1": "What is your",
+    "line2": "power bill today?",
+    "sub_at": "@comment"
+   }
+  }
+ ]
+}
