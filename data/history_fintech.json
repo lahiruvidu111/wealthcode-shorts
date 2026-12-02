@@ -42,5 +42,27 @@
   ],
   "fb_video_id": "1735260891596811",
   "publish_at": "2026-12-02T13:00:00Z"
+ },
+ {
+  "id": "fintech_20261203",
+  "date": "2026-12-03",
+  "slot": "18:30",
+  "title": "How Free Fintech Apps Actually Make Money #fintech #shorts",
+  "topic": "how a fintech app really makes money",
+  "theme": "navy_gold",
+  "category": "how a fintech app really makes money",
+  "hook": "a shocking number on screen in the first second",
+  "scene_types": [
+   "big_number",
+   "story_text",
+   "flow",
+   "big_number",
+   "versus",
+   "checklist",
+   "story_text",
+   "cta"
+  ],
+  "fb_video_id": "1108318868903633",
+  "publish_at": "2026-12-03T13:00:00Z"
  }
 ]

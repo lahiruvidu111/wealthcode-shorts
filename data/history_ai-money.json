@@ -21,5 +21,28 @@
   ],
   "fb_video_id": "1618719582896363",
   "publish_at": "2026-12-02T11:30:00Z"
+ },
+ {
+  "id": "ai-money_20261203",
+  "date": "2026-12-03",
+  "slot": "17:00",
+  "title": "AI prompt bundles: the hidden trap #myths #shorts",
+  "topic": "online income myths",
+  "theme": "mint",
+  "category": "online income myths",
+  "hook": "a hidden cost revealed",
+  "scene_types": [
+   "story_text",
+   "big_number",
+   "versus",
+   "checklist",
+   "statement",
+   "story_text",
+   "checklist",
+   "story_text",
+   "cta"
+  ],
+  "fb_video_id": "1059805117139201",
+  "publish_at": "2026-12-03T11:30:00Z"
  }
 ]
