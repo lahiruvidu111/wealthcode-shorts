@@ -64,5 +64,27 @@
   ],
   "fb_video_id": "1108318868903633",
   "publish_at": "2026-12-03T13:00:00Z"
+ },
+ {
+  "id": "fintech_20261204",
+  "date": "2026-12-04",
+  "slot": "18:30",
+  "title": "How dynamic QR payments actually route your money #qrpayments #shorts",
+  "topic": "how dynamic QR code wallets route money",
+  "theme": "alert",
+  "category": "digital wallets and QR payments",
+  "hook": "a quick story about one person and one decision",
+  "scene_types": [
+   "story_text",
+   "flow",
+   "checklist",
+   "big_number",
+   "versus",
+   "story_text",
+   "statement",
+   "cta"
+  ],
+  "fb_video_id": "1106910839055747",
+  "publish_at": "2026-12-04T13:00:00Z"
  }
 ]

@@ -44,5 +44,27 @@
   ],
   "fb_video_id": "1059805117139201",
   "publish_at": "2026-12-03T11:30:00Z"
+ },
+ {
+  "id": "ai-money_20261204",
+  "date": "2026-12-04",
+  "slot": "17:00",
+  "title": "AI Productivity Hacks for Beginners ⏱️ #productivity #shorts",
+  "topic": "AI productivity routines",
+  "theme": "navy_gold",
+  "category": "AI productivity routines",
+  "hook": "'what happens if...' scenario",
+  "scene_types": [
+   "story_text",
+   "talk",
+   "checklist",
+   "versus",
+   "statement",
+   "progress",
+   "story_text",
+   "cta"
+  ],
+  "fb_video_id": "4614705032122123",
+  "publish_at": "2026-12-04T11:30:00Z"
  }
 ]

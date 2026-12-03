@@ -43,5 +43,27 @@
   ],
   "fb_video_id": "1694012448786266",
   "publish_at": "2026-12-03T14:30:00Z"
+ },
+ {
+  "id": "what-if_20261204",
+  "date": "2026-12-04",
+  "slot": "20:00",
+  "title": "What If The Eiffel Tower Was Demolished #history #shorts",
+  "topic": "what if the Eiffel Tower was temporary",
+  "theme": "paper",
+  "category": "what if history went differently (non-political)",
+  "hook": "a quick story about one person and one decision",
+  "scene_types": [
+   "big_number",
+   "story_text",
+   "checklist",
+   "big_number",
+   "versus",
+   "checklist",
+   "story_text",
+   "cta"
+  ],
+  "fb_video_id": "1695485635643316",
+  "publish_at": "2026-12-04T14:30:00Z"
  }
 ]
