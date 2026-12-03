@@ -1,0 +1,221 @@
+{
+ "id": "auto_20261204_0530",
+ "theme": "mint",
+ "style": "classic",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "hurt",
+  "soft",
+  "hard",
+  "free",
+  "score",
+  "myth"
+ ],
+ "publish": {
+  "date": "2026-12-04",
+  "time": "05:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "Does checking your credit score lower it? 💳 #credit #shorts",
+  "description": "Does checking your own credit score actually hurt it? Many young adults believe checking their credit report lowers their score, but that's a costly money myth. Learn the difference between soft inquiries and hard inquiries so you can monitor your credit for free without fear. What credit myth did you believe for years? Comment below! #creditscore #personalfinance #moneytips #credit #wealth",
+  "tags": [
+   "credit score myth",
+   "does checking credit score lower it",
+   "soft vs hard inquiry",
+   "how to check credit score",
+   "credit repair tips",
+   "personal finance",
+   "money tips",
+   "credit cards 101",
+   "wealth code",
+   "usa finance",
+   "credit score basics",
+   "financial literacy"
+  ],
+  "fb_caption": "Does checking your own credit score lower it? 💳 Many young adults avoid checking their reports because of this common money myth. Here is the truth about soft vs hard inquiries and why checking your own score is completely safe. What credit myth did you believe for years? Comment below 👇\n\nNot financial advice.\n\n#creditscore #personalfinance #moneytips #credit #reels",
+  "topic": "credit score myth that checking your own score hurts it",
+  "category": "money myths",
+  "hook": "a hidden cost revealed",
+  "hook_text": "CHECKING LOWERS IT?",
+  "title_text": "",
+  "trend": ""
+ },
+ "scenes": [
+  {
+   "type": "big_number",
+   "say": "Checking your own credit score does not hurt it. That is a myth.",
+   "params": {
+    "value": 0,
+    "from": 0,
+    "prefix": "$",
+    "decimals": 0,
+    "size": 150,
+    "y": 760,
+    "label_top": "Points lost checking own score",
+    "label_bottom": "Zero points lost",
+    "label_bottom_at": "@hurt"
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "MYTH BUSTED",
+     "tone": "good",
+     "at": "@myth",
+     "until": "@hurt",
+     "x": 540,
+     "y": 1080
+    }
+   ]
+  },
+  {
+   "type": "story_text",
+   "say": "Many people avoid checking their reports because they think it drops their score.",
+   "params": {
+    "lines": [
+     {
+      "text": "People avoid checking...",
+      "size": 80
+     },
+     {
+      "text": "fearing a score drop.",
+      "tone": "bad",
+      "size": 80,
+      "at": "@drops"
+     }
+    ],
+    "y": 520
+   },
+   "character": {
+    "x": 540,
+    "y": 1430,
+    "mood": "unsure",
+    "mood_after": "neutral",
+    "scale": 1.1
+   }
+  },
+  {
+   "type": "versus",
+   "say": "There are two types of checks. A soft inquiry is when you check your own file.",
+   "headline": "Inquiry types",
+   "params": {
+    "left": {
+     "label": "Soft inquiry",
+     "value": "You check",
+     "sub": "Zero impact",
+     "tone": "good"
+    },
+    "right": {
+     "label": "Hard inquiry",
+     "value": "Lender check",
+     "sub": "Can lower score",
+     "tone": "bad"
+    },
+    "left_at": "@soft",
+    "highlight": "left",
+    "highlight_at": "@check"
+   }
+  },
+  {
+   "type": "checklist",
+   "say": "Soft checks happen when you review your credit. They never affect your score.",
+   "headline": "Soft inquiry facts",
+   "params": {
+    "items": [
+     {
+      "text": "Checking your own score",
+      "at": "@review"
+     },
+     {
+      "text": "Zero point impact",
+      "at": "@never"
+     }
+    ]
+   }
+  },
+  {
+   "type": "story_text",
+   "say": "Hard inquiries only happen when you apply for a new loan or credit card.",
+   "params": {
+    "lines": [
+     {
+      "text": "Hard inquiries happen...",
+      "size": 80
+     },
+     {
+      "text": "when applying for loans.",
+      "tone": "accent",
+      "size": 80,
+      "at": "@apply"
+     }
+    ],
+    "y": 520
+   },
+   "character": {
+    "x": 540,
+    "y": 1430,
+    "mood": "neutral",
+    "mood_after": "happy",
+    "mood_at": "@apply",
+    "scale": 1.1
+   }
+  },
+  {
+   "type": "checklist",
+   "say": "The fix: check your credit report regularly to catch errors early.",
+   "headline": "The fix",
+   "params": {
+    "items": [
+     {
+      "text": "Check credit monthly",
+      "at": "@regularly"
+     },
+     {
+      "text": "Catch errors early",
+      "at": "@early"
+     }
+    ]
+   }
+  },
+  {
+   "type": "story_text",
+   "say": "Knowledge is power. Monitoring your credit keeps your finances safe.",
+   "params": {
+    "lines": [
+     {
+      "text": "Knowledge is power.",
+      "size": 80
+     },
+     {
+      "text": "Monitor your score safely.",
+      "tone": "good",
+      "size": 80
+     }
+    ],
+    "y": 520
+   },
+   "character": {
+    "x": 540,
+    "y": 1430,
+    "mood": "happy",
+    "mood_after": "happy",
+    "scale": 1.1
+   }
+  },
+  {
+   "type": "cta",
+   "say": "What credit myth did you believe for years? Comment below.",
+   "params": {
+    "line1": "What credit myth",
+    "line2": "did you believe?",
+    "sub_at": "@comment"
+   }
+  }
+ ]
+}

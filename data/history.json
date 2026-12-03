@@ -490,7 +490,8 @@
   "publish_at": "2026-12-02T17:00:00Z",
   "fb_video_id": "3692321474252259",
   "tt_publish_id": null,
-  "playlist_id": "PLYCaBVvUhMGI"
+  "playlist_id": "PLYCaBVvUhMGI",
+  "comment_id": "Ugy2yLpGcmimlNykG1t4AaABAg"
  },
  {
   "id": "auto_20261203_2230",
@@ -516,5 +517,31 @@
   "fb_video_id": "1213372801117892",
   "tt_publish_id": null,
   "playlist_id": "PLGzHXfsMHRQ4"
+ },
+ {
+  "id": "auto_20261204_0530",
+  "date": "2026-12-04",
+  "slot": "05:30",
+  "title": "Does checking your credit score lower it? 💳 #credit #shorts",
+  "topic": "credit score myth that checking your own score hurts it",
+  "theme": "mint",
+  "category": "money myths",
+  "trend": "",
+  "hook": "a hidden cost revealed",
+  "scene_types": [
+   "big_number",
+   "story_text",
+   "versus",
+   "checklist",
+   "story_text",
+   "checklist",
+   "story_text",
+   "cta"
+  ],
+  "video_id": "0ULEXo1jWNE",
+  "publish_at": "2026-12-04T00:00:00Z",
+  "fb_video_id": "1624677972741046",
+  "tt_publish_id": null,
+  "playlist_id": "PLPTeIt2mx2q0"
  }
 ]
