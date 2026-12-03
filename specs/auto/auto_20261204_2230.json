@@ -1,0 +1,223 @@
+{
+ "id": "auto_20261204_2230",
+ "theme": "navy_gold",
+ "style": "classic",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "interest",
+  "capped",
+  "approvals",
+  "forty",
+  "fees",
+  "credit"
+ ],
+ "publish": {
+  "date": "2026-12-04",
+  "time": "22:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "Credit Card Rate Caps: The Hidden Cost #credit #shorts",
+  "description": "With national discussions around capping credit card interest rates, lower rates sound great on paper. But when banks face strict interest caps, credit approvals drop and extra fees rise. Here is how rate caps work and how to protect your access to credit.\n\nWould an interest rate cap help or hurt your finances? Comment below 👇\n\n#shorts #money #personalfinance #creditcard #finance #wealth",
+  "tags": [
+   "credit card interest caps",
+   "credit card rate caps",
+   "how interest rate caps work",
+   "credit card secrets",
+   "credit score tips",
+   "personal finance",
+   "money tips",
+   "usa"
+  ],
+  "fb_caption": "Credit card interest rate caps sound great, but here is what happens when banks cap rates. Credit approvals drop for average borrowers while hidden fees rise. Here is what it means for your wallet. Would a rate cap help or hurt you? Comment below 👇\n\nNot financial advice.\n\n#personalfinance #creditcard #moneytips #reels",
+  "topic": "credit card interest caps",
+  "category": "debt and credit cards",
+  "hook": "a side-by-side comparison (choice A vs choice B)",
+  "hook_text": "CREDIT CARD RATE CAPS",
+  "title_text": "",
+  "trend": "Credit card interest caps will only bring back loan sharks"
+ },
+ "scenes": [
+  {
+   "type": "versus",
+   "say": "A lower credit card interest cap sounds great. But at what cost?",
+   "headline": "Interest rate cap",
+   "tag": "Rate cap",
+   "params": {
+    "left": {
+     "label": "Capped Rate",
+     "value": "10%",
+     "sub": "Sounds great",
+     "tone": "good"
+    },
+    "right": {
+     "label": "Standard Rate",
+     "value": "22%",
+     "sub": "Normal card",
+     "tone": "bad"
+    },
+    "left_at": "@lower",
+    "right_at": "@great",
+    "highlight": "left",
+    "highlight_at": "@cost"
+   }
+  },
+  {
+   "type": "story_text",
+   "say": "When interest rates are capped, banks cannot easily cover the risk of lending.",
+   "headline": "The Hidden Risk",
+   "params": {
+    "lines": [
+     {
+      "text": "When rates are capped...",
+      "size": 75
+     },
+     {
+      "text": "banks reduce risk.",
+      "tone": "bad",
+      "size": 80,
+      "at": "@risk"
+     }
+    ],
+    "y": 520
+   },
+   "character": {
+    "x": 540,
+    "y": 1430,
+    "mood": "neutral",
+    "mood_after": "unsure",
+    "mood_at": "@risk",
+    "scale": 1.1
+   }
+  },
+  {
+   "type": "flow",
+   "say": "So banks stop approving average earners and shift credit to higher income borrowers.",
+   "headline": "Credit Shift",
+   "params": {
+    "from": {
+     "label": "Average Earners",
+     "icon": "person"
+    },
+    "to": {
+     "label": "High Income",
+     "icon": "wallet"
+    },
+    "coins": 4,
+    "start_at": "@stop",
+    "end_at": "@higher",
+    "counter": {
+     "from": 100,
+     "to": 25,
+     "prefix": "",
+     "label": "Approvals",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "big_number",
+   "say": "In typical models, capping rates can drop credit approvals for average borrowers by forty percent.",
+   "headline": "Tighter Access",
+   "params": {
+    "value": 40,
+    "from": 0,
+    "suffix": "%",
+    "decimals": 0,
+    "count_at": "@forty",
+    "count_dur": 1,
+    "label_top": "Approval Drop",
+    "label_bottom": "For average borrowers",
+    "label_bottom_at": "@borrowers",
+    "tone": "bad",
+    "size": 210,
+    "y": 760
+   },
+   "character": {
+    "x": 540,
+    "y": 1430,
+    "mood": "unsure",
+    "mood_after": "sad",
+    "mood_at": "@forty",
+    "scale": 1.1
+   }
+  },
+  {
+   "type": "statement",
+   "say": "Without standard cards, consumers often face higher yearly fees or turn to risky high-cost loans.",
+   "headline": "Hidden Costs",
+   "params": {
+    "title": "New Card Costs",
+    "rows": [
+     {
+      "name": "Annual Maintenance",
+      "amount": "$150"
+     },
+     {
+      "name": "Application Fee",
+      "amount": "$50"
+     },
+     {
+      "name": "Account Setup",
+      "amount": "$35"
+     }
+    ],
+    "highlight": 0,
+    "highlight_at": "@yearly",
+    "total": {
+     "label": "Extra Yearly Cost",
+     "amount": "$235",
+     "at": "@loans",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "checklist",
+   "say": "The fix: build your credit score today so your approvals stay safe under any rules.",
+   "headline": "Protect Yourself",
+   "params": {
+    "items": [
+     {
+      "text": "Pay balance on time",
+      "at": "@build"
+     },
+     {
+      "text": "Keep usage below 30%",
+      "at": "@approvals"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "talk",
+   "say": "Capping interest sounds helpful, but it often squeezes out the people who need credit most.",
+   "headline": "The Bottom Line",
+   "params": {
+    "mood": "neutral",
+    "mood_after": "shock",
+    "mood_at": "@squeezes",
+    "bubble": "Lower caps mean tighter limits!",
+    "bubble_at": "@squeezes",
+    "pose": "point"
+   }
+  },
+  {
+   "type": "cta",
+   "say": "Would a credit card interest cap help or hurt your finances? Comment below.",
+   "params": {
+    "line1": "Would rate caps",
+    "line2": "help or hurt you?",
+    "sub": "Comment below",
+    "sub_at": "@comment"
+   }
+  }
+ ]
+}

@@ -516,7 +516,8 @@
   "publish_at": "2026-12-03T17:00:00Z",
   "fb_video_id": "1213372801117892",
   "tt_publish_id": null,
-  "playlist_id": "PLGzHXfsMHRQ4"
+  "playlist_id": "PLGzHXfsMHRQ4",
+  "comment_id": "UgxvCJ1ZvqBQSujb4Kh4AaABAg"
  },
  {
   "id": "auto_20261204_0530",
@@ -543,5 +544,31 @@
   "fb_video_id": "1624677972741046",
   "tt_publish_id": null,
   "playlist_id": "PLPTeIt2mx2q0"
+ },
+ {
+  "id": "auto_20261204_2230",
+  "date": "2026-12-04",
+  "slot": "22:30",
+  "title": "Credit Card Rate Caps: The Hidden Cost #credit #shorts",
+  "topic": "credit card interest caps",
+  "theme": "navy_gold",
+  "category": "debt and credit cards",
+  "trend": "Credit card interest caps will only bring back loan sharks",
+  "hook": "a side-by-side comparison (choice A vs choice B)",
+  "scene_types": [
+   "versus",
+   "story_text",
+   "flow",
+   "big_number",
+   "statement",
+   "checklist",
+   "talk",
+   "cta"
+  ],
+  "video_id": "_WbU_Fgi1Rs",
+  "publish_at": "2026-12-04T17:00:00Z",
+  "fb_video_id": "40417271444586461",
+  "tt_publish_id": null,
+  "playlist_id": "PLKD8Uw0lVp_0"
  }
 ]
