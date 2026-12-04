@@ -1,0 +1,223 @@
+{
+ "id": "auto_20261205_0530",
+ "theme": "paper",
+ "style": "classic",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "sixty",
+  "foreign",
+  "three",
+  "overseas",
+  "dollars",
+  "debit"
+ ],
+ "publish": {
+  "date": "2026-12-05",
+  "time": "05:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "Foreign transaction fees on debit cards exposed 💳 #bankfees #shorts",
+  "description": "Foreign transaction fees can hit your bank account even when you buy online from your couch in the US. Major banks charge a 3% fee whenever an online merchant processes payments overseas, even if prices show in US dollars. Here is how foreign transaction fees work and how to block them.\n\nHave you ever been hit by a surprise bank fee? Comment below 👇\n\n#personalfinance #money #bankfees #debitcard #shorts #usa #wealthcode",
+  "tags": [
+   "foreign transaction fee",
+   "bank foreign fee debit card",
+   "hidden debit card fees",
+   "international transaction fee",
+   "online purchase foreign fee",
+   "how banks make money on fees",
+   "personal finance",
+   "money tips",
+   "usa"
+  ],
+  "fb_caption": "Foreign transaction fees on debit cards exposed: why ordering from an overseas online store triggers hidden 3% bank charges. 💳 Learn how foreign transaction fees work and how to avoid them. Have you ever seen a random foreign transaction fee on your statement? Comment below 👇\n\nNot financial advice.\n\n#bankfees #debitcard #personalfinance #money #reels",
+  "topic": "the foreign transaction fee on debit cards and online purchases in foreign currencies",
+  "category": "bank fees and how banks make money",
+  "hook": "a shocking number on screen in the first second",
+  "hook_text": "$60 IN HIDDEN FEES",
+  "title_text": "",
+  "trend": ""
+ },
+ "scenes": [
+  {
+   "type": "big_number",
+   "say": "Sixty dollars in hidden bank fees can bleed your account without you noticing.",
+   "params": {
+    "value": 60,
+    "from": 0,
+    "prefix": "$",
+    "decimals": 0,
+    "size": 210,
+    "y": 740,
+    "label_top": "Surprise charge",
+    "label_bottom": "Foreign fee total",
+    "label_bottom_at": "@account",
+    "tone": "bad"
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "HIDDEN FEE",
+     "tone": "bad",
+     "at": "@fees",
+     "until": "@noticing",
+     "x": 540,
+     "y": 1050
+    }
+   ]
+  },
+  {
+   "type": "story_text",
+   "say": "You buy a two hundred dollar item online, and checkout displays the price in U.S. dollars.",
+   "headline": "Online Checkout",
+   "params": {
+    "lines": [
+     {
+      "text": "Order total: $200.00",
+      "size": 80
+     },
+     {
+      "text": "Priced in US Dollars",
+      "tone": "good",
+      "size": 75,
+      "at": "@dollars"
+     }
+    ],
+    "y": 550
+   },
+   "character": {
+    "x": 540,
+    "y": 1400,
+    "mood": "happy",
+    "mood_after": "neutral",
+    "mood_at": "@dollars",
+    "scale": 1.0
+   }
+  },
+  {
+   "type": "flow",
+   "say": "Behind the scenes, the seller's bank is overseas, which triggers an automatic foreign processing fee.",
+   "headline": "Behind The Scenes",
+   "params": {
+    "from": {
+     "label": "Your Bank",
+     "icon": "bank"
+    },
+    "to": {
+     "label": "Global Store",
+     "icon": "store"
+    },
+    "coins": 4,
+    "start_at": "@seller",
+    "end_at": "@fee",
+    "counter": {
+     "from": 0,
+     "to": 200,
+     "prefix": "$",
+     "label": "Payment sent",
+     "tone": "neutral"
+    }
+   }
+  },
+  {
+   "type": "statement",
+   "say": "Many major banks add a three percent foreign transaction fee right onto your total bill.",
+   "headline": "Bank Breakdown",
+   "params": {
+    "title": "Bank Statement",
+    "rows": [
+     {
+      "name": "Online Purchase",
+      "amount": "$200.00"
+     },
+     {
+      "name": "3% Foreign Fee",
+      "amount": "$6.00"
+     }
+    ],
+    "highlight": 1,
+    "highlight_at": "@three",
+    "total": {
+     "label": "Total Paid",
+     "amount": "$206.00",
+     "at": "@bill",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "bar_chart",
+   "say": "Make ten online purchases like this a year, and you hand over sixty dollars for doing nothing.",
+   "params": {
+    "title": "Yearly Extra Fee Cost",
+    "bars": [
+     {
+      "label": "1 Order",
+      "value": 6
+     },
+     {
+      "label": "3 Orders",
+      "value": 18
+     },
+     {
+      "label": "5 Orders",
+      "value": 30
+     },
+     {
+      "label": "10 Orders",
+      "value": 60
+     }
+    ],
+    "highlight": 3,
+    "prefix": "$",
+    "show_values": true,
+    "grow_at": "@ten",
+    "note": "Based on standard US bank fee schedules"
+   }
+  },
+  {
+   "type": "checklist",
+   "say": "The fix: use a debit or credit card with zero foreign transaction fees when shopping internationally.",
+   "headline": "The Fix",
+   "params": {
+    "style": "check",
+    "items": [
+     {
+      "text": "Use no-foreign-fee card",
+      "at": "@zero"
+     },
+     {
+      "text": "Check seller origin",
+      "at": "@internationally"
+     }
+    ]
+   }
+  },
+  {
+   "type": "talk",
+   "say": "Checking your card's fee schedule stops your bank from taking a cut on every global purchase.",
+   "params": {
+    "mood": "neutral",
+    "mood_after": "happy",
+    "bubble": "Check card terms first!",
+    "bubble_at": "@stops",
+    "pose": "point"
+   }
+  },
+  {
+   "type": "cta",
+   "say": "Have you ever spotted a foreign fee on your statement? Comment below.",
+   "params": {
+    "line1": "Ever paid a surprise",
+    "line2": "foreign fee?",
+    "sub_at": "@comment"
+   }
+  }
+ ]
+}

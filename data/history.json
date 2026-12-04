@@ -543,7 +543,8 @@
   "publish_at": "2026-12-04T00:00:00Z",
   "fb_video_id": "1624677972741046",
   "tt_publish_id": null,
-  "playlist_id": "PLPTeIt2mx2q0"
+  "playlist_id": "PLPTeIt2mx2q0",
+  "comment_id": "Ugy0a5PT39D5w_y0g4N4AaABAg"
  },
  {
   "id": "auto_20261204_2230",
@@ -570,5 +571,57 @@
   "fb_video_id": "40417271444586461",
   "tt_publish_id": null,
   "playlist_id": "PLKD8Uw0lVp_0"
+ },
+ {
+  "id": "auto_20261205_0530",
+  "date": "2026-12-05",
+  "slot": "05:30",
+  "title": "Foreign transaction fees on debit cards exposed 💳 #bankfees #shorts",
+  "topic": "the foreign transaction fee on debit cards and online purchases in foreign currencies",
+  "theme": "paper",
+  "category": "bank fees and how banks make money",
+  "trend": "",
+  "hook": "a shocking number on screen in the first second",
+  "scene_types": [
+   "big_number",
+   "story_text",
+   "flow",
+   "statement",
+   "bar_chart",
+   "checklist",
+   "talk",
+   "cta"
+  ],
+  "video_id": "JQIcQtA42hk",
+  "publish_at": "2026-12-05T00:00:00Z",
+  "fb_video_id": "1458954566352934",
+  "tt_publish_id": null,
+  "playlist_id": "PLFLs5l-i0kks"
+ },
+ {
+  "id": "auto_20261205_2230",
+  "date": "2026-12-05",
+  "slot": "22:30",
+  "title": "High Yield Savings Account Teaser Rates Exposed 🏦 #money #shorts",
+  "topic": "teaser interest rate savings account trap",
+  "theme": "alert",
+  "category": "bank fees and how banks make money",
+  "trend": "This savings account offers 10.47% — and 9 more with the highest APYs of December 2026",
+  "hook": "a quick story about one person and one decision",
+  "scene_types": [
+   "story_text",
+   "talk",
+   "statement",
+   "bar_chart",
+   "big_number",
+   "checklist",
+   "story_text",
+   "cta"
+  ],
+  "video_id": "mCXIY2pH_Dc",
+  "publish_at": "2026-12-05T17:00:00Z",
+  "fb_video_id": "1466029778946439",
+  "tt_publish_id": null,
+  "playlist_id": "PLFLs5l-i0kks"
  }
 ]
