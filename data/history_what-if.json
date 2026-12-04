@@ -65,5 +65,27 @@
   ],
   "fb_video_id": "1695485635643316",
   "publish_at": "2026-12-04T14:30:00Z"
+ },
+ {
+  "id": "what-if_20261205",
+  "date": "2026-12-05",
+  "slot": "20:00",
+  "title": "Why Wind Chill Feels So Cold 🥶 #physics #shorts",
+  "topic": "why wind chill feels colder than actual air temperature",
+  "theme": "navy_gold",
+  "category": "everyday physics explained",
+  "hook": "a side-by-side comparison (choice A vs choice B)",
+  "scene_types": [
+   "versus",
+   "checklist",
+   "story_text",
+   "big_number",
+   "talk",
+   "bar_chart",
+   "statement",
+   "cta"
+  ],
+  "fb_video_id": "1142661161854157",
+  "publish_at": "2026-12-05T14:30:00Z"
  }
 ]

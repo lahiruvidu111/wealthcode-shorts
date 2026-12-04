@@ -66,5 +66,27 @@
   ],
   "fb_video_id": "4614705032122123",
   "publish_at": "2026-12-04T11:30:00Z"
+ },
+ {
+  "id": "ai-money_20261205",
+  "date": "2026-12-05",
+  "slot": "17:00",
+  "title": "AI tools that save time: read 40 pages in 30s ⏱️ #aitools #shorts",
+  "topic": "AI PDF summarizers for research",
+  "theme": "dusk",
+  "category": "AI tools that save time",
+  "hook": "a shocking number on screen in the first second",
+  "scene_types": [
+   "big_number",
+   "story_text",
+   "checklist",
+   "versus",
+   "talk",
+   "checklist",
+   "story_text",
+   "cta"
+  ],
+  "fb_video_id": "1174093155197991",
+  "publish_at": "2026-12-05T11:30:00Z"
  }
 ]
