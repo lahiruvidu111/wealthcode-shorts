@@ -570,7 +570,8 @@
   "publish_at": "2026-12-04T17:00:00Z",
   "fb_video_id": "40417271444586461",
   "tt_publish_id": null,
-  "playlist_id": "PLKD8Uw0lVp_0"
+  "playlist_id": "PLKD8Uw0lVp_0",
+  "comment_id": "UgzVX0A8y8CNARbsdlZ4AaABAg"
  },
  {
   "id": "auto_20261205_0530",
@@ -623,5 +624,57 @@
   "fb_video_id": "1466029778946439",
   "tt_publish_id": null,
   "playlist_id": "PLFLs5l-i0kks"
+ },
+ {
+  "id": "auto_20261206_0530",
+  "date": "2026-12-06",
+  "slot": "05:30",
+  "title": "Shrinkflation exposed: the cereal box trap #inflation #shorts",
+  "topic": "shrinkflation and unit price tricks",
+  "theme": "dusk",
+  "category": "inflation and prices",
+  "trend": "",
+  "hook": "'what happens if...' scenario",
+  "scene_types": [
+   "story_text",
+   "talk",
+   "versus",
+   "big_number",
+   "bar_chart",
+   "checklist",
+   "story_text",
+   "cta"
+  ],
+  "video_id": "VD6ZLGkzUPE",
+  "publish_at": "2026-12-06T00:00:00Z",
+  "fb_video_id": "1179342344553214",
+  "tt_publish_id": null,
+  "playlist_id": "PLGzHXfsMHRQ4"
+ },
+ {
+  "id": "auto_20261206_2230",
+  "date": "2026-12-06",
+  "slot": "22:30",
+  "title": "College Credit Card Trap: Why Free Gifts Cost $100s #credit #shorts",
+  "topic": "campus credit card marketing and student fee trap",
+  "theme": "navy_gold",
+  "category": "debt and credit cards",
+  "trend": "CFPB releases 2025 college credit card report",
+  "hook": "a direct question the viewer can't ignore",
+  "scene_types": [
+   "story_text",
+   "talk",
+   "flow",
+   "big_number",
+   "versus",
+   "checklist",
+   "story_text",
+   "cta"
+  ],
+  "video_id": "s28_rrO9vOE",
+  "publish_at": "2026-12-06T17:00:00Z",
+  "fb_video_id": "1619019776194631",
+  "tt_publish_id": null,
+  "playlist_id": "PLKD8Uw0lVp_0"
  }
 ]

@@ -1,0 +1,230 @@
+{
+ "id": "auto_20261206_2230",
+ "theme": "navy_gold",
+ "style": "classic",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "free",
+  "twenty-five",
+  "minimum",
+  "interest",
+  "full"
+ ],
+ "publish": {
+  "date": "2026-12-06",
+  "time": "22:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "College Credit Card Trap: Why Free Gifts Cost $100s #credit #shorts",
+  "description": "Ever wonder why card issuers offer free shirts or pizza to college students just to sign up for a card? In this video, we break down campus credit card marketing and the real cost of introductory credit. Learn how carrying a simple $500 balance at 25% APR can pile on over $200 in interest charges, and discover the one habit that lets you build your credit score without paying a single dollar in fees. What was your very first credit card limit? Comment below!\n\n#shorts #money #personalfinance #creditcard #collegelife #debtfree #financetips",
+  "tags": [
+   "college credit cards",
+   "student credit card trap",
+   "campus credit card marketing",
+   "first credit card tips",
+   "how credit cards work for students",
+   "avoid credit card debt",
+   "building credit in college",
+   "credit card interest explained",
+   "personal finance",
+   "money tips",
+   "usa",
+   "financial literacy"
+  ],
+  "fb_caption": "College credit card trap: why free campus perks can cost young adults hundreds in interest. 💳 Card issuers offer free gifts to sign students up, but carrying a balance at typical 25% rates leads to serious debt. Learn the golden rule to build credit for free. What was your very first credit card limit? Tell us below! Not financial advice. #creditcards #studentfinance #moneytips #reels",
+  "topic": "campus credit card marketing and student fee trap",
+  "category": "debt and credit cards",
+  "hook": "a direct question the viewer can't ignore",
+  "hook_text": "CAMPUS CARD TRAP",
+  "title_text": "",
+  "trend": "CFPB releases 2025 college credit card report"
+ },
+ "scenes": [
+  {
+   "type": "story_text",
+   "say": "Why do banks give college students free gifts for opening credit cards?",
+   "params": {
+    "lines": [
+     {
+      "text": "Free campus gifts?",
+      "size": 80
+     },
+     {
+      "text": "It's a calculated trap.",
+      "tone": "bad",
+      "size": 76,
+      "at": "@gifts"
+     }
+    ],
+    "y": 540
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "NOT FREE",
+     "tone": "bad",
+     "at": "@gifts",
+     "x": 540,
+     "y": 1020
+    }
+   ]
+  },
+  {
+   "type": "talk",
+   "say": "On campus, companies offer free pizza or shirts so young adults open their very first card.",
+   "headline": "Campus Marketing",
+   "tag": "SETUP",
+   "params": {
+    "mood": "happy",
+    "mood_after": "unsure",
+    "mood_at": "@first",
+    "bubble": "Free pizza with signup!",
+    "bubble_at": "@free",
+    "pose": "point"
+   }
+  },
+  {
+   "type": "flow",
+   "say": "They know beginners rarely check interest rates, which often sit near twenty-five percent.",
+   "headline": "How It Works",
+   "tag": "THE MECHANISM",
+   "params": {
+    "from": {
+     "label": "Cardholder",
+     "icon": "wallet"
+    },
+    "to": {
+     "label": "Card Issuer",
+     "icon": "bank"
+    },
+    "coins": 5,
+    "start_at": "@rates",
+    "end_at": "@percent",
+    "counter": {
+     "from": 0,
+     "to": 25,
+     "prefix": "",
+     "label": "25% APR",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "big_number",
+   "say": "Say you charge five hundred dollars for textbooks and only make the minimum monthly payment.",
+   "headline": "The Numbers",
+   "tag": "EXAMPLE",
+   "params": {
+    "value": 500,
+    "from": 0,
+    "prefix": "$",
+    "decimals": 0,
+    "count_at": "@five",
+    "count_dur": 0.8,
+    "label_top": "Initial Textbook Balance",
+    "label_bottom": "Paying minimums...",
+    "label_bottom_at": "@minimum",
+    "tone": "neutral",
+    "size": 200,
+    "y": 740
+   }
+  },
+  {
+   "type": "versus",
+   "say": "That five hundred dollar balance can drag out, costing over two hundred dollars in interest alone.",
+   "headline": "The Twist",
+   "tag": "THE COST",
+   "params": {
+    "left": {
+     "label": "You Spent",
+     "value": "$500",
+     "sub": "textbooks",
+     "tone": "neutral"
+    },
+    "right": {
+     "label": "You Pay",
+     "value": "$720",
+     "sub": "with interest",
+     "tone": "bad"
+    },
+    "left_at": "@five",
+    "right_at": "@hundred#2",
+    "highlight": "right",
+    "highlight_at": "@costing",
+    "verdict": {
+     "text": "+$220 INTEREST",
+     "tone": "bad",
+     "at": "@interest"
+    }
+   }
+  },
+  {
+   "type": "checklist",
+   "say": "The fix is simple: treat your credit card like cash and set up automatic full statement payoffs.",
+   "headline": "Smart Card Habit",
+   "tag": "THE FIX",
+   "params": {
+    "style": "check",
+    "items": [
+     {
+      "text": "Spend only cash on hand",
+      "at": "@cash"
+     },
+     {
+      "text": "Auto-Pay statement balance",
+      "at": "@automatic"
+     },
+     {
+      "text": "Never carry a balance",
+      "at": "@payoffs"
+     }
+    ]
+   }
+  },
+  {
+   "type": "story_text",
+   "say": "When you clear your statement balance every month, you get the credit score without paying interest.",
+   "headline": "The Golden Rule",
+   "tag": "TAKEAWAY",
+   "params": {
+    "lines": [
+     {
+      "text": "Pay statement in full.",
+      "size": 80
+     },
+     {
+      "text": "Build credit for $0.",
+      "tone": "good",
+      "size": 80,
+      "at": "@credit"
+     }
+    ],
+    "y": 560
+   },
+   "character": {
+    "x": 540,
+    "y": 1400,
+    "mood": "happy",
+    "scale": 1.05,
+    "pose": "hold"
+   }
+  },
+  {
+   "type": "cta",
+   "say": "What was your very first credit card limit? Comment below.",
+   "params": {
+    "line1": "What was your",
+    "line2": "first card limit?",
+    "sub": "Comment below",
+    "sub_at": "@Comment"
+   }
+  }
+ ]
+}
