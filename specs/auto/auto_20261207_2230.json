@@ -1,0 +1,271 @@
+{
+ "id": "auto_20261207_2230",
+ "theme": "paper",
+ "style": "classic",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "cheaper",
+  "miles",
+  "burn",
+  "saves",
+  "costs",
+  "closer"
+ ],
+ "publish": {
+  "date": "2026-12-07",
+  "time": "22:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "Cheap gas trap: why driving for discounts costs more #money #shorts",
+  "description": "Driving across town for cheaper gas prices actually costs you money instead of saving it. When gas price maps and tracking apps flash a ten-cent discount, our brain ignores the hidden fuel burned and vehicle wear. Learn the math behind cheap fuel detours and how to protect your monthly transportation budget. Do you go out of your way for cheaper gas? Comment below!\n\n#shorts #money #personalfinance #gasprices #budgetingtips #savingmoney #cartips",
+  "tags": [
+   "gas prices",
+   "cheap gas trap",
+   "how to save on gas",
+   "gas price map",
+   "driving for cheap gas",
+   "fuel economy tips",
+   "hidden driving costs",
+   "cost per mile",
+   "personal finance",
+   "money tips",
+   "saving money on gas",
+   "usa"
+  ],
+  "fb_caption": "Cheap gas trap: driving across town to save 10 cents a gallon is silently draining your wallet. Tracking gas price apps makes discounts look huge, but driving 5 extra miles burns fuel and adds vehicle wear that wipes out the savings. Here is the real math. Do you drive out of your way for cheaper fuel? Comment below!\n\nNot financial advice.\n\n#gasprices #moneytips #savingmoney #personalfinance #reels",
+  "topic": "cheap gas detour cost calculation",
+  "category": "spending psychology and marketing tricks",
+  "hook": "a hidden cost revealed",
+  "hook_text": "CHEAP GAS IS A TRAP",
+  "title_text": "",
+  "trend": "Tracking U.S., state and county gas prices, in maps and charts. Updated daily."
+ },
+ "scenes": [
+  {
+   "type": "story_text",
+   "say": "Driving across town for cheaper gas prices actually costs you more money.",
+   "params": {
+    "lines": [
+     {
+      "text": "Cheap gas apps",
+      "size": 80
+     },
+     {
+      "text": "are costing you more.",
+      "tone": "bad",
+      "size": 80,
+      "at": "@costs"
+     }
+    ],
+    "y": 520
+   },
+   "character": {
+    "x": 540,
+    "y": 1420,
+    "scale": 1.05,
+    "mood": "neutral",
+    "mood_after": "shock",
+    "mood_at": "@costs",
+    "pose": "idle"
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "HIDDEN DRAIN",
+     "tone": "bad",
+     "at": "@actually",
+     "x": 540,
+     "y": 1050
+    }
+   ]
+  },
+  {
+   "type": "versus",
+   "say": "You check a daily map, spot fuel ten cents cheaper, and take a detour.",
+   "headline": "The Tempting Map",
+   "tag": "Gas Hunt",
+   "params": {
+    "left": {
+     "label": "Nearby Pump",
+     "value": "$3.50",
+     "sub": "0 miles away",
+     "tone": "neutral"
+    },
+    "right": {
+     "label": "Cheaper Pump",
+     "value": "$3.40",
+     "sub": "5 miles away",
+     "tone": "good"
+    },
+    "left_at": "@map",
+    "right_at": "@cheaper",
+    "highlight": "right",
+    "highlight_at": "@detour",
+    "verdict": {
+     "text": "Looks cheaper!",
+     "tone": "good",
+     "at": "@detour"
+    }
+   }
+  },
+  {
+   "type": "flow",
+   "say": "Here is how it works: driving five extra miles each way burns real fuel just getting there.",
+   "headline": "The Detour",
+   "tag": "Hidden Burn",
+   "params": {
+    "from": {
+     "label": "Your Tank",
+     "icon": "wallet"
+    },
+    "to": {
+     "label": "The Detour",
+     "icon": "store"
+    },
+    "coins": 5,
+    "start_at": "@burns",
+    "end_at": "@getting",
+    "counter": {
+     "from": 0,
+     "to": 10,
+     "prefix": "",
+     "label": "Miles Driven",
+     "tone": "bad"
+    }
+   },
+   "overlays": [
+    {
+     "kind": "badge",
+     "text": "10 Miles Round Trip",
+     "tone": "bad",
+     "at": "@getting",
+     "x": 540,
+     "y": 720
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "say": "On a twelve-gallon fill-up, that ten-cent discount saves you exactly one dollar and twenty cents.",
+   "headline": "The Savings Math",
+   "tag": "Pump Reality",
+   "params": {
+    "title": "Pump Receipt",
+    "rows": [
+     {
+      "name": "Gallons pumped",
+      "amount": "12 gal"
+     },
+     {
+      "name": "Price discount",
+      "amount": "-$0.10"
+     }
+    ],
+    "highlight": 1,
+    "highlight_at": "@discount",
+    "total": {
+     "label": "Pump Savings",
+     "amount": "+$1.20",
+     "at": "@twenty",
+     "tone": "good"
+    }
+   }
+  },
+  {
+   "type": "bar_chart",
+   "say": "But driving ten extra miles burns half a gallon, costing you nearly two dollars plus car wear.",
+   "headline": "The Real Cost",
+   "tag": "Net Loss",
+   "params": {
+    "title": "Detour Net Balance",
+    "bars": [
+     {
+      "label": "Pump Save",
+      "value": 1.2
+     },
+     {
+      "label": "Fuel Burn",
+      "value": 1.75
+     },
+     {
+      "label": "Car Wear",
+      "value": 1.5
+     }
+    ],
+    "highlight": 1,
+    "prefix": "$",
+    "show_values": true,
+    "grow_at": "@burns",
+    "threshold": {
+     "value": 1.2,
+     "label": "Max Saved: $1.20",
+     "at": "@costing"
+    },
+    "note": "Net loss on detour: -$2.05"
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "NET LOSS",
+     "tone": "bad",
+     "at": "@wear",
+     "x": 750,
+     "y": 800
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "say": "The fix: only buy fuel along your existing route, instead of chasing cheap pumps miles away.",
+   "headline": "Smart Fuel Rule",
+   "tag": "The Fix",
+   "params": {
+    "items": [
+     {
+      "text": "Fill on existing route",
+      "at": "@along"
+     },
+     {
+      "text": "Skip out-of-way pumps",
+      "at": "@chasing"
+     },
+     {
+      "text": "Save time and wear",
+      "at": "@miles"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "talk",
+   "say": "Remember, the cheapest gas station is almost always the one already on your route.",
+   "headline": "Timeless Lesson",
+   "tag": "Takeaway",
+   "params": {
+    "mood": "neutral",
+    "mood_after": "happy",
+    "mood_at": "@always",
+    "pose": "point",
+    "bubble": "Closest route wins every time!",
+    "bubble_at": "@already"
+   }
+  },
+  {
+   "type": "cta",
+   "say": "How far do you drive to save money on gas? Comment below.",
+   "params": {
+    "line1": "How far do you",
+    "line2": "drive for cheap gas?",
+    "sub_at": "@comment"
+   }
+  }
+ ]
+}

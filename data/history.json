@@ -678,5 +678,57 @@
   "fb_video_id": "1619019776194631",
   "tt_publish_id": null,
   "playlist_id": "PLKD8Uw0lVp_0"
+ },
+ {
+  "id": "auto_20261207_0530",
+  "date": "2026-12-07",
+  "slot": "05:30",
+  "title": "84 month car loan trap exposed 🚗 #carloan #shorts",
+  "topic": "the 84-month car loan trap",
+  "theme": "mint",
+  "category": "big purchases (cars, phones, houses)",
+  "trend": "",
+  "hook": "a myth stated, then busted",
+  "scene_types": [
+   "story_text",
+   "talk",
+   "flow",
+   "versus",
+   "big_number",
+   "bar_chart",
+   "checklist",
+   "cta"
+  ],
+  "video_id": "hmQKGDHxOZE",
+  "publish_at": "2026-12-07T00:00:00Z",
+  "fb_video_id": "1168292602282692",
+  "tt_publish_id": null,
+  "playlist_id": "PLcNZHTADIRsc"
+ },
+ {
+  "id": "auto_20261207_2230",
+  "date": "2026-12-07",
+  "slot": "22:30",
+  "title": "Cheap gas trap: why driving for discounts costs more #money #shorts",
+  "topic": "cheap gas detour cost calculation",
+  "theme": "paper",
+  "category": "spending psychology and marketing tricks",
+  "trend": "Tracking U.S., state and county gas prices, in maps and charts. Updated daily.",
+  "hook": "a hidden cost revealed",
+  "scene_types": [
+   "story_text",
+   "versus",
+   "flow",
+   "statement",
+   "bar_chart",
+   "checklist",
+   "talk",
+   "cta"
+  ],
+  "video_id": "2HVCdZHXECY",
+  "publish_at": "2026-12-07T17:00:00Z",
+  "fb_video_id": "2235185233874805",
+  "tt_publish_id": null,
+  "playlist_id": "PLYCaBVvUhMGI"
  }
 ]
