@@ -87,5 +87,27 @@
   ],
   "fb_video_id": "1142661161854157",
   "publish_at": "2026-12-05T14:30:00Z"
+ },
+ {
+  "id": "what-if_20261206",
+  "date": "2026-12-06",
+  "slot": "20:00",
+  "title": "What If the Sun Vanished for 8 Minutes? ☀️ #space #shorts",
+  "topic": "what if the Sun vanished for eight minutes",
+  "theme": "mint",
+  "category": "what if space did something strange",
+  "hook": "a shocking number on screen in the first second",
+  "scene_types": [
+   "big_number",
+   "story_text",
+   "checklist",
+   "versus",
+   "bar_chart",
+   "story_text",
+   "talk",
+   "cta"
+  ],
+  "fb_video_id": "1463380075309558",
+  "publish_at": "2026-12-06T14:30:00Z"
  }
 ]

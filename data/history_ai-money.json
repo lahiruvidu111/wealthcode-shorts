@@ -88,5 +88,27 @@
   ],
   "fb_video_id": "1174093155197991",
   "publish_at": "2026-12-05T11:30:00Z"
+ },
+ {
+  "id": "ai-money_20261206",
+  "date": "2026-12-06",
+  "slot": "17:00",
+  "title": "AI Side Hustle: Podcast Show Notes 🎙️ #freelance #shorts",
+  "topic": "AI show notes for podcast freelancing",
+  "theme": "paper",
+  "category": "AI for freelancing and side income",
+  "hook": "a direct question the viewer can't ignore",
+  "scene_types": [
+   "story_text",
+   "talk",
+   "checklist",
+   "versus",
+   "big_number",
+   "statement",
+   "story_text",
+   "cta"
+  ],
+  "fb_video_id": "1147371104677761",
+  "publish_at": "2026-12-06T11:30:00Z"
  }
 ]

@@ -86,5 +86,28 @@
   ],
   "fb_video_id": "1106910839055747",
   "publish_at": "2026-12-04T13:00:00Z"
+ },
+ {
+  "id": "fintech_20261206",
+  "date": "2026-12-06",
+  "slot": "18:30",
+  "title": "how a card tap really works: the pending hold #fintech #shorts",
+  "topic": "what happens when you tap a card",
+  "theme": "mint",
+  "category": "what happens when you tap a card",
+  "hook": "'what happens if...' scenario",
+  "scene_types": [
+   "story_text",
+   "flow",
+   "checklist",
+   "big_number",
+   "versus",
+   "talk",
+   "checklist",
+   "story_text",
+   "cta"
+  ],
+  "fb_video_id": "1870796314120681",
+  "publish_at": "2026-12-06T13:00:00Z"
  }
 ]
