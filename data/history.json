@@ -732,5 +732,31 @@
   "fb_video_id": "2235185233874805",
   "tt_publish_id": null,
   "playlist_id": "PLYCaBVvUhMGI"
+ },
+ {
+  "id": "auto_20261208_0530",
+  "date": "2026-12-08",
+  "slot": "05:30",
+  "title": "Micro Saving Habit: 1% Rule That Actually Works #savings #shorts",
+  "topic": "save 1% more every month habit",
+  "theme": "navy_gold",
+  "category": "saving habits",
+  "trend": "",
+  "hook": "a side-by-side comparison (choice A vs choice B)",
+  "scene_types": [
+   "versus",
+   "story_text",
+   "talk",
+   "big_number",
+   "bar_chart",
+   "flow",
+   "checklist",
+   "cta"
+  ],
+  "video_id": "iYaeg18h2m4",
+  "publish_at": "2026-12-08T00:00:00Z",
+  "fb_video_id": "1171875501904442",
+  "tt_publish_id": null,
+  "playlist_id": "PLKvJgcMyI2nU"
  }
 ]

@@ -1,0 +1,268 @@
+{
+ "id": "auto_20261208_0530",
+ "theme": "navy_gold",
+ "style": "classic",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "twenty",
+  "shock",
+  "one",
+  "forty",
+  "notice",
+  "twelve"
+ ],
+ "publish": {
+  "date": "2026-12-08",
+  "time": "05:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "Micro Saving Habit: 1% Rule That Actually Works #savings #shorts",
+  "description": "Trying to instantly save 20% of your paycheck usually leads to burnout and quitting within weeks. This video breaks down the micro-saving habit: increasing your savings rate by just 1% each month. Learn how starting at 1% of a typical $4,000 monthly income builds sustainable momentum without painful lifestyle sacrifices. What percentage of your paycheck do you save each month? Comment below!\n\n#shorts #money #personalfinance #savinghabits #wealthcode #budgetingtips",
+  "tags": [
+   "micro saving habit",
+   "how to start saving money",
+   "save 1 percent more",
+   "saving money habit",
+   "how much should i save",
+   "saving for beginners",
+   "50 30 20 rule fail",
+   "personal finance",
+   "money tips",
+   "wealth building",
+   "wealth code",
+   "usa"
+  ],
+  "fb_caption": "Micro-saving habit: why starting at 20% makes most people quit, and how the 1% ramp builds lasting wealth. Jumping straight to huge savings goals shocks your daily budget. Ramping up by 1% each month turns an unnoticeable $40 into over $5,000 in savings by month twelve. What percentage do you currently save? Tell us below! Not financial advice. #savings #moneytips #personalfinance #reels",
+  "topic": "save 1% more every month habit",
+  "category": "saving habits",
+  "hook": "a side-by-side comparison (choice A vs choice B)",
+  "hook_text": "DON'T SAVE 20 PERCENT",
+  "title_text": "",
+  "trend": ""
+ },
+ "scenes": [
+  {
+   "type": "versus",
+   "say": "Saving twenty percent immediately usually fails, but saving one percent almost always works.",
+   "headline": "Pick your approach",
+   "tag": "SAVING HABIT",
+   "params": {
+    "left": {
+     "label": "Instant 20%",
+     "value": "Fails",
+     "sub": "Budget shock",
+     "tone": "bad"
+    },
+    "right": {
+     "label": "Start at 1%",
+     "value": "Works",
+     "sub": "Painless ramp",
+     "tone": "good"
+    },
+    "left_at": "@fails",
+    "right_at": "@works",
+    "highlight": "right",
+    "highlight_at": "@always",
+    "verdict": {
+     "text": "Habit wins",
+     "tone": "good",
+     "at": "@works"
+    }
+   }
+  },
+  {
+   "type": "story_text",
+   "say": "Slashing your spending overnight feels like an aggressive diet. Your brain panics, and you quit.",
+   "headline": "The sudden shock",
+   "tag": "PSYCHOLOGY",
+   "params": {
+    "lines": [
+     {
+      "text": "Instant 20% cut...",
+      "size": 80
+     },
+     {
+      "text": "feels like starvation.",
+      "tone": "bad",
+      "size": 80,
+      "at": "@diet"
+     },
+     {
+      "text": "So you quit.",
+      "tone": "accent",
+      "size": 80,
+      "at": "@quit"
+     }
+    ],
+    "y": 480
+   },
+   "character": {
+    "x": 540,
+    "y": 1420,
+    "scale": 1.05,
+    "mood": "neutral",
+    "mood_after": "shock",
+    "mood_at": "@panics"
+   }
+  },
+  {
+   "type": "talk",
+   "say": "Instead, make the change so tiny your daily routine never even feels the difference.",
+   "headline": "The secret",
+   "tag": "HABIT LOOP",
+   "params": {
+    "mood": "neutral",
+    "mood_after": "happy",
+    "mood_at": "@feels",
+    "pose": "point",
+    "bubble": "Make it unnoticeable!",
+    "bubble_at": "@tiny"
+   },
+   "overlays": [
+    {
+     "kind": "badge",
+     "text": "ZERO FRICTION",
+     "tone": "good",
+     "at": "@difference",
+     "x": 540,
+     "y": 700
+    }
+   ]
+  },
+  {
+   "type": "big_number",
+   "say": "On a typical four-thousand-dollar monthly paycheck, one percent is just forty dollars.",
+   "headline": "Month one target",
+   "tag": "SIMPLE MATH",
+   "params": {
+    "value": 40,
+    "from": 0,
+    "prefix": "$",
+    "size": 220,
+    "count_at": "@one#2",
+    "count_dur": 1.2,
+    "label_top": "1% of $4,000 income",
+    "label_bottom": "Barely $1.30 a day",
+    "label_bottom_at": "@forty",
+    "tone": "good",
+    "y": 720
+   }
+  },
+  {
+   "type": "bar_chart",
+   "say": "Next month, increase it to two percent. Month three, three percent. You never notice the squeeze.",
+   "headline": "The monthly ladder",
+   "tag": "THE RAMP",
+   "params": {
+    "title": "Savings rate ramp",
+    "prefix": "",
+    "suffix": "%",
+    "bars": [
+     {
+      "label": "M1",
+      "value": 1
+     },
+     {
+      "label": "M2",
+      "value": 2
+     },
+     {
+      "label": "M3",
+      "value": 3
+     },
+     {
+      "label": "M6",
+      "value": 6
+     },
+     {
+      "label": "M12",
+      "value": 12
+     }
+    ],
+    "highlight": 4,
+    "show_values": true,
+    "grow_at": "@increase",
+    "threshold": {
+     "value": 10,
+     "label": "Double digits",
+     "at": "@notice"
+    }
+   }
+  },
+  {
+   "type": "flow",
+   "say": "By month twelve, you quietly stash twelve percent, stacking over five thousand dollars in savings.",
+   "headline": "Quiet wealth",
+   "tag": "THE RESULT",
+   "params": {
+    "from": {
+     "label": "Paycheck",
+     "icon": "wallet"
+    },
+    "to": {
+     "label": "Savings",
+     "icon": "piggy"
+    },
+    "coins": 8,
+    "start_at": "@stash",
+    "end_at": "@savings",
+    "counter": {
+     "from": 0,
+     "to": 5120,
+     "prefix": "$",
+     "label": "Yearly Total",
+     "tone": "good"
+    }
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "PAINLESS",
+     "tone": "good",
+     "at": "@quietly",
+     "x": 540,
+     "y": 1080
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "say": "The rule is simple: build the behavior with tiny wins before forcing huge numbers.",
+   "headline": "The takeaway",
+   "tag": "SYSTEM",
+   "params": {
+    "items": [
+     {
+      "text": "Start with just 1%",
+      "at": "@rule"
+     },
+     {
+      "text": "Add 1% every month",
+      "at": "@behavior"
+     },
+     {
+      "text": "Consistency beats shock",
+      "at": "@numbers"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "cta",
+   "say": "What percentage of your paycheck do you save right now? Let us know below.",
+   "params": {
+    "line1": "What percent do",
+    "line2": "you save monthly?",
+    "sub_at": "@know"
+   }
+  }
+ ]
+}
