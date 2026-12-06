@@ -86,5 +86,27 @@
   ],
   "fb_video_id": "1029992309494011",
   "publish_at": "2026-12-06T16:00:00Z"
+ },
+ {
+  "id": "mind_20261207",
+  "date": "2026-12-07",
+  "slot": "21:30",
+  "title": "How memory works why cramming destroys your grades #memory #shorts",
+  "topic": "how memory works and the spacing effect",
+  "theme": "dusk",
+  "category": "how memory works",
+  "hook": "'what happens if...' scenario",
+  "scene_types": [
+   "big_number",
+   "story_text",
+   "talk",
+   "versus",
+   "story_text",
+   "checklist",
+   "story_text",
+   "cta"
+  ],
+  "fb_video_id": "2357583735038460",
+  "publish_at": "2026-12-07T16:00:00Z"
  }
 ]
