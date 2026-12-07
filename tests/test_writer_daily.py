@@ -439,3 +439,17 @@ def test_hybrid_style_checks_and_render():
     # the backdrop is bright colour, not the flat navy theme, and the emoji sits below the drawn content
     assert len(set(f.resize((54, 96)).getdata())) > 200
     assert comp._content_bottom(3) < 1470
+
+
+def test_missing_emoji_are_filled_from_the_narration():
+    from wcs import images
+    if not images.emoji_available():
+        pytest.skip("no emoji renderer on this machine")
+    d = good_draft()
+    for s in d["scenes"]:
+        s.pop("character", None)
+    gem = FakeGem([d, APPROVE])  # the model forgot every emoji
+    raw, _ = writer.write(gem, [], "x1", log=lambda m: None, style="hybrid", rng=random.Random(1))
+    es = [s["emoji"] for s in raw["scenes"]]
+    assert all(images.is_emoji(e) for e in es)
+    assert all(a != b for a, b in zip(es, es[1:]))
