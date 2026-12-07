@@ -83,7 +83,8 @@ def main(argv=None):
     pu.add_argument("--unscheduled", action="store_true", help="upload as private with no publish time (tests)")
     pu.add_argument("--force", action="store_true", help="upload even if a video with the same title exists")
     pd = sub.add_parser("daily", help="AI writes, renders and schedules the next day's Shorts")
-    pd.add_argument("--slots", default="05:30,22:30", help="local publish times, comma separated")
+    pd.add_argument("--slots", default="05:30", help="local publish times, comma separated (one Short a day "
+                    "while retention is rebuilt; was 05:30,22:30)")
     pd.add_argument("--tz", default="Asia/Colombo")
     pd.add_argument("--days-ahead", type=int, default=1)
     pd.add_argument("--mode", choices=["scheduled", "test"], default="scheduled",

@@ -29,12 +29,12 @@ CATEGORIES = [
 ]
 HOOKS = [
     "a shocking number on screen in the first second",
-    "a myth stated, then busted",
+    "two people, the same money, two different choices - and a big gap at the end",
     "a quick story about one person and one decision",
-    "a direct question the viewer can't ignore",
+    "a 'what happens if...' scenario with a big number",
     "a side-by-side comparison (choice A vs choice B)",
-    "a hidden cost revealed",
-    "'what happens if...' scenario",
+    "a myth stated, then busted",
+    "a direct question the viewer can't ignore",
 ]
 BANNED = ["guaranteed", "guarantee", "risk-free", "risk free", "get rich", "you should buy", "you should invest in",
           "double your money", "100% safe", "can't lose", "cannot lose", "financial advisor", "not a scam"]
@@ -143,7 +143,7 @@ def _example():
 
 FINANCE_INTRO = ('You write YouTube Shorts scripts for "The Wealth Code", a personal-finance education channel.\n'
                  'Audience: young adults worldwide, English. Goal: viewers watch to the end.')
-FINANCE_ARC = '- Follow this arc (one or two scenes per beat), so the explanation is never rushed or cut short:\n  1. HOOK (scene 1): max 12 words, states the surprising thing immediately. No greeting, no channel name.\n  2. SETUP: the everyday situation the viewer recognises.\n  3. HOW IT WORKS: explain the WHY step by step - the mechanism, not just the claim.\n  4. THE NUMBERS: one concrete worked example with simple maths the viewer can check.\n  5. THE TWIST/COST: what it adds up to over a month, a year or ten years.\n  6. THE FIX: one simple, practical habit (educational, not personal advice).\n  7. TAKEAWAY: one memorable sentence that sums it up.\n  8. CTA (last scene): a question that invites comments.\n'
+FINANCE_ARC = '- Follow this arc, one scene per beat (5-7 scenes in all), fast but complete:\n  1. HOOK (scene 1): max 10 words. A scenario, a "what if" or a surprising number with stakes, said in the first\n     second. No greeting, no channel name, no "did you know".\n  2. SETUP + HOW IT WORKS: the everyday situation and the mechanism behind it, in plain words.\n  3. THE NUMBERS: one concrete worked example with simple maths the viewer can check.\n  4. THE TWIST: what it adds up to over a year or ten years.\n  5. THE FIX: one simple, practical habit (educational, not personal advice).\n  6. CTA (last scene): a question that invites comments.\n'
 FINANCE_SAFETY = '- Use round, realistic example numbers in US dollars and say they are examples where it matters.\n- Educational only: explain how money works. Never tell the viewer to buy/sell a specific stock, coin or product,\n  never promise returns, never say "guaranteed". No real company is accused of anything.\n- Don\'t overgeneralise: fees and practices vary, so say "some banks", "many stores", "a typical card" -\n  never imply every bank or company does it. Example fee amounts must be realistic for the US.\n'
 
 
@@ -195,12 +195,15 @@ Write ONE new Short.
 {past}
 
 SCRIPT RULES
-- 110-140 words total, 7-9 scenes, about 45-55 seconds spoken. One story, one idea, fully explained.
-{K["arc"]}- Each scene's narration should be 12-22 words: give every idea room to land.
+- 65-90 words total, 5-7 scenes, about 25-35 seconds spoken. One story, one idea, no filler: short Shorts that
+  are watched to the end beat long ones that are swiped away.
+{K["arc"]}- Each scene's narration should be 8-16 words.
+- Scene 1 must SHOW the hook from the very first frame: type big_number, versus, story_text or flow (never talk
+  or cta), with its key number or comparison visible at once (cue it at 0 or at the first word). No tag or
+  headline on scene 1 - the picture and the spoken words are the hook.
 - Keep the screen moving: in every scene give at least one element an *_at cue or an overlay, so something
   new appears every 2-4 seconds (a stamp, a number, a ticked item, a highlighted card).
-- hook_text: 2-5 punchy words (max 28 characters) shown as a banner at the top from the very first frame,
-  e.g. "THIS FEE IS A TRAP" or "STOP ROUNDING DOWN". It must make a scroller stop; no emoji.
+- hook_text: 2-5 punchy words (max 28 characters) that sum up the hook, e.g. "THIS FEE IS A TRAP"; no emoji.
 - Plain spoken English, short sentences. Numbers must be correct; show simple maths so a viewer can check it.
 {K["safety"]}- Last scene is type "cta" with a question that invites comments.
 - Use varied scene types; no two consecutive scenes of the same type.
@@ -223,8 +226,8 @@ terms, one specific comment question (invites a real answer), then 3-5 hashtags:
 hashtags, #reels; no #shorts; at most 1 emoji at the start{K["end_line"]}), emphasis (3-6 key words from the narration),
 scenes (list of {{type, say, headline?, tag?, params, overlays?, character?}}).{ILLUSTRATED_KEYS if p.get("style") == "illustrated" else ""}
 
-EXAMPLE of the JSON format only (an older, SHORTER video - yours must be longer and follow the arc above;
-do not copy its topic):
+EXAMPLE of the JSON format only (an older video; yours must be SHORTER - 65-90 words, 5-7 scenes - and follow
+the arc above; do not copy its topic):
 {_example()}
 """
     if feedback:
@@ -245,10 +248,11 @@ Check:
 1. Every number and calculation is correct and realistic; nothing misleading or overgeneralised
    (practices that vary must be framed as "some/many", not "all").
 2. Educational framing only: no personal advice, no named stock/coin/product to buy, no promised returns.
-3. Scene 1 hooks in the first 2 seconds; the story flows and pays off; ends with a comment question.
+3. Scene 1 hooks in the first second (a scenario, a "what if" or a surprising number - not a slow intro); the
+   story flows and pays off; ends with a comment question.
 4. What's on screen matches what's said in that scene.
-5. The explanation is complete: the WHY is explained step by step with a worked example, a fix, and a clear
-   takeaway before the question - nothing feels rushed or cut off.
+5. The explanation is complete for its length: the WHY, one worked example and a fix before the question -
+   short and tight, nothing confusing or cut off.
 
 Reply with only JSON: {{"approve": true|false, "hook_score": 1-10, "issues": ["specific problem and fix", ...]}}
 Approve only if there are no factual errors or advice problems and hook_score >= 7."""
@@ -363,12 +367,16 @@ def check(raw_spec, history, layout=True):
     m = raw_spec["meta"]
     title = (m.get("title") or "").strip()
     n_words = len(_words(sp.full_script))
-    if not 100 <= n_words <= 150:
-        issues.append(f"narration has {n_words} words; it must be 110-140 (explain fully, but stay under a minute)")
-    if not 6 <= len(sp.scenes) <= 10:
-        issues.append(f"{len(sp.scenes)} scenes; use 7-9 following the arc")
-    if len(_words(sp.scenes[0].say)) > 14:
-        issues.append("scene 1 hook is too long; max 12 words")
+    if not 60 <= n_words <= 95:
+        issues.append(f"narration has {n_words} words; it must be 65-90 (25-35 seconds - cut every filler word)")
+    if not 5 <= len(sp.scenes) <= 7:
+        issues.append(f"{len(sp.scenes)} scenes; use 5-7 following the arc")
+    if len(_words(sp.scenes[0].say)) > 12:
+        issues.append("scene 1 hook is too long; max 10 words")
+    if raw_spec.get("style") != "illustrated" and sp.scenes[0].type in ("talk", "cta"):
+        issues.append("scene 1 must show the hook visually: use big_number, versus, story_text or flow, not talk")
+    if raw_spec.get("style") != "illustrated" and (raw_spec["scenes"][0].get("headline") or raw_spec["scenes"][0].get("tag")):
+        issues.append("scene 1: remove headline and tag - the hook title is drawn at the top of scene 1")
     if sp.scenes[0].type == "cta":
         issues.append("scene 1 cannot be a cta")
     if sp.scenes[-1].type != "cta":
@@ -389,8 +397,8 @@ def check(raw_spec, history, layout=True):
                 issues.append(f"scene {i + 1}: headline '{s['headline']}' is too long; max 22 characters")
     for i, s in enumerate(sp.scenes):
         nw = len(_words(s.say))
-        if nw > 30:
-            issues.append(f"scene {i + 1} narration has {nw} words; max 30")
+        if nw > 20:
+            issues.append(f"scene {i + 1} narration has {nw} words; max 16")
     if not title or len(title) > 70:
         issues.append("title missing or longer than 70 characters")
     tail_tags = re.findall(r"#\w+", title)

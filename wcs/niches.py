@@ -24,8 +24,8 @@ NICHES = {
             "automation for everyday tasks",
         ],
         "arc": (
-            "- Follow this arc (one or two scenes per beat):\n"
-            "  1. HOOK (scene 1): max 12 words, states the surprising result or promise-free claim immediately.\n"
+            "- Follow this arc, merging beats so the whole video has 5-7 scenes (one scene per beat at most):\n"
+            "  1. HOOK (scene 1): max 10 words, states the surprising result or promise-free claim immediately.\n"
             "  2. SETUP: the everyday problem the viewer has (slow work, no time, no skills).\n"
             "  3. THE METHOD: step by step, what to do with a type of AI tool (say \"an AI chatbot\", \"an AI image\n"
             "     tool\" - name a well-known tool only if you are certain what it does).\n"
@@ -56,8 +56,8 @@ NICHES = {
             "how banks and payment gateways connect", "how a fintech app really makes money",
         ],
         "arc": (
-            "- Follow this arc (one or two scenes per beat):\n"
-            "  1. HOOK (scene 1): max 12 words, a surprising fact about everyday payments.\n"
+            "- Follow this arc, merging beats so the whole video has 5-7 scenes (one scene per beat at most):\n"
+            "  1. HOOK (scene 1): max 10 words, a surprising fact about everyday payments.\n"
             "  2. SETUP: the moment the viewer recognises (paying at a shop, online checkout, sending money).\n"
             "  3. HOW IT WORKS: who is involved and what happens, step by step (customer, merchant, bank, card network).\n"
             "  4. THE NUMBERS: a simple example with round figures (a fee, a delay, a split of the payment).\n"
@@ -88,8 +88,8 @@ NICHES = {
             "ocean and weather extremes", "how things work",
         ],
         "arc": (
-            "- Follow this arc (one or two scenes per beat):\n"
-            "  1. HOOK (scene 1): max 12 words, the \"what if\" or the unbelievable fact, stated immediately.\n"
+            "- Follow this arc, merging beats so the whole video has 5-7 scenes (one scene per beat at most):\n"
+            "  1. HOOK (scene 1): max 10 words, the \"what if\" or the unbelievable fact, stated immediately.\n"
             "  2. SETUP: the normal situation or fact everyone assumes.\n"
             "  3. CHAIN: three escalating steps - what would happen first, next, then after that.\n"
             "  4. THE BIG NUMBER: one real measurement or comparison that makes it feel huge.\n"
@@ -117,8 +117,8 @@ NICHES = {
             "morning and evening routines", "stress and mindset basics", "communication skills",
         ],
         "arc": (
-            "- Follow this arc (one or two scenes per beat):\n"
-            "  1. HOOK (scene 1): max 12 words, a surprising claim about the mind or habits.\n"
+            "- Follow this arc, merging beats so the whole video has 5-7 scenes (one scene per beat at most):\n"
+            "  1. HOOK (scene 1): max 10 words, a surprising claim about the mind or habits.\n"
             "  2. SETUP: the everyday behaviour the viewer recognises in themselves.\n"
             "  3. WHY IT HAPPENS: the mechanism, step by step, in plain words.\n"
             "  4. THE EVIDENCE: one well-known finding or simple example (no invented studies).\n"
@@ -146,8 +146,8 @@ NICHES = {
             "batteries and charging", "how AI chatbots work", "cameras and screens",
         ],
         "arc": (
-            "- Follow this arc (one or two scenes per beat):\n"
-            "  1. HOOK (scene 1): max 12 words, a surprising fact about a gadget or service.\n"
+            "- Follow this arc, merging beats so the whole video has 5-7 scenes (one scene per beat at most):\n"
+            "  1. HOOK (scene 1): max 10 words, a surprising fact about a gadget or service.\n"
             "  2. SETUP: the thing the viewer uses every day.\n"
             "  3. HOW IT WORKS: step by step, one simple analogy.\n"
             "  4. THE NUMBERS: a real, round measurement (speed, distance, size, time).\n"

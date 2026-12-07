@@ -26,15 +26,17 @@ def build_chunks(words, max_words=3, hold=0.6):
 
 
 class Captions:
-    def __init__(self, timeline, emphasis=(), size=66, y=CAPTION_Y):
-        self.chunks = build_chunks(timeline.words)
+    def __init__(self, timeline, emphasis=(), size=66, y=CAPTION_Y, max_words=3):
+        self.chunks = build_chunks(timeline.words, max_words=max_words)
         self.emphasis = {e.lower() for e in emphasis}
         self.size = size
         self.y = y
 
     def draw(self, c, T):
         th = c.theme
-        for start, end, ch in self.chunks:
+        for k, (start, end, ch) in enumerate(self.chunks):
+            if k == 0 and T < start:
+                start = 0.0  # the first words are on screen from the very first frame
             if not (start <= T < end):
                 continue
             pop = back_out(prog(T, start, start + 0.12))

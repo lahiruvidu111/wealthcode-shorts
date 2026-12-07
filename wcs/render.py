@@ -17,6 +17,9 @@ FADE_IN = 0.15
 PUNCH = 0.045      # scene-start punch-in (zoom out from 104.5% to 100%) - pairs with the whoosh
 DRIFT = 0.018      # slow camera drift (zoom in by 1.8% across a scene) - keeps the frame alive
 LOOP = 0.25        # last 0.25 s cross-fades into the first frame so replays feel seamless
+HOOK_PUNCH = 0.10  # scene 1 opens with a zoom-out from 110% -> 100% over 0.7 s: the very first frame moves
+PREROLL = 0.45     # scene 1 is drawn this far into its animations, so the very first frame is already complete
+                   # (a frame that pops in from empty is what viewers swipe past)
 KB_ZOOM = 0.10     # illustrated style: Ken Burns zoom across a scene (100% -> 110%)
 KB_PAN = 0.035     # ... plus a slow sideways pan (fraction of the width), alternating direction
 TITLE_Y = 150      # illustrated style: top of the big title block
@@ -27,7 +30,8 @@ class Composer:
         self.spec = spec
         self.tl = timeline
         self.theme = THEMES[spec.theme]
-        self.captions = Captions(timeline, spec.emphasis, size=88 if spec.style == "illustrated" else 66)
+        self.captions = Captions(timeline, spec.emphasis, size=88 if spec.style == "illustrated" else 80,
+                                 max_words=2 if spec.style != "illustrated" else 3)
         self.ctxs = [Ctx(spec, i, timeline) for i in range(len(spec.scenes))]
 
     def scene_at(self, T):
@@ -49,16 +53,17 @@ class Composer:
                 self._progress(c, T)
             return c, idx, rel
         background(c)
+        r = rel + PREROLL if idx == 0 else rel  # scene 1: start mid-animation, never from an empty frame
         if sc.brand:
             brand(c, ctx)
-        top = header(c, rel, sc.tag, sc.headline) if (sc.tag or sc.headline) else 300
+        top = header(c, r, sc.tag, sc.headline) if (sc.tag or sc.headline) else 300
         c.owner = f"scene:{sc.type}"
-        REGISTRY[sc.type](c, rel, ctx, top)
+        REGISTRY[sc.type](c, r, ctx, top)
         c.owner = "scene"
-        draw_character(c, rel, ctx, sc.character)
-        draw_overlays(c, rel, ctx, sc.overlays)
+        draw_character(c, r, ctx, sc.character)
+        draw_overlays(c, r, ctx, sc.overlays)
         if idx == 0:
-            self._hook_banner(c, rel)
+            self._hook_title(c, rel)
         self.captions.draw(c, T)
         if not self.spec.meta.get("no_progress"):
             self._progress(c, T)
@@ -160,20 +165,26 @@ class Composer:
         c.text(W / 2, y, text.upper(), size, ink)
         c.owner = "scene"
 
-    def _hook_banner(self, c, rel):
-        """Scroll-stopper text at the top of the first scene, visible from the very first frame."""
+    def _hook_title(self, c, rel):
+        """Scene 1: the hook in big words at the top, complete from the first frame (works like a thumbnail)."""
         txt = (self.spec.meta.get("hook_text") or "").strip().upper()
         if not txt:
             return
         th = self.theme
         c.owner = "hook"
-        size = c.fit_size(txt, 50, 860)
-        w = c.text_width(txt, size) + 70
-        pulse = 1 + 0.03 * max(0.0, 1 - rel / 0.4)
-        h = 84 * pulse
-        c.rect(W / 2 - w * pulse / 2, 122, w * pulse, h, th.accent, r=22)
-        ink = (255, 255, 255) if sum(th.accent) / 3 < 140 else (16, 18, 28)
-        c.text(W / 2, 122 + h / 2, txt, size * pulse, ink)
+        size = 104
+        lines = c.wrap(txt, size, 940)
+        while len(lines) > 2 and size > 64:
+            size -= 6
+            lines = c.wrap(txt, size, 940)
+        size *= 1 + 0.04 * max(0.0, 1 - rel / 0.5)  # a small settle as the punch-in lands
+        y = 150 + size * 0.6
+        dark = sum(th.bg) / 3 < 128
+        for i, ln in enumerate(lines[:2]):
+            col = th.accent if i == len(lines[:2]) - 1 and len(lines) > 1 else (th.text if not dark else (255, 255, 255))
+            c.text(W / 2, y, ln, c.fit_size(ln, size, 980), col, stroke=8,
+                   stroke_fill=(255, 255, 255) if not dark else (8, 10, 18))
+            y += size * 1.08
         c.owner = "scene"
 
     def _progress(self, c, T):
@@ -193,6 +204,9 @@ class Composer:
             if idx > 0:
                 p = max(0.0, 1 - rel / 0.28)
                 z += PUNCH * p * p
+            else:
+                p = max(0.0, 1 - rel / 0.7)
+                z += HOOK_PUNCH * p * p
             if z > 1.0005:
                 cw, ch = W / z, H / z
                 x0, y0 = (W - cw) / 2, (H - ch) / 2
