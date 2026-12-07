@@ -389,3 +389,53 @@ def test_first_frame_is_complete_and_moving():
     from PIL import ImageChops
     assert ImageChops.difference(f0, f1).getbbox() is not None
     assert {"hook", "caption"} <= owners  # hook title and first caption are on screen at 0.0 s
+
+
+def test_emoji_style_checks_and_pictures(tmp_path):
+    from wcs import images
+    if not images.emoji_available():
+        pytest.skip("no emoji renderer on this machine")
+    assert images.is_emoji("💳") and images.is_emoji("🏦")
+    assert not images.is_emoji("A") and not images.is_emoji("") and not images.is_emoji("card")
+    d = good_draft()
+    d["title_text"] = "WHY $9.99 TRICKS YOUR BRAIN"
+    for s, e in zip(d["scenes"], ["🧠", "👀", "⚖️", "🛒", "💡", "💬"]):
+        s["emoji"] = e
+    raw = writer.to_spec(d, {"theme": "paper", "category": "money myths", "hook": "h", "style": "emoji"}, "e1")
+    raw["style"] = "emoji"
+    assert raw["theme"] == "navy_gold"
+    assert writer.check(raw, [], layout=False) == []
+    bad = copy.deepcopy(raw)
+    bad["scenes"][1]["emoji"] = "🧠"  # same as the scene before
+    bad["scenes"][2]["emoji"] = "scales"
+    issues = writer.check(bad, [], layout=False)
+    assert any("same emoji" in i for i in issues) and any("exactly one standard emoji" in i for i in issues)
+    assert images.generate_all(raw, str(tmp_path)) == 6
+    pic = images.emoji_picture("💳", 3)
+    assert pic.size == images.EMOJI_SIZE and len(set(pic.resize((40, 70)).getdata())) > 50
+
+
+def test_hybrid_style_checks_and_render():
+    from wcs import images, render, spec as specmod, timing
+    if not images.emoji_available():
+        pytest.skip("no emoji renderer on this machine")
+    d = good_draft()
+    for s, e in zip(d["scenes"], ["🧠", "👀", "⚖️", "🛒", "💡", "💬"]):
+        s["emoji"] = e
+        s.pop("character", None)
+    raw = writer.to_spec(d, {"theme": "paper", "category": "money myths", "hook": "h", "style": "hybrid"}, "h1")
+    raw["style"] = "hybrid"
+    assert raw["theme"] == "navy_gold"
+    assert writer.check(raw, [], layout=False) == []
+    bad = copy.deepcopy(raw)
+    bad["scenes"][2]["type"] = "talk"
+    bad["scenes"][3]["emoji"] = ""
+    issues = writer.check(bad, [], layout=False)
+    assert any("no talk scenes" in i for i in issues) and any("exactly one standard emoji" in i for i in issues)
+    sp = specmod.load(raw)
+    comp = render.Composer(sp, timing.estimate(sp))
+    a, b = comp.tl.windows[3]
+    f = comp.frame((a + b) / 2)
+    # the backdrop is bright colour, not the flat navy theme, and the emoji sits below the drawn content
+    assert len(set(f.resize((54, 96)).getdata())) > 200
+    assert comp._content_bottom(3) < 1470
