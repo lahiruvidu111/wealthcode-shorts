@@ -30,7 +30,7 @@ def good_draft(title="The Coffee Math Nobody Does", topic="daily coffee cost"):
                        "Your brain reads the first digit and files $9.99 under nine dollars, so small tags add up over "
                        "weekly shopping. Say the real number out loud before you buy. Which price trick fooled you last? "
                        "#pricepsychology #savingmoney #personalfinance #reels Not financial advice.")
-    d.update(title=title, topic=topic, emphasis=["nine"], hook_text="NOT NINE DOLLARS",
+    d.update(title=title, topic=topic, emphasis=["nine"], hook_text="ONE CENT, HUGE TRICK",
              scenes=sc)
     return d
 
@@ -366,6 +366,10 @@ def test_hook_rules_short_visual_first_scene():
     head_first = copy.deepcopy(raw)
     head_first["scenes"][0]["headline"] = "Look at this"
     assert any("remove headline" in i for i in writer.check(head_first, [], layout=False))
+    echo = copy.deepcopy(raw)
+    echo["meta"]["hook_text"] = "NINE NINETY-NINE DOLLARS"
+    echo["scenes"][0]["say"] = "Nine ninety-nine dollars is not nine dollars."
+    assert any("repeats the spoken hook" in i for i in writer.check(echo, [], layout=False))
     long = copy.deepcopy(raw)
     long["scenes"][2]["say"] += " " + " ".join(["really"] * 40)
     assert any("must be 65-90" in i for i in writer.check(long, [], layout=False))
