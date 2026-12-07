@@ -104,7 +104,7 @@ def test_daily_writes_part_two_and_records_it(tmp_path, monkeypatch):
         return base(method, url, headers, data, timeout)
 
     other = good_draft(title="A Totally Different Money Lesson", topic="something else")
-    other["scenes"][4], other["scenes"][5] = other["scenes"][5], other["scenes"][4]  # not the same sequence
+    other["scenes"][1], other["scenes"][2] = other["scenes"][2], other["scenes"][1]  # not the same sequence
     gem = FakeGem([good_draft(title="The Coffee Math Nobody Does (Part 2)"), APPROVE, other, APPROVE])
     logs = []
     res = daily.run(fetch_trends=False, gem=gem, env=ENV, now=DNOW, _req=req,

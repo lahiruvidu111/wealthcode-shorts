@@ -13,21 +13,11 @@ D07 = json.load(open(os.path.join(ROOT, "specs", "d07_price_99.json"), encoding=
 
 
 def good_draft(title="The Coffee Math Nobody Does", topic="daily coffee cost"):
-    """A full-length (8 scenes, ~120 words) draft built from the Day 7 scenes."""
+    """A draft at today's length (6 scenes, ~78 words, 25-35 s) built from the Day 7 scenes."""
     d = {k: copy.deepcopy(D07["meta"][k]) for k in ("description", "tags", "fb_caption")}
     if "#shorts" not in title.lower():  # titles end with #shorts + a topic hashtag
         title = f"{title} #money #shorts"
     sc = copy.deepcopy(D07["scenes"])
-    sc[1]["say"] += " Your eyes see the nine first, and your brain files the price under nine dollars."
-    extra_story = {"type": "story_text",
-                   "say": "Stores know this. That is why almost every shelf tag ends in ninety-nine, not a round number.",
-                   "params": {"lines": [{"text": "Stores know this.", "size": 80},
-                                        {"text": "So tags end in .99", "tone": "accent", "size": 80, "at": "@shelf"}]}}
-    talk = {"type": "talk",
-            "say": "Over a year of weekly shopping, those tiny illusions can quietly cost you hundreds of extra dollars.",
-            "params": {"mood": "unsure", "mood_after": "shock", "mood_at": "@hundreds",
-                       "bubble": "Hundreds a year?!", "bubble_at": "@hundreds"}}
-    sc[4]["say"] += " Before you buy, say the real number out loud."
     d["description"] = ("Why do prices end in .99 and how much does it quietly cost US shoppers every year? "
                         "This Short shows the nine-dollar illusion, the simple math behind it, and one habit that keeps "
                         "your grocery budget honest. Small pricing tricks add up to hundreds of dollars over a year, "
@@ -41,7 +31,7 @@ def good_draft(title="The Coffee Math Nobody Does", topic="daily coffee cost"):
                        "weekly shopping. Say the real number out loud before you buy. Which price trick fooled you last? "
                        "#pricepsychology #savingmoney #personalfinance #reels Not financial advice.")
     d.update(title=title, topic=topic, emphasis=["nine"], hook_text="NOT NINE DOLLARS",
-             scenes=[sc[0], sc[1], sc[2], extra_story, sc[3], talk, sc[4], sc[5]])
+             scenes=sc)
     return d
 
 
@@ -364,3 +354,34 @@ def test_gemini_quota_429_skips_model_without_waiting():
 
     g = gemini.Gemini("K", ["a", "b"], _post=post, sleep=sleeps.append, log=lambda m: None)
     assert g.ask("x") == "ok" and seen == ["a", "b"] and sleeps == []
+
+
+def test_hook_rules_short_visual_first_scene():
+    d = good_draft()
+    raw = writer.to_spec(d, {"theme": "paper", "category": "money myths", "hook": "h"}, "x")
+    assert writer.check(raw, [], layout=False) == []
+    talk_first = copy.deepcopy(raw)
+    talk_first["scenes"][0] = {"type": "talk", "say": talk_first["scenes"][0]["say"], "params": {"mood": "shock"}}
+    assert any("scene 1 must show the hook" in i for i in writer.check(talk_first, [], layout=False))
+    head_first = copy.deepcopy(raw)
+    head_first["scenes"][0]["headline"] = "Look at this"
+    assert any("remove headline" in i for i in writer.check(head_first, [], layout=False))
+    long = copy.deepcopy(raw)
+    long["scenes"][2]["say"] += " " + " ".join(["really"] * 40)
+    assert any("must be 65-90" in i for i in writer.check(long, [], layout=False))
+
+
+def test_first_frame_is_complete_and_moving():
+    from wcs import render, spec as specmod, timing
+    raw = copy.deepcopy(D07)
+    raw["meta"]["hook_text"] = "NOT NINE DOLLARS"
+    sp = specmod.load(raw)
+    comp = render.Composer(sp, timing.estimate(sp))
+    c, idx, _ = comp.canvas_at(0.0)
+    owners = {b[-1] for b in c.text_boxes}
+    f0, f1 = comp.frame(0.0), comp.frame(0.4)
+    assert idx == 0 and f0.getbbox() is not None
+    # the opening punch-in means frame 0 and frame 0.4 differ even before the first cue
+    from PIL import ImageChops
+    assert ImageChops.difference(f0, f1).getbbox() is not None
+    assert {"hook", "caption"} <= owners  # hook title and first caption are on screen at 0.0 s

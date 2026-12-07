@@ -84,7 +84,7 @@ def test_daily_posts_to_facebook_and_failure_does_not_undo_youtube(tmp_path, mon
 
     env = dict(ENV, FB_PAGE_ID=" 123 ", FB_PAGE_TOKEN="TOK\n")
     second = good_draft("Another Title", "rent vs buy")
-    second["scenes"][4], second["scenes"][5] = second["scenes"][5], second["scenes"][4]  # new scene order
+    second["scenes"][1], second["scenes"][2] = second["scenes"][2], second["scenes"][1]  # new scene order
     gem = FakeGem([good_draft(), APPROVE, second, APPROVE])
     up = {"video_id": "Y", "url": "u", "publish_at": "2026-11-24T00:00:00Z"}
     yt = fake_youtube(None)

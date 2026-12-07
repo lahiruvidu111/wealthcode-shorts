@@ -104,7 +104,7 @@ def test_daily_sends_tiktok_drafts_and_saves_new_token(tmp_path, monkeypatch):
         return str(d)
 
     other = good_draft(title="A Totally Different Money Lesson", topic="something else")
-    other["scenes"][4], other["scenes"][5] = other["scenes"][5], other["scenes"][4]
+    other["scenes"][1], other["scenes"][2] = other["scenes"][2], other["scenes"][1]
     res = daily.run(fetch_trends=False, gem=FakeGem([good_draft(), APPROVE, other, APPROVE]), env=env, now=NOW,
                     _req=fake_youtube(None), render=render,
                     upload=lambda outdir, env, unscheduled: {"video_id": "V" + outdir[-4:], "url": "u",
