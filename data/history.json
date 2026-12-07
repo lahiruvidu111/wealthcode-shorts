@@ -705,7 +705,8 @@
   "publish_at": "2026-12-07T00:00:00Z",
   "fb_video_id": "1168292602282692",
   "tt_publish_id": null,
-  "playlist_id": "PLcNZHTADIRsc"
+  "playlist_id": "PLcNZHTADIRsc",
+  "comment_id": "UgwhglgjBJwNwSDjoRZ4AaABAg"
  },
  {
   "id": "auto_20261207_2230",
@@ -731,7 +732,8 @@
   "publish_at": "2026-12-07T17:00:00Z",
   "fb_video_id": "2235185233874805",
   "tt_publish_id": null,
-  "playlist_id": "PLYCaBVvUhMGI"
+  "playlist_id": "PLYCaBVvUhMGI",
+  "comment_id": "Ugwtl20hANPYG3uqavt4AaABAg"
  },
  {
   "id": "auto_20261208_0530",
@@ -758,5 +760,29 @@
   "fb_video_id": "1171875501904442",
   "tt_publish_id": null,
   "playlist_id": "PLKvJgcMyI2nU"
+ },
+ {
+  "id": "auto_20261209_0530",
+  "date": "2026-12-09",
+  "slot": "05:30",
+  "title": "ATM Balance Inquiry Fee Myth Busted 🏦 #bankfees #shorts",
+  "topic": "ATM balance inquiry fee trap",
+  "theme": "alert",
+  "category": "bank fees and how banks make money",
+  "trend": "",
+  "hook": "a myth stated, then busted",
+  "scene_types": [
+   "big_number",
+   "versus",
+   "statement",
+   "tile_grid",
+   "checklist",
+   "cta"
+  ],
+  "video_id": "XXImTYzYxek",
+  "publish_at": "2026-12-09T00:00:00Z",
+  "fb_video_id": "996340923197245",
+  "tt_publish_id": null,
+  "playlist_id": "PLFLs5l-i0kks"
  }
 ]

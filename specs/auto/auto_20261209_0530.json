@@ -1,0 +1,196 @@
+{
+ "id": "auto_20261209_0530",
+ "theme": "navy_gold",
+ "style": "hybrid",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "free",
+  "myth",
+  "four",
+  "dollars",
+  "double",
+  "app"
+ ],
+ "publish": {
+  "date": "2026-12-09",
+  "time": "05:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "ATM Balance Inquiry Fee Myth Busted 🏦 #bankfees #shorts",
+  "description": "Checking your account balance at an ATM seems free if you do not withdraw cash, but out-of-network balance inquiries can trigger double bank fees at many locations. Learn how these small charges add up and how to avoid them using mobile apps.\n\nHave you ever seen a balance fee on your bank statement? Comment below 👇\n\n#shorts #money #personalfinance #bankfees #banking #financialliteracy #wealthcode",
+  "tags": [
+   "atm balance inquiry fee",
+   "out of network atm fees",
+   "hidden bank fees",
+   "how banks make money",
+   "atm balance check cost",
+   "banking tricks",
+   "personal finance",
+   "money tips",
+   "usa"
+  ],
+  "fb_caption": "ATM balance inquiry fee myth exposed: checking your balance at a non-network ATM isn't free. 🏦 Here is how many banks charge dual fees just to view your screen balance. Have you ever been hit with this fee? Comment below 👇\n\nNot financial advice.\n\n#bankfees #moneytips #personalfinance #reels",
+  "topic": "ATM balance inquiry fee trap",
+  "category": "bank fees and how banks make money",
+  "hook": "a myth stated, then busted",
+  "hook_text": "$4 JUST TO LOOK",
+  "title_text": "",
+  "trend": ""
+ },
+ "scenes": [
+  {
+   "type": "big_number",
+   "emoji": "🏦",
+   "say": "Checking your ATM balance is free. That myth can cost four dollars.",
+   "params": {
+    "value": 4,
+    "from": 0,
+    "prefix": "$",
+    "decimals": 2,
+    "count_at": "@four",
+    "count_dur": 0.5,
+    "size": 200,
+    "y": 760,
+    "label_top": "Balance Check Fee",
+    "label_bottom": "Myth: $0.00",
+    "label_bottom_at": "@myth",
+    "tone": "bad"
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "MYTH BUSTED",
+     "tone": "bad",
+     "at": "@myth",
+     "x": 540,
+     "y": 1050
+    }
+   ]
+  },
+  {
+   "type": "versus",
+   "emoji": "💳",
+   "say": "At many non-network ATMs, double fees can trigger for balance checks.",
+   "headline": "Double Fee System",
+   "params": {
+    "left": {
+     "label": "Your Bank",
+     "value": "$2.50",
+     "sub": "Inquiry fee",
+     "tone": "bad"
+    },
+    "right": {
+     "label": "ATM Owner",
+     "value": "$1.50",
+     "sub": "Operator fee",
+     "tone": "bad"
+    },
+    "left_at": "@many",
+    "right_at": "@ATMs",
+    "highlight": "right",
+    "highlight_at": "@trigger",
+    "verdict": {
+     "text": "Dual Charge",
+     "tone": "bad",
+     "at": "@double"
+    }
+   }
+  },
+  {
+   "type": "statement",
+   "emoji": "🧾",
+   "say": "Some banks charge two fifty, while the ATM operator adds another dollar fifty.",
+   "headline": "ATM Receipt Breakdown",
+   "params": {
+    "title": "Account Activity",
+    "rows": [
+     {
+      "name": "Out-Bank Fee",
+      "amount": "$2.50"
+     },
+     {
+      "name": "ATM Operator",
+      "amount": "$1.50"
+     },
+     {
+      "name": "Cash Dispensed",
+      "amount": "$0.00"
+     }
+    ],
+    "highlight": 0,
+    "highlight_at": "@two",
+    "total": {
+     "label": "Total Fee",
+     "amount": "$4.00",
+     "at": "@fifty#2",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "tile_grid",
+   "emoji": "📆",
+   "say": "Do that twice a month, and you waste ninety-six dollars a year.",
+   "headline": "Yearly Loss",
+   "params": {
+    "count": 12,
+    "cols": 4,
+    "label_fmt": "M{i}",
+    "tile_text": "$8",
+    "tone": "bad",
+    "fill_at": "@twice",
+    "per_tile": 8,
+    "counter": {
+     "label": "Total Drained",
+     "prefix": "$",
+     "tone": "bad"
+    },
+    "total": {
+     "text": "$96 Lost / Year",
+     "at": "@ninety-six"
+    }
+   }
+  },
+  {
+   "type": "checklist",
+   "emoji": "📱",
+   "say": "The fix: open your banking app on your phone before stepping up.",
+   "headline": "The 0-Dollar Fix",
+   "params": {
+    "items": [
+     {
+      "text": "Use bank mobile app",
+      "at": "@open"
+     },
+     {
+      "text": "Check balance on phone",
+      "at": "@phone"
+     },
+     {
+      "text": "Save $4 per check",
+      "at": "@stepping"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "cta",
+   "emoji": "💬",
+   "say": "Have you ever been charged to check your own balance? Comment below.",
+   "params": {
+    "line1": "Ever paid for a",
+    "line2": "balance check?",
+    "sub": "Comment below",
+    "sub_at": "@Comment"
+   }
+  }
+ ]
+}
