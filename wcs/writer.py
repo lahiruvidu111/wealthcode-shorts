@@ -198,12 +198,14 @@ SCRIPT RULES
 - 65-90 words total, 5-7 scenes, about 25-35 seconds spoken. One story, one idea, no filler: short Shorts that
   are watched to the end beat long ones that are swiped away.
 {K["arc"]}- Each scene's narration should be 8-16 words.
-- Scene 1 must SHOW the hook from the very first frame: type big_number, versus, story_text or flow (never talk
-  or cta), with its key number or comparison visible at once (cue it at 0 or at the first word). No tag or
+- Scene 1 must SHOW the hook from the very first frame: type big_number, versus or flow (never story_text,
+  talk or cta), with its key number or comparison visible at once (cue it at 0 or at the first word). No tag or
   headline on scene 1 - the picture and the spoken words are the hook.
 - Keep the screen moving: in every scene give at least one element an *_at cue or an overlay, so something
   new appears every 2-4 seconds (a stamp, a number, a ticked item, a highlighted card).
-- hook_text: 2-5 punchy words (max 28 characters) that sum up the hook, e.g. "THIS FEE IS A TRAP"; no emoji.
+- hook_text: 2-5 punchy words (max 28 characters) drawn big at the top of scene 1. It must ADD to the spoken hook
+  (the stakes or the number), never repeat its words: if scene 1 says "Overdraft protection costs more than you
+  think", hook_text is "$35 PER SWIPE", not "OVERDRAFT PROTECTION". No emoji.
 - Plain spoken English, short sentences. Numbers must be correct; show simple maths so a viewer can check it.
 {K["safety"]}- Last scene is type "cta" with a question that invites comments.
 - Use varied scene types; no two consecutive scenes of the same type.
@@ -373,8 +375,12 @@ def check(raw_spec, history, layout=True):
         issues.append(f"{len(sp.scenes)} scenes; use 5-7 following the arc")
     if len(_words(sp.scenes[0].say)) > 12:
         issues.append("scene 1 hook is too long; max 10 words")
-    if raw_spec.get("style") != "illustrated" and sp.scenes[0].type in ("talk", "cta"):
-        issues.append("scene 1 must show the hook visually: use big_number, versus, story_text or flow, not talk")
+    if raw_spec.get("style") != "illustrated" and sp.scenes[0].type not in ("big_number", "versus", "flow"):
+        issues.append("scene 1 must show the hook visually: use big_number, versus or flow")
+    hook_words = {norm(w) for w in (m.get("hook_text") or "").split() if len(norm(w)) > 3}
+    first_words = {norm(w) for w in sp.scenes[0].say.split()}
+    if raw_spec.get("style") != "illustrated" and hook_words and len(hook_words & first_words) >= 2:
+        issues.append("hook_text repeats the spoken hook; make it add the stakes or the number instead")
     if raw_spec.get("style") != "illustrated" and (raw_spec["scenes"][0].get("headline") or raw_spec["scenes"][0].get("tag")):
         issues.append("scene 1: remove headline and tag - the hook title is drawn at the top of scene 1")
     if sp.scenes[0].type == "cta":
