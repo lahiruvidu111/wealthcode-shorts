@@ -89,7 +89,7 @@ def main(argv=None):
     pd.add_argument("--days-ahead", type=int, default=1)
     pd.add_argument("--mode", choices=["scheduled", "test"], default="scheduled",
                     help="test = one private video with no publish date, nothing recorded")
-    pd.add_argument("--style", choices=["classic", "illustrated"], default=os.environ.get("STYLE") or "classic",
+    pd.add_argument("--style", choices=["classic", "hybrid", "illustrated", "emoji"], default=os.environ.get("STYLE") or "classic",
                     help="classic = drawn infographics; illustrated = an AI picture per scene + big title")
     pd.add_argument("--model", default=os.environ.get("GEMINI_MODEL", ""),
                     help="Gemini model id(s), comma separated (default gemini-3.8-flash, then 3.6-flash, then 3.5-flash-lite)")

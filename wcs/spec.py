@@ -36,6 +36,7 @@ class Scene:
     character: dict | None = None
     brand: bool = True
     image: str | None = None  # illustrated style: path of this scene's picture
+    emoji: str | None = None  # emoji / hybrid styles: the scene's picture as one emoji
 
 
 @dataclass
@@ -48,7 +49,7 @@ class Spec:
     publish: dict = field(default_factory=dict)
     emphasis: list = field(default_factory=list)
     tail: float = 0.6  # seconds of hold after the last word
-    style: str = "classic"  # "classic" (drawn infographics) or "illustrated" (a picture per scene)
+    style: str = "classic"  # classic (drawn), hybrid (drawn + bright colour + emoji), illustrated, emoji
 
     @property
     def full_script(self) -> str:
@@ -87,7 +88,7 @@ def load(path_or_dict) -> Spec:
             raise SpecError(f"scene {i}: 'say' (narration) is required")
         scenes.append(Scene(type=t, say=say, params=s.get("params", {}), headline=s.get("headline"),
                             tag=s.get("tag"), overlays=s.get("overlays", []), character=s.get("character"),
-                            brand=s.get("brand", i > 0), image=s.get("image")))
+                            brand=s.get("brand", i > 0), image=s.get("image"), emoji=s.get("emoji")))
     if not scenes:
         raise SpecError("spec has no scenes")
     return Spec(id=raw["id"], theme=theme, scenes=scenes, meta=raw.get("meta", {}), voice=raw.get("voice", {}),

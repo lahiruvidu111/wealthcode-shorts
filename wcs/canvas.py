@@ -130,6 +130,7 @@ class Canvas:
         self.im = Image.new("RGB", (W * SS, H * SS), theme.bg)
         self.d = ImageDraw.Draw(self.im)
         self.text_boxes = []  # (x0, y0, x1, y1, text, owner)
+        self.low_y = 0.0  # lowest point of any scene shape drawn so far (hybrid style places its emoji below it)
         self.owner = "scene"
         self._fonts = {}
 
@@ -144,9 +145,15 @@ class Canvas:
         return self._fonts[key]
 
     # primitives ---------------------------------------------------------
+    def _mark(self, y1):
+        if self.owner.startswith("scene:") or self.owner == "header":
+            self.low_y = max(self.low_y, y1)
+
     def rect(self, x, y, w, h, fill, r=0, outline=None, width=0):
         if w <= 0 or h <= 0:
             return
+        if w < W * 0.98:  # full-width bands are backgrounds, not content
+            self._mark(y + h)
         box = [x * SS, y * SS, (x + w) * SS, (y + h) * SS]
         r = min(r, w / 2, h / 2)
         if r > 0:
@@ -157,10 +164,12 @@ class Canvas:
     def circle(self, cx, cy, r, fill, outline=None, width=0):
         if r <= 0:
             return
+        self._mark(cy + r)
         self.d.ellipse([(cx - r) * SS, (cy - r) * SS, (cx + r) * SS, (cy + r) * SS], fill=fill,
                        outline=outline, width=int(width * SS))
 
     def ellipse(self, cx, cy, rx, ry, fill):
+        self._mark(cy + ry)
         self.d.ellipse([(cx - rx) * SS, (cy - ry) * SS, (cx + rx) * SS, (cy + ry) * SS], fill=fill)
 
     def line(self, pts, fill, width, cap=True):
@@ -172,6 +181,7 @@ class Canvas:
                 self.circle(x, y, width / 2, fill)
 
     def poly(self, pts, fill):
+        self._mark(max(y for _, y in pts))
         self.d.polygon([(x * SS, y * SS) for x, y in pts], fill=fill)
 
     def arc(self, cx, cy, r, a0, a1, fill, width):

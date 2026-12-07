@@ -30,8 +30,9 @@ class Composer:
         self.spec = spec
         self.tl = timeline
         self.theme = THEMES[spec.theme]
-        self.captions = Captions(timeline, spec.emphasis, size=88 if spec.style == "illustrated" else 80,
-                                 max_words=2 if spec.style != "illustrated" else 3)
+        pictured = spec.style in ("illustrated", "emoji")
+        self.captions = Captions(timeline, spec.emphasis, size=88 if pictured else 80,
+                                 max_words=3 if spec.style == "illustrated" else 2)
         self.ctxs = [Ctx(spec, i, timeline) for i in range(len(spec.scenes))]
 
     def scene_at(self, T):
@@ -46,13 +47,16 @@ class Composer:
         ctx = self.ctxs[idx]
         rel = T - self.tl.windows[idx][0]
         c = Canvas(self.theme)
-        if self.spec.style == "illustrated":
+        if self.spec.style in ("illustrated", "emoji"):
             self._illustrated(c, T, idx, rel)
             self.captions.draw(c, T)
             if not self.spec.meta.get("no_progress"):
                 self._progress(c, T)
             return c, idx, rel
-        background(c)
+        if self.spec.style == "hybrid":
+            c.im.paste(self._backdrop(idx), (0, 0))  # bright per-scene colour instead of the flat theme
+        else:
+            background(c)
         r = rel + PREROLL if idx == 0 else rel  # scene 1: start mid-animation, never from an empty frame
         if sc.brand:
             brand(c, ctx)
@@ -60,7 +64,10 @@ class Composer:
         c.owner = f"scene:{sc.type}"
         REGISTRY[sc.type](c, r, ctx, top)
         c.owner = "scene"
-        draw_character(c, r, ctx, sc.character)
+        if self.spec.style == "hybrid":
+            self._emoji_hero(c, r, idx)  # a big emoji instead of the stick figure
+        else:
+            draw_character(c, r, ctx, sc.character)
         draw_overlays(c, r, ctx, sc.overlays)
         if idx == 0:
             self._hook_title(c, rel)
@@ -165,6 +172,68 @@ class Composer:
         c.text(W / 2, y, text.upper(), size, ink)
         c.owner = "scene"
 
+    # ------------------------------------------------------------ hybrid style (drawn scenes + emoji)
+    def _backdrop(self, idx):
+        cache = self.__dict__.setdefault("_backdrops", {})
+        if idx not in cache:
+            from . import images
+            import zlib
+            seed = zlib.crc32(str(self.spec.id).encode()) % 10_000 + idx
+            cache[idx] = images.backdrop(seed, (W * SS, H * SS), glow_y=0.6).convert("RGB")
+        return cache[idx]
+
+    def _content_bottom(self, idx):
+        """Lowest point of the scene's drawn content once everything has appeared (so the emoji keeps one
+        size and place for the whole scene). Measured once on a throwaway canvas."""
+        cache = self.__dict__.setdefault("_bottoms", {})
+        if idx not in cache:
+            sc = self.spec.scenes[idx]
+            a, b = self.tl.windows[idx]
+            end = (b - a) + (PREROLL if idx == 0 else 0)
+            t = Canvas(self.theme)
+            top = header(t, end, sc.tag, sc.headline) if (sc.tag or sc.headline) else 300
+            t.owner = f"scene:{sc.type}"
+            REGISTRY[sc.type](t, end, self.ctxs[idx], top)
+            used = [bx[3] for bx in t.text_boxes] + [t.low_y]
+            cache[idx] = max(used) if max(used) > 0 else 650
+        return cache[idx]
+
+    def _emoji_hero(self, c, rel, idx):
+        """The scene's emoji, as big as the free space below the drawn content allows, popping in and floating."""
+        sc = self.spec.scenes[idx]
+        ch = (getattr(sc, "emoji", None) or "").strip()
+        if not ch or sc.type == "talk":
+            return
+        top = self._content_bottom(idx) + 50
+        bottom = 1470  # captions start below this
+        space = bottom - top
+        if space < 200:
+            return
+        size = min(560, space)
+        cache = self.__dict__.setdefault("_glyphs", {})
+        key = (ch, int(size))
+        if key not in cache:
+            from . import images
+            try:
+                g = images.emoji_glyph(ch, int(size * SS))
+            except Exception:  # noqa: BLE001 - no emoji renderer: the drawn scene still works on its own
+                g = None
+            cache[key] = g
+        g = cache[key]
+        if g is None:
+            return
+        from .canvas import back_out, prog
+        import math
+        pop = back_out(prog(rel, 0.05, 0.45))
+        if pop <= 0.01:
+            return
+        k = 0.6 + 0.4 * pop
+        bob = math.sin(rel * 2.2) * 10 * SS
+        gi = g if abs(k - 1) < 0.01 else g.resize((max(1, int(g.width * k)), max(1, int(g.height * k))),
+                                                   Image.BILINEAR)
+        cx, cy = W * SS / 2, (top + bottom) / 2 * SS
+        c.im.paste(gi, (int(cx - gi.width / 2), int(cy - gi.height / 2 + bob)), gi)
+
     def _hook_title(self, c, rel):
         """Scene 1: the hook in big words at the top, complete from the first frame (works like a thumbnail)."""
         txt = (self.spec.meta.get("hook_text") or "").strip().upper()
@@ -197,7 +266,7 @@ class Composer:
     def frame(self, T, idx=None, motion=True):
         c, idx, rel = self.canvas_at(T, idx)
         im = c.output()
-        if motion and self.spec.style != "illustrated":  # illustrated scenes move inside the picture
+        if motion and self.spec.style not in ("illustrated", "emoji"):  # pictured scenes move inside the picture
             a, b = self.tl.windows[idx]
             k = max(0.0, min(1.0, rel / max(b - a, 0.01)))
             z = 1 + DRIFT * k

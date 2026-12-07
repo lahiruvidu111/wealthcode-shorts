@@ -85,6 +85,32 @@ params can be {} and overlays/character are not needed (the scene type still has
 """
 ILLUSTRATED_KEYS = " Also title_text, and image_prompt in every scene."
 
+EMOJI_GUIDE = """
+VISUAL STYLE FOR THIS VIDEO: EMOJI POP. Every scene is a full-screen bright colour background with ONE huge emoji
+as the picture, the narration as big captions, one big title at the top for the whole video and a pill with the
+scene's key fact. Scene graphics are NOT drawn, so params can be {} and overlays/character are not needed (the
+scene type still has to be a valid one).
+- emoji (EVERY scene): exactly ONE standard emoji that shows the scene's idea at a glance, e.g. "💳" for a card,
+  "🏦" for a bank, "📈" for growth, "😱" for a shock, "🛒" for shopping, "⏳" for time. No two neighbouring scenes
+  with the same emoji. Scene 1 gets the most striking one. No flags, no skin-tone or joined sequences.
+- headline (most scenes, <= 22 chars): the key number or fact for that scene, e.g. "$1,248 A YEAR" - it must ADD
+  to what is said, not repeat the sentence.
+- title_text: the big on-screen title for the whole video, 3-7 words, max 40 characters, curiosity, no emoji,
+  e.g. "WHY YOUR BUDGET KEEPS FAILING". It is also what people see in the Shorts grid.
+"""
+EMOJI_KEYS = " Also title_text, and emoji in every scene."
+
+HYBRID_GUIDE = """
+VISUAL STYLE FOR THIS VIDEO: HYBRID. The scenes are drawn exactly as described above (numbers, cards, charts,
+checklists) on a bright colour background, and a big 3D emoji fills the empty space below the drawing.
+- emoji (EVERY scene): exactly ONE standard emoji that shows the scene's idea at a glance, e.g. "💳" card,
+  "🏦" bank, "📈" growth, "😱" shock, "🛒" shopping, "⏳" time, "💡" fix. No two neighbouring scenes with the same
+  emoji. No flags, skin tones or joined sequences.
+- Do NOT use the talk scene type and do NOT add character blocks - the emoji replaces the cartoon character.
+- Keep each drawing compact (it sits in the top half) so the emoji has room below it.
+"""
+HYBRID_KEYS = " Also emoji in every scene."
+
 
 class WriterError(RuntimeError):
     pass
@@ -211,7 +237,7 @@ SCRIPT RULES
 - Use varied scene types; no two consecutive scenes of the same type.
 
 {SCENE_GUIDE}
-{ILLUSTRATED_GUIDE if p.get("style") == "illustrated" else ""}OUTPUT: only a JSON object (no markdown) with keys:
+{ILLUSTRATED_GUIDE if p.get("style") == "illustrated" else EMOJI_GUIDE if p.get("style") == "emoji" else HYBRID_GUIDE if p.get("style") == "hybrid" else ""}OUTPUT: only a JSON object (no markdown) with keys:
 topic (short), category (copy exactly one of: {" | ".join(K["cats"])}),
 trend (the current topic you used, or ""), hook_text,
 title (<= 65 chars INCLUDING hashtags; SEARCH-FIRST: start with the plain phrase a person would type into YouTube for this topic, e.g.
@@ -226,7 +252,7 @@ fb_caption (Facebook Reel caption, 250-600 chars, search-first: the first 120 ch
 must hold the main keyword phrase people search on Facebook plus the hook, e.g. "{K["ex_fb"]}"; then 2-3 plain sentences with the key numbers and related
 terms, one specific comment question (invites a real answer), then 3-5 hashtags: the main keyword hashtag, 2-3 topic
 hashtags, #reels; no #shorts; at most 1 emoji at the start{K["end_line"]}), emphasis (3-6 key words from the narration),
-scenes (list of {{type, say, headline?, tag?, params, overlays?, character?}}).{ILLUSTRATED_KEYS if p.get("style") == "illustrated" else ""}
+scenes (list of {{type, say, headline?, tag?, params, overlays?, character?}}).{ILLUSTRATED_KEYS if p.get("style") == "illustrated" else EMOJI_KEYS if p.get("style") == "emoji" else HYBRID_KEYS if p.get("style") == "hybrid" else ""}
 
 EXAMPLE of the JSON format only (an older video; yours must be SHORTER - 65-90 words, 5-7 scenes - and follow
 the arc above; do not copy its topic):
@@ -342,7 +368,7 @@ def to_spec(draft, p, spec_id, publish=None, voice=None):
     cat = draft.get("category") if draft.get("category") in cats else p["category"]
     return {
         "id": spec_id,
-        "theme": p["theme"],
+        "theme": "navy_gold" if p.get("style") in ("emoji", "hybrid") else p["theme"],  # gold reads on every bright background
         "style": p.get("style", "classic"),
         "voice": voice or {"google": {"name": "en-US-Chirp3-HD-Charon", "gap": 0.25}},
         "tail": 1.6,  # hold the closing question on screen after the last word
@@ -375,19 +401,32 @@ def check(raw_spec, history, layout=True):
         issues.append(f"{len(sp.scenes)} scenes; use 5-7 following the arc")
     if len(_words(sp.scenes[0].say)) > 12:
         issues.append("scene 1 hook is too long; max 10 words")
-    if raw_spec.get("style") != "illustrated" and sp.scenes[0].type not in ("big_number", "versus", "flow"):
+    drawn = raw_spec.get("style", "classic") in ("classic", "hybrid")  # drawn infographics (not a picture per scene)
+    from . import images
+    if raw_spec.get("style") == "hybrid" and images.emoji_available():  # no emoji renderer -> drawn scenes only
+        prev = None
+        for i, s in enumerate(raw_spec["scenes"]):
+            e = (s.get("emoji") or "").strip()
+            if not images.is_emoji(e):
+                issues.append(f"scene {i + 1}: emoji must be exactly one standard emoji (got {e!r})")
+            elif e == prev:
+                issues.append(f"scene {i + 1}: same emoji as the scene before; pick a different one")
+            prev = e
+            if s.get("type") == "talk" or s.get("character"):
+                issues.append(f"scene {i + 1}: no talk scenes or characters in this style - the emoji replaces them")
+    if drawn and sp.scenes[0].type not in ("big_number", "versus", "flow"):
         issues.append("scene 1 must show the hook visually: use big_number, versus or flow")
     hook_words = {norm(w) for w in (m.get("hook_text") or "").split() if len(norm(w)) > 3}
     first_words = {norm(w) for w in sp.scenes[0].say.split()}
-    if raw_spec.get("style") != "illustrated" and hook_words and len(hook_words & first_words) >= 2:
+    if drawn and hook_words and len(hook_words & first_words) >= 2:
         issues.append("hook_text repeats the spoken hook; make it add the stakes or the number instead")
-    if raw_spec.get("style") != "illustrated" and (raw_spec["scenes"][0].get("headline") or raw_spec["scenes"][0].get("tag")):
+    if drawn and (raw_spec["scenes"][0].get("headline") or raw_spec["scenes"][0].get("tag")):
         issues.append("scene 1: remove headline and tag - the hook title is drawn at the top of scene 1")
     if sp.scenes[0].type == "cta":
         issues.append("scene 1 cannot be a cta")
     if sp.scenes[-1].type != "cta":
         issues.append("the last scene must be type cta")
-    illustrated = raw_spec.get("style") == "illustrated"
+    illustrated = raw_spec.get("style") in ("illustrated", "emoji")  # a picture per scene
     for i in range(1, len(sp.scenes)):
         if not illustrated and sp.scenes[i].type == sp.scenes[i - 1].type:
             issues.append(f"scenes {i} and {i + 1} are both {sp.scenes[i].type}; vary the scene types")
@@ -395,7 +434,18 @@ def check(raw_spec, history, layout=True):
         tt = (m.get("title_text") or "").strip()
         if not tt or len(tt) > 44 or len(tt.split()) > 8:
             issues.append("add title_text: 3-7 words, max 40 characters (the big on-screen title)")
+        prev = None
         for i, s in enumerate(raw_spec["scenes"]):
+            if s.get("headline") and len(s["headline"]) > 26 and raw_spec.get("style") == "emoji":
+                issues.append(f"scene {i + 1}: headline '{s['headline']}' is too long; max 22 characters")
+            if raw_spec.get("style") == "emoji":
+                e = (s.get("emoji") or "").strip()
+                if not images.is_emoji(e):
+                    issues.append(f"scene {i + 1}: emoji must be exactly one standard emoji (got {e!r})")
+                elif e == prev:
+                    issues.append(f"scene {i + 1}: same emoji as the scene before; pick a different one")
+                prev = e
+                continue
             ip = (s.get("image_prompt") or "").split()
             if not 4 <= len(ip) <= 30:
                 issues.append(f"scene {i + 1}: add image_prompt (8-20 words, one simple picture)")
