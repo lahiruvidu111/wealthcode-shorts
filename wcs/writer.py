@@ -109,7 +109,42 @@ checklists) on a bright colour background, and a big 3D emoji fills the empty sp
 - Do NOT use the talk scene type and do NOT add character blocks - the emoji replaces the cartoon character.
 - Keep each drawing compact (it sits in the top half) so the emoji has room below it.
 """
-HYBRID_KEYS = " Also emoji in every scene."
+HYBRID_KEYS = " EVERY scene object must also have an \"emoji\" key with one emoji, e.g. {\"type\": \"big_number\", \"emoji\": \"💳\", ...}."
+
+# Fallback pictures when the model leaves out or garbles a scene's emoji: first keyword found in the narration wins.
+EMOJI_KEYWORDS = [
+    ("bank", "🏦"), ("card", "💳"), ("credit", "💳"), ("debt", "⛓️"), ("loan", "🧾"), ("interest", "📈"),
+    ("invest", "📈"), ("stock", "📈"), ("grow", "🌱"), ("compound", "🌱"), ("save", "🐷"), ("saving", "🐷"),
+    ("emergency", "🛟"), ("insurance", "🛡️"), ("tax", "🧾"), ("fee", "💸"), ("cost", "💸"), ("price", "🏷️"),
+    ("inflation", "🎈"), ("shop", "🛒"), ("grocer", "🛒"), ("store", "🏬"), ("subscription", "🔁"),
+    ("phone", "📱"), ("car", "🚗"), ("house", "🏠"), ("home", "🏠"), ("rent", "🏠"), ("food", "🍔"),
+    ("coffee", "☕"), ("gas", "⛽"), ("time", "⏳"), ("year", "📅"), ("month", "📅"), ("scam", "🚨"),
+    ("brain", "🧠"), ("habit", "🔁"), ("fix", "💡"), ("rule", "💡"), ("budget", "📊"), ("income", "💼"),
+    ("job", "💼"), ("rich", "💎"), ("broke", "🪫"), ("trap", "🪤"), ("secret", "🤫"), ("comment", "💬"),
+    ("?", "🤔"),
+]
+
+
+def fill_emoji(raw_spec):
+    """Give every scene a drawable emoji (hybrid/emoji styles): keep the model's if valid, else pick one from
+    the narration; never the same as the scene before. Returns how many were filled in."""
+    from . import images
+    if raw_spec.get("style") not in ("hybrid", "emoji") or not images.emoji_available():
+        return 0
+    n, prev = 0, None
+    pool = ["💰", "📈", "💡", "🤔", "🔥", "⭐"]
+    for s in raw_spec.get("scenes") or []:
+        e = (s.get("emoji") or "").strip()
+        if images.is_emoji(e) and e != prev:
+            prev = e
+            continue
+        say = (s.get("say") or "").lower()
+        pick = next((em for k, em in EMOJI_KEYWORDS if k in say and images.is_emoji(em) and em != prev), None)
+        pick = pick or next(em for em in pool if em != prev and images.is_emoji(em))
+        s["emoji"] = pick
+        prev = pick
+        n += 1
+    return n
 
 
 class WriterError(RuntimeError):
@@ -584,6 +619,9 @@ def write(gem, history, spec_id, publish=None, attempts=4, rng=None, slot_index=
             continue
         raw = to_spec(draft, p, spec_id, publish)
         fix_cues(raw, log)
+        filled = fill_emoji(raw)
+        if filled:
+            log(f"filled in {filled} scene emoji")
         issues = check(raw, check_history)
         if not issues and p.get("sequel") and f"part {p['sequel']['part']}" not in raw["meta"]["title"].lower():
             issues = [f"the title must contain 'Part {p['sequel']['part']}'"]
