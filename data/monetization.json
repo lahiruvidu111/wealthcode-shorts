@@ -40,5 +40,19 @@
    "shorts_per_day": 8.3,
    "hours_per_day": 0.0
   }
+ },
+ {
+  "date": "2026-12-07",
+  "values": {
+   "subs": 54,
+   "shorts_90d": 399,
+   "hours_365d": 0.5,
+   "fb_followers": 15
+  },
+  "pace": {
+   "subs_per_day": 0.0,
+   "shorts_per_day": 13.8,
+   "hours_per_day": 0.0
+  }
  }
 ]
