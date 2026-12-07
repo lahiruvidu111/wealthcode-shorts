@@ -109,5 +109,26 @@
   ],
   "fb_video_id": "1463380075309558",
   "publish_at": "2026-12-06T14:30:00Z"
+ },
+ {
+  "id": "what-if_20261209",
+  "date": "2026-12-09",
+  "slot": "20:00",
+  "title": "What If You Stopped Swallowing All Day? 👅 #humanbody #shorts",
+  "topic": "what happens if you stop swallowing",
+  "theme": "alert",
+  "category": "what if the human body changed",
+  "hook": "a 'what happens if...' scenario with a big number",
+  "scene_types": [
+   "big_number",
+   "story_text",
+   "checklist",
+   "versus",
+   "story_text",
+   "statement",
+   "cta"
+  ],
+  "fb_video_id": "1687642966320363",
+  "publish_at": "2026-12-09T14:30:00Z"
  }
 ]

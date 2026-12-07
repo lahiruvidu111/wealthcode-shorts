@@ -110,5 +110,26 @@
   ],
   "fb_video_id": "1147371104677761",
   "publish_at": "2026-12-06T11:30:00Z"
+ },
+ {
+  "id": "ai-money_20261209",
+  "date": "2026-12-09",
+  "slot": "17:00",
+  "title": "AI Video Captions for Beginners: Auto Subtitles Fast 🎬 #ai #shorts",
+  "topic": "AI transcription and video captions",
+  "theme": "alert",
+  "category": "AI content creation for beginners",
+  "hook": "a side-by-side comparison (choice A vs choice B)",
+  "scene_types": [
+   "versus",
+   "story_text",
+   "checklist",
+   "bar_chart",
+   "statement",
+   "talk",
+   "cta"
+  ],
+  "fb_video_id": "1565329498739063",
+  "publish_at": "2026-12-09T11:30:00Z"
  }
 ]

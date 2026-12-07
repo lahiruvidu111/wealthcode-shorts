@@ -108,5 +108,25 @@
   ],
   "fb_video_id": "2357583735038460",
   "publish_at": "2026-12-07T16:00:00Z"
+ },
+ {
+  "id": "mind_20261209",
+  "date": "2026-12-09",
+  "slot": "21:30",
+  "title": "why you procrastinate even when you care #focus #shorts",
+  "topic": "procrastination and the 2-minute rule",
+  "theme": "mint",
+  "category": "focus and procrastination",
+  "hook": "a 'what happens if...' scenario with a big number",
+  "scene_types": [
+   "big_number",
+   "story_text",
+   "versus",
+   "checklist",
+   "story_text",
+   "cta"
+  ],
+  "fb_video_id": "1843714813628189",
+  "publish_at": "2026-12-09T16:00:00Z"
  }
 ]
