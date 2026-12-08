@@ -18,6 +18,7 @@ PUNCH = 0.045      # scene-start punch-in (zoom out from 104.5% to 100%) - pairs
 DRIFT = 0.018      # slow camera drift (zoom in by 1.8% across a scene) - keeps the frame alive
 LOOP = 0.25        # last 0.25 s cross-fades into the first frame so replays feel seamless
 HOOK_PUNCH = 0.10  # scene 1 opens with a zoom-out from 110% -> 100% over 0.7 s: the very first frame moves
+HOOK_BOTTOM = 440  # the scene-1 hook title (two lines from y=150) ends above this
 PREROLL = 0.45     # scene 1 is drawn this far into its animations, so the very first frame is already complete
                    # (a frame that pops in from empty is what viewers swipe past)
 KB_ZOOM = 0.10     # illustrated style: Ken Burns zoom across a scene (100% -> 110%)
@@ -61,6 +62,8 @@ class Composer:
         if sc.brand:
             brand(c, ctx)
         top = header(c, r, sc.tag, sc.headline) if (sc.tag or sc.headline) else 300
+        if idx == 0 and (self.spec.meta.get("hook_text") or "").strip():
+            top = max(top, HOOK_BOTTOM)  # scene 1's drawing starts below the big hook title
         c.owner = f"scene:{sc.type}"
         REGISTRY[sc.type](c, r, ctx, top)
         c.owner = "scene"
@@ -192,6 +195,8 @@ class Composer:
             end = (b - a) + (PREROLL if idx == 0 else 0)
             t = Canvas(self.theme)
             top = header(t, end, sc.tag, sc.headline) if (sc.tag or sc.headline) else 300
+            if idx == 0 and (self.spec.meta.get("hook_text") or "").strip():
+                top = max(top, HOOK_BOTTOM)
             t.owner = f"scene:{sc.type}"
             REGISTRY[sc.type](t, end, self.ctxs[idx], top)
             used = [bx[3] for bx in t.text_boxes] + [t.low_y]
