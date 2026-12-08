@@ -109,5 +109,25 @@
   ],
   "fb_video_id": "1870796314120681",
   "publish_at": "2026-12-06T13:00:00Z"
+ },
+ {
+  "id": "fintech_20261210",
+  "date": "2026-12-10",
+  "slot": "18:30",
+  "title": "paying in local currency abroad: the $70 trap #travel #shorts",
+  "topic": "paying in local currency abroad dynamic currency conversion",
+  "theme": "dusk",
+  "category": "cross-border payments and exchange rates",
+  "hook": "a 'what happens if...' scenario with a big number",
+  "scene_types": [
+   "big_number",
+   "story_text",
+   "flow",
+   "versus",
+   "checklist",
+   "cta"
+  ],
+  "fb_video_id": "1980434726644751",
+  "publish_at": "2026-12-10T13:00:00Z"
  }
 ]

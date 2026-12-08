@@ -130,5 +130,25 @@
   ],
   "fb_video_id": "1687642966320363",
   "publish_at": "2026-12-09T14:30:00Z"
+ },
+ {
+  "id": "what-if_20261210",
+  "date": "2026-12-10",
+  "slot": "20:00",
+  "title": "what if Earth stopped spinning for 1 second 🌍 #science #shorts",
+  "topic": "what if Earth stopped spinning for 1 second",
+  "theme": "dusk",
+  "category": "what if the Earth changed",
+  "hook": "two people, the same money, two different choices - and a big gap at the end",
+  "scene_types": [
+   "versus",
+   "story_text",
+   "checklist",
+   "big_number",
+   "talk",
+   "cta"
+  ],
+  "fb_video_id": "4545746802307956",
+  "publish_at": "2026-12-10T14:30:00Z"
  }
 ]

@@ -131,5 +131,25 @@
   ],
   "fb_video_id": "1565329498739063",
   "publish_at": "2026-12-09T11:30:00Z"
+ },
+ {
+  "id": "ai-money_20261210",
+  "date": "2026-12-10",
+  "slot": "17:00",
+  "title": "AI for Small Business: Fix Bad Reviews Fast 💬 #smallbiz #shorts",
+  "topic": "AI review replies for local shops",
+  "theme": "mint",
+  "category": "AI for small business owners",
+  "hook": "a quick story about one person and one decision",
+  "scene_types": [
+   "big_number",
+   "versus",
+   "checklist",
+   "versus",
+   "story_text",
+   "cta"
+  ],
+  "fb_video_id": "1592901962582845",
+  "publish_at": "2026-12-10T11:30:00Z"
  }
 ]
