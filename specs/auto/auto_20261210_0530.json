@@ -1,0 +1,187 @@
+{
+ "id": "auto_20261210_0530",
+ "theme": "navy_gold",
+ "style": "hybrid",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "four",
+  "thousand",
+  "zero",
+  "assign",
+  "job",
+  "six"
+ ],
+ "publish": {
+  "date": "2026-12-10",
+  "time": "05:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "Zero Based Budgeting vs Traditional 💰 #budgeting #shorts",
+  "description": "Learn how zero-based budgeting compares to traditional saving systems for young adults looking to control their money. Two people make $4,000 a month, but assigning every single dollar a job prevents impulse leaks and builds wealth twice as fast. Discover how giving your income specific roles stops lifestyle inflation and puts every dollar to work automatically.\n\nWhich budgeting method do you use to manage your paycheck?\n\n#budgeting #zerobasedbudgeting #personalfinance #money #savings #wealthcode #shorts",
+  "tags": [
+   "zero based budgeting",
+   "zero based budget explained",
+   "how to budget money",
+   "50 30 20 budget rule",
+   "best budgeting system",
+   "assign every dollar a job",
+   "personal finance for young adults",
+   "budgeting methods",
+   "wealth code"
+  ],
+  "fb_caption": "Zero based budgeting vs traditional saving: two people earn $4,000, but one finishes with way more cash. 💰 Here is how giving every dollar a job prevents phantom spending.\n\nWhich budgeting method do you use? Comment below 👇\n\nNot financial advice.\n\n#budgeting #personalfinance #money #reels",
+  "topic": "zero based budgeting vs 50/30/20 rule",
+  "category": "budgeting systems",
+  "hook": "two people, the same money, two different choices - and a big gap at the end",
+  "hook_text": "$500 MONTHLY GAP",
+  "title_text": "",
+  "trend": ""
+ },
+ "scenes": [
+  {
+   "type": "versus",
+   "emoji": "⚖️",
+   "say": "Two people earn four thousand dollars, but end with different savings.",
+   "params": {
+    "left": {
+     "label": "Traditional",
+     "value": "$4,000",
+     "sub": "Spend & save rest",
+     "tone": "neutral"
+    },
+    "right": {
+     "label": "Zero-Based",
+     "value": "$4,000",
+     "sub": "Assign every $1",
+     "tone": "good"
+    },
+    "left_at": "@earn",
+    "right_at": "@thousand",
+    "highlight": "right",
+    "highlight_at": "@different"
+   }
+  },
+  {
+   "type": "statement",
+   "emoji": "💸",
+   "say": "Ben pays bills and hopes to save what is leftover at month end.",
+   "headline": "Ben: Traditional Method",
+   "params": {
+    "title": "Ben's Paycheck",
+    "rows": [
+     {
+      "name": "Fixed Bills",
+      "amount": "$2,200"
+     },
+     {
+      "name": "Random Spend",
+      "amount": "$1,600"
+     },
+     {
+      "name": "Leftover Cash",
+      "amount": "$200"
+     }
+    ],
+    "highlight": 2,
+    "highlight_at": "@leftover",
+    "total": {
+     "label": "Saved",
+     "amount": "$200",
+     "at": "@end",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "checklist",
+   "emoji": "📝",
+   "say": "Maya uses zero-based budgeting, assigning every single dollar a job before spending.",
+   "headline": "Maya: Zero-Based",
+   "params": {
+    "items": [
+     {
+      "text": "Bills: $2,200",
+      "at": "@budgeting"
+     },
+     {
+      "text": "Investments: $800",
+      "at": "@every"
+     },
+     {
+      "text": "Fun money: $1,000",
+      "at": "@spending"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "bar_chart",
+   "emoji": "📊",
+   "say": "Over one year, Maya saves nine thousand six hundred, while Ben only saves twenty-four hundred.",
+   "headline": "1-Year Savings Gap",
+   "params": {
+    "title": "Total Saved (Year 1)",
+    "bars": [
+     {
+      "label": "Ben",
+      "value": 2400
+     },
+     {
+      "label": "Maya",
+      "value": 9600
+     }
+    ],
+    "highlight": 1,
+    "prefix": "$",
+    "show_values": true,
+    "grow_at": "@saves",
+    "note": "$7,200 difference"
+   }
+  },
+  {
+   "type": "flow",
+   "emoji": "🎯",
+   "say": "The fix: balance income minus expenses to exactly zero on payday.",
+   "headline": "Give Dollars A Job",
+   "params": {
+    "from": {
+     "label": "Paycheck",
+     "icon": "bank"
+    },
+    "to": {
+     "label": "Categories",
+     "icon": "wallet"
+    },
+    "coins": 4,
+    "start_at": "@balance",
+    "end_at": "@zero",
+    "counter": {
+     "from": 4000,
+     "to": 0,
+     "prefix": "$",
+     "label": "Unassigned",
+     "tone": "good"
+    }
+   }
+  },
+  {
+   "type": "cta",
+   "emoji": "💬",
+   "say": "Does your money have a job before you spend it? Comment below.",
+   "params": {
+    "line1": "Does your money",
+    "line2": "have a job?",
+    "sub": "Comment below",
+    "sub_at": "@comment"
+   }
+  }
+ ]
+}
