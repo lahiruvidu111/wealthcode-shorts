@@ -1,0 +1,193 @@
+{
+ "id": "auto_20261211_0530",
+ "theme": "navy_gold",
+ "style": "hybrid",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "five",
+  "thousand",
+  "raise",
+  "higher",
+  "tax",
+  "inflation"
+ ],
+ "publish": {
+  "date": "2026-12-11",
+  "time": "05:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "Bracket Creep: Why Your Pay Raise Feels Fake #inflation #shorts",
+  "description": "Bracket creep can quietly drain your hard-earned pay bump. In many states where tax thresholds don't adjust for inflation, a $5,000 raise on a $50,000 salary can push dollars into higher tax rates while rising living costs devour the rest. Discover how nominal wage increases lose purchasing power to unadjusted tax rates and inflation. Did your latest pay raise cover your real expenses? Comment below!\n\n#shorts #money #personalfinance #inflation #taxes #wealth #financetips",
+  "tags": [
+   "bracket creep",
+   "tax bracket inflation",
+   "state tax bracket creep",
+   "why raises feel smaller",
+   "inflation tax drag",
+   "nominal vs real wage",
+   "purchasing power loss",
+   "personal finance",
+   "money tips",
+   "usa"
+  ],
+  "fb_caption": "Bracket creep: why a pay raise can still leave your wallet empty. 📉 On a $50,000 salary, a $5,000 bump can push earnings into higher state tax brackets while inflation takes the rest. Did your last raise actually beat your bills? Comment below! Not financial advice. #bracketcreep #taxes #inflation #reels",
+  "topic": "bracket creep and unindexed state tax inflation",
+  "category": "inflation and prices",
+  "hook": "a 'what happens if...' scenario with a big number",
+  "hook_text": "$5,000 RAISE TRAP",
+  "title_text": "",
+  "trend": ""
+ },
+ "scenes": [
+  {
+   "type": "big_number",
+   "emoji": "💸",
+   "say": "What happens if you get a five thousand dollar raise today?",
+   "params": {
+    "value": 5000,
+    "from": 0,
+    "prefix": "+$",
+    "decimals": 0,
+    "count_at": "@five",
+    "count_dur": 0.8,
+    "size": 190,
+    "y": 620,
+    "label_bottom": "Pre-tax pay raise",
+    "label_bottom_at": "@raise"
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "REAL VALUE?",
+     "tone": "accent",
+     "at": "@today",
+     "x": 540,
+     "y": 880
+    }
+   ]
+  },
+  {
+   "type": "versus",
+   "emoji": "📊",
+   "headline": "Bracket Creep",
+   "say": "In unindexed tax brackets, a nominal raise pushes earnings into higher marginal rates.",
+   "params": {
+    "left": {
+     "label": "Base Tax",
+     "value": "Lower",
+     "sub": "Prior rate",
+     "tone": "good"
+    },
+    "right": {
+     "label": "Top Slice",
+     "value": "Higher",
+     "sub": "New tax rate",
+     "tone": "bad"
+    },
+    "left_at": "@nominal",
+    "right_at": "@higher",
+    "highlight": "right",
+    "highlight_at": "@marginal"
+   }
+  },
+  {
+   "type": "statement",
+   "emoji": "🧾",
+   "say": "On a fifty thousand dollar income, higher taxes and inflation consume most gains.",
+   "params": {
+    "title": "$50k Base + $5k Bump",
+    "rows": [
+     {
+      "name": "Higher tax slice",
+      "amount": "-$1,100"
+     },
+     {
+      "name": "5% inflation cost",
+      "amount": "-$2,500"
+     },
+     {
+      "name": "Net real gain",
+      "amount": "+$1,400"
+     }
+    ],
+    "highlight": 0,
+    "highlight_at": "@higher",
+    "total": {
+     "label": "Real gain",
+     "amount": "+$1,400",
+     "at": "@most",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "bar_chart",
+   "emoji": "📉",
+   "say": "Over three years, your paycheck increases, but your real purchasing power can drop.",
+   "params": {
+    "title": "Real Buying Power",
+    "bars": [
+     {
+      "label": "Year 1",
+      "value": 100
+     },
+     {
+      "label": "Year 2",
+      "value": 96
+     },
+     {
+      "label": "Year 3",
+      "value": 91
+     }
+    ],
+    "highlight": 2,
+    "suffix": "%",
+    "show_values": true,
+    "grow_at": "@paycheck",
+    "threshold": {
+     "value": 100,
+     "label": "Baseline",
+     "at": "@three"
+    },
+    "note": "Adjusted for inflation & tax drag"
+   }
+  },
+  {
+   "type": "checklist",
+   "emoji": "🛡️",
+   "headline": "The Buffer",
+   "say": "Many workers offset this tax drag by utilizing pretax accounts to lower taxable wages.",
+   "params": {
+    "items": [
+     {
+      "text": "Pretax retirement plans",
+      "at": "@pretax"
+     },
+     {
+      "text": "Reduces taxable wage",
+      "at": "@lower"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "cta",
+   "emoji": "💬",
+   "say": "Did your latest raise actually beat your rising bills? Comment below.",
+   "params": {
+    "line1": "Did your raise",
+    "line2": "beat inflation?",
+    "sub": "Comment below",
+    "sub_at": "@comment"
+   }
+  }
+ ]
+}

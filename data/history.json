@@ -810,5 +810,29 @@
   "fb_video_id": "981615374775694",
   "tt_publish_id": null,
   "playlist_id": "PLC8kLuvFzgG0"
+ },
+ {
+  "id": "auto_20261211_0530",
+  "date": "2026-12-11",
+  "slot": "05:30",
+  "title": "Bracket Creep: Why Your Pay Raise Feels Fake #inflation #shorts",
+  "topic": "bracket creep and unindexed state tax inflation",
+  "theme": "mint",
+  "category": "inflation and prices",
+  "trend": "",
+  "hook": "a 'what happens if...' scenario with a big number",
+  "scene_types": [
+   "big_number",
+   "versus",
+   "statement",
+   "bar_chart",
+   "checklist",
+   "cta"
+  ],
+  "video_id": "GPudtCMAKPc",
+  "publish_at": "2026-12-11T00:00:00Z",
+  "fb_video_id": "1761810474911189",
+  "tt_publish_id": null,
+  "playlist_id": "PLGzHXfsMHRQ4"
  }
 ]
