@@ -75,7 +75,7 @@ INDICATORS = {
     "NY.GDP.MKTP.CD": ("size of the whole economy, GDP (current US dollars)", "money"),
     "NE.EXP.GNFS.ZS": ("exports (% of GDP)", "pct"),
     "BX.TRF.PWKR.DT.GD.ZS": ("money sent home by workers abroad (% of GDP)", "pct"),
-    "ST.INT.ARVL": ("international tourist arrivals per year", "count"),
+    "NE.IMP.GNFS.ZS": ("imports (% of GDP)", "pct"),
     "SL.TLF.CACT.FE.ZS": ("women in the workforce (% of women 15+)", "pct"),
     "SL.AGR.EMPL.ZS": ("jobs in farming (% of all jobs)", "pct"),
     "SL.SRV.EMPL.ZS": ("jobs in services (% of all jobs)", "pct"),
@@ -88,10 +88,11 @@ TOPICS = {
     "health and lifespan": ["SP.DYN.LE00.IN", "SH.XPD.CHEX.PC.CD", "SP.POP.65UP.TO.ZS", "SP.DYN.TFRT.IN"],
     "size and people": ["SP.POP.TOTL", "AG.SRF.TOTL.K2", "EN.POP.DNST", "SP.URB.TOTL.IN.ZS"],
     "tech and internet": ["IT.NET.USER.ZS", "IT.CEL.SETS.P2", "EG.ELC.ACCS.ZS", "NY.GDP.PCAP.CD"],
-    "economy and trade": ["NY.GDP.MKTP.CD", "NE.EXP.GNFS.ZS", "BX.TRF.PWKR.DT.GD.ZS", "ST.INT.ARVL"],
+    "economy and trade": ["NY.GDP.MKTP.CD", "NE.EXP.GNFS.ZS", "BX.TRF.PWKR.DT.GD.ZS", "NE.IMP.GNFS.ZS"],
     "work and jobs": ["SL.TLF.CACT.FE.ZS", "SL.AGR.EMPL.ZS", "SL.SRV.EMPL.ZS", "SL.UEM.TOTL.ZS"],
     "nature and energy": ["AG.LND.FRST.ZS", "EG.FEC.RNEW.ZS", "EN.POP.DNST", "AG.SRF.TOTL.K2"],
 }
+MAX_YEAR_GAP = 2       # never compare a 2023 value with a 2019 one
 MIN_FACTS = 2           # at least this many indicators with a value for BOTH countries
 RECENT_PAIRS = 40       # a pair is not repeated within this many videos
 RECENT_COUNTRY = 2      # a country sits out the next 2 videos after it appears
@@ -211,13 +212,20 @@ def refresh(indicators, api, cache, today, log=print):
     return changed
 
 
+def _close_years(a, b):
+    try:
+        return abs(int(a) - int(b)) <= MAX_YEAR_GAP
+    except (TypeError, ValueError):
+        return False
+
+
 def fetch(pair, topic, cache):
     """{"pair", "topic", "facts": [{"id", "label", "kind", "values": {iso3: (value, year)}}]} from the cache."""
     facts = []
     for ind in TOPICS[topic]:
         label, kind = INDICATORS[ind]
         got = cache.get(ind) or {}
-        if all(c in got for c in pair):
+        if all(c in got for c in pair) and _close_years(got[pair[0]][1], got[pair[1]][1]):
             facts.append({"id": ind, "label": label, "kind": kind,
                           "values": {c: (float(got[c][0]), str(got[c][1])) for c in pair}})
     if len(facts) < MIN_FACTS:
