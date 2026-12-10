@@ -100,7 +100,7 @@ def run(gem, key, mode="scheduled", tz="Asia/Colombo", days_ahead=1, env=None, n
             facts = None
             if ch["niche"] == "country_vs":
                 topic = next_topic(history, niche["categories"], rng)
-                facts = countries.gather(history, topic, _req, rng)
+                facts = countries.gather(history, topic, _req, rng, log=say)
                 say(f"{facts['pair'][0]} vs {facts['pair'][1]} on {topic}: {len(facts['facts'])} facts")
             raw, p = writer.write(gem, history, spec_id, publish, log=say, niche=niche,
                                   style=ch.get("style", "hybrid"), facts=facts)

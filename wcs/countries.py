@@ -7,14 +7,21 @@ states a figure the fact sheet does not support.
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
+import os
 import random
 import re
 import urllib.parse
 
-API = "https://api.worldbank.org/v2/country/{codes}/indicator/{indicator}?format=json&mrnev=1&per_page=50"
-API_RANGE = ("https://api.worldbank.org/v2/country/{codes}/indicator/{indicator}?format=json&date=2012:2030"
-             "&per_page=500")  # fallback: a year range, newest first
+API = ("https://api.worldbank.org/v2/country/{codes}/indicator/{indicator}?format=json&date={years}"
+       "&per_page=2000")
+YEARS = "2012:2030"
+UA = {"User-Agent": "Mozilla/5.0 (compatible; wealthcode-shorts/1.0; +https://github.com/lahiruvidu111/wealthcode-shorts)",
+      "Accept": "application/json"}
+TIMEOUT = 40           # seconds per request (the API can be slow, but must never hang a run)
+CACHE = os.path.join("data", "worldbank_cache.json")
+CACHE_DAYS = 30        # refresh an indicator after this many days; older values are still used if the API is down
 SOURCE = "World Bank Open Data"
 
 # iso3, iso2 (flag file), short name (<= 12 chars, fits a versus card), full name
@@ -103,7 +110,7 @@ def pair_key(a, b):
     return "-".join(sorted((a, b)))
 
 
-def pick_pair(history, rng=None):
+def pick_pair(history, rng=None, allowed=None):
     """Two countries for the next video: a rival pair half the time, otherwise a random contrast pair.
     Avoids recent pairs and the countries of the last couple of videos."""
     rng = rng or random.Random()
@@ -112,64 +119,126 @@ def pick_pair(history, rng=None):
     resting = {c for p in used[-RECENT_COUNTRY:] for c in p.split("-")}
 
     def ok(a, b):
+        if allowed is not None and not (a in allowed and b in allowed):
+            return False
         return a != b and pair_key(a, b) not in recent_pairs and a not in resting and b not in resting
 
     rivals = [p for p in RIVALS if ok(*p)]
     if rivals and rng.random() < 0.5:
         a, b = rng.choice(rivals)
     else:
-        codes = [c[0] for c in COUNTRIES]
+        codes = [c[0] for c in COUNTRIES if allowed is None or c[0] in allowed]
         options = [(a, b) for a in codes for b in codes if a < b and ok(a, b)]
         if not options:  # everything was used recently: fall back to any pair not used last time
             options = [(a, b) for a in codes for b in codes if a < b and pair_key(a, b) not in set(used[-1:])]
+        if not options:
+            raise FactsError("not enough countries with data")
         a, b = rng.choice(options)
     return (a, b) if rng.random() < 0.5 else (b, a)
 
 
-def _get(url, _req):
-    status, _, body = _req("GET", url)
-    if status != 200:
-        raise FactsError(f"World Bank API answered {status}")
-    data = json.loads(body if isinstance(body, str) else body.decode("utf-8"))
-    if not isinstance(data, list) or len(data) < 2 or not isinstance(data[1], list):
-        msg = data[0].get("message") if isinstance(data, list) and data and isinstance(data[0], dict) else data
-        raise FactsError(f"unexpected World Bank answer: {str(msg)[:200]}")
-    return data[1]
+class _Api:
+    """Calls the World Bank API with short timeouts; after 3 network failures in a row it stops trying for
+    the rest of the run (the saved copy is used instead)."""
+
+    def __init__(self, _req):
+        self._req, self.fails, self.down = _req, 0, False
+
+    def get(self, url, tries=2):
+        if self.down:
+            raise FactsError("World Bank API is unreachable this run")
+        err = None
+        for _ in range(tries):
+            try:
+                status, _, body = self._req("GET", url, UA, None, TIMEOUT)
+            except (OSError, ValueError) as e:  # timeouts, DNS, connection resets
+                err = FactsError(f"World Bank API did not answer: {type(e).__name__}: {e}")
+                self.fails += 1
+                if self.fails >= 3:
+                    self.down = True
+                    break
+                continue
+            self.fails = 0
+            if status != 200:
+                raise FactsError(f"World Bank API answered {status}")
+            try:
+                data = json.loads(body if isinstance(body, str) else body.decode("utf-8"))
+            except ValueError as e:
+                raise FactsError(f"World Bank API sent bad JSON: {e}") from e
+            if not isinstance(data, list) or len(data) < 2 or not isinstance(data[1], list):
+                msg = data[0].get("message") if isinstance(data, list) and data and isinstance(data[0], dict) else data
+                raise FactsError(f"unexpected World Bank answer: {str(msg)[:200]}")
+            return data[1]
+        raise err
 
 
-def fetch(pair, topic, _req):
-    """{"pair", "topic", "facts": [{"id", "label", "kind", "values": {iso3: (value, year)}}]} for the pair."""
-    codes = ";".join(pair)
+def load_cache(path=CACHE):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, ValueError):
+        return {}
+
+
+def save_cache(cache, path=CACHE):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(cache, f, indent=0, sort_keys=True)
+
+
+def refresh(indicators, api, cache, today, log=print):
+    """Fetch each indicator for ALL our countries in one request (newest value per country) unless the saved
+    copy is fresh. Returns True if the cache changed. API trouble only logs - the saved copy still works."""
+    codes = ";".join(c[0] for c in COUNTRIES)
+    changed = False
+    for ind in indicators:
+        got = (cache.get(ind) or {}).get("_fetched", "")
+        if got and (today - dt.date.fromisoformat(got)).days < CACHE_DAYS:
+            continue
+        try:
+            rows = api.get(API.format(codes=urllib.parse.quote(codes, safe=";"), indicator=ind, years=YEARS))
+        except FactsError as e:
+            log(f"World Bank {ind}: {e}" + (" - using the saved copy" if ind in cache else ""))
+            continue
+        vals = {}
+        for r in sorted(rows, key=lambda r: str(r.get("date") or ""), reverse=True):  # newest first
+            iso = r.get("countryiso3code") or ""
+            if iso in BY_ISO3 and r.get("value") is not None and iso not in vals:
+                vals[iso] = [float(r["value"]), str(r.get("date") or "")]
+        if vals:
+            cache[ind] = dict(vals, _fetched=today.isoformat())
+            changed = True
+    return changed
+
+
+def fetch(pair, topic, cache):
+    """{"pair", "topic", "facts": [{"id", "label", "kind", "values": {iso3: (value, year)}}]} from the cache."""
     facts = []
     for ind in TOPICS[topic]:
         label, kind = INDICATORS[ind]
-        vals = {}
-        for url in (API, API_RANGE):
-            try:
-                rows = _get(url.format(codes=urllib.parse.quote(codes, safe=";"), indicator=ind), _req)
-            except FactsError:
-                continue  # one missing series must not sink the video
-            for r in sorted(rows, key=lambda r: str(r.get("date") or ""), reverse=True):  # newest first
-                iso = r.get("countryiso3code") or ""
-                if iso in pair and r.get("value") is not None and iso not in vals:
-                    vals[iso] = (float(r["value"]), str(r.get("date") or ""))
-            if all(c in vals for c in pair):
-                break
-        if all(c in vals for c in pair):
-            facts.append({"id": ind, "label": label, "kind": kind, "values": vals})
+        got = cache.get(ind) or {}
+        if all(c in got for c in pair):
+            facts.append({"id": ind, "label": label, "kind": kind,
+                          "values": {c: (float(got[c][0]), str(got[c][1])) for c in pair}})
     if len(facts) < MIN_FACTS:
         raise FactsError(f"only {len(facts)} facts for {pair} on {topic}")
     return {"pair": list(pair), "topic": topic, "facts": facts}
 
 
-def gather(history, topic, _req, rng=None, tries=4):
-    """Pick a pair and fetch its facts, trying other pairs if the data is too thin."""
+def gather(history, topic, _req, rng=None, tries=6, cache_path=CACHE, today=None, log=print):
+    """Refresh the topic's numbers if needed, then pick a pair that has enough data."""
     rng = rng or random.Random()
+    today = today or dt.date.today()
+    cache = load_cache(cache_path) if cache_path else {}
+    if refresh(TOPICS[topic], _Api(_req), cache, today, log) and cache_path:
+        save_cache(cache, cache_path)
+    have = {c[0] for c in COUNTRIES
+            if sum(c[0] in (cache.get(ind) or {}) for ind in TOPICS[topic]) >= MIN_FACTS}
     err = None
     for _ in range(tries):
-        pair = pick_pair(history, rng)
+        pair = pick_pair(history, rng, allowed=have)
         try:
-            return fetch(pair, topic, _req)
+            return fetch(pair, topic, cache)
         except FactsError as e:
             err = e
             history = history + [{"pair": pair_key(*pair)}]  # don't pick it again this run
