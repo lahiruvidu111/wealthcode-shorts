@@ -438,9 +438,12 @@ def main(argv=None):
 def _signin_extra(key):
     """Sign in an extra channel: save ITS token (and channel ID) as <PREFIX>YT_* secrets, then set its
     description and keywords from data/channels.json. Refuses the main channel."""
-    from . import channels, ghadmin, youtube
+    from . import ghadmin, youtube  # light imports only: the sign-in job installs just PyNaCl
     env = os.environ
-    ch = channels.get_channel(key)
+    with open(os.path.join("data", "channels.json"), encoding="utf-8") as f:
+        ch = next((c for c in json.load(f) if c.get("key") == key), None)
+    if not ch:
+        sys.exit(f"no channel '{key}' in data/channels.json")
     pre = ch["env_prefix"]
     cid_, sec_ = ("".join(env[k].split()) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET"))
     tok = youtube.exchange_pasted(cid_, sec_, env.get("REDIRECT_URL", ""))
