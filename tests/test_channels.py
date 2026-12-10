@@ -1,0 +1,279 @@
+import copy
+import json
+
+import pytest
+
+from wcs import channels, countries, images, niches, writer
+from tests.test_writer_daily import FakeGem
+
+US, CA = "🇺🇸", "🇨🇦"
+
+FACTS = {"pair": ["USA", "CAN"], "topic": "health and lifespan", "facts": [
+    {"id": "SP.DYN.LE00.IN", "label": "life expectancy at birth (years)", "kind": "years",
+     "values": {"USA": (78.4, "2023"), "CAN": (81.7, "2022")}},
+    {"id": "SH.XPD.CHEX.PC.CD", "label": "health spending per person per year (US dollars)", "kind": "money",
+     "values": {"USA": (12555.0, "2022"), "CAN": (6319.0, "2022")}},
+]}
+
+
+def clash_draft():
+    say = [
+        "The USA spends double on health, yet Canada lives longer.",
+        "Americans spend about $12,500 per person on health every single year.",
+        "Canadians spend about $6,300, roughly half of the American bill.",
+        "Yet a baby born in Canada can expect about 82 years of life.",
+        "In the USA, life expectancy is about 78 years, over 3 years shorter.",
+        "Which two countries should clash next? Tell me in the comments.",
+    ]
+    scenes = [
+        {"type": "versus", "emoji": US, "say": say[0], "params": {
+            "left": {"label": "USA", "value": "$12,555", "sub": "health/person", "tone": "bad"},
+            "right": {"label": "Canada", "value": "$6,319", "sub": "health/person", "tone": "good"},
+            "left_at": 0, "right_at": 0, "highlight": "right", "highlight_at": "@longer"}},
+        {"type": "big_number", "emoji": "💵", "say": say[1], "params": {
+            "value": 12555, "from": 0, "prefix": "$", "count_at": "@spend", "count_dur": 1.5,
+            "label_top": "USA health spending", "label_bottom": "per person, per year", "tone": "bad"}},
+        {"type": "story_text", "emoji": CA, "say": say[2], "params": {"lines": [
+            {"text": "Canada: about $6,300", "size": 80}, {"text": "roughly half", "tone": "good", "size": 85,
+                                                          "at": "@half"}]}},
+        {"type": "big_number", "emoji": "👶", "say": say[3], "params": {
+            "value": 82, "from": 0, "suffix": " yrs", "count_at": "@82", "count_dur": 1.2,
+            "label_top": "Canada life expectancy", "tone": "good"}},
+        {"type": "versus", "emoji": "⏳", "say": say[4], "params": {
+            "left": {"label": "USA", "value": "78 yrs", "tone": "bad"},
+            "right": {"label": "Canada", "value": "82 yrs", "tone": "good"},
+            "left_at": "@USA", "right_at": "@years", "highlight": "right", "highlight_at": "@shorter"}},
+        {"type": "cta", "emoji": "🌍", "say": say[5], "params": {"line1": "Who's next?", "line2": "Pick two countries",
+                                                                "sub_at": "@comments"}},
+    ]
+    return {
+        "topic": "USA vs Canada: health spending and lifespan", "category": "health and lifespan",
+        "trend": "", "hook_text": "DOUBLE THE COST",
+        "title": "USA vs Canada life expectancy: pay more, live less #countries #shorts",
+        "description": ("USA vs Canada life expectancy and health spending compared with World Bank data, for "
+                        "viewers worldwide. The United States spends about twice as much per person on health as "
+                        "Canada, yet Canadians live about three years longer. We compare the two numbers side by "
+                        "side and explain what each one measures. Which two countries should we compare next? "
+                        "#shorts #countrycomparison #countries #worldfacts #usa #canada"),
+        "tags": ["usa vs canada", "life expectancy usa vs canada", "which country lives longer",
+                 "health spending by country", "country comparison", "country vs country", "world facts",
+                 "usa", "canada", "world bank data", "countries compared", "health care costs"],
+        "fb_caption": ("USA vs Canada life expectancy: the country that spends double on health lives shorter. "
+                       "Real World Bank numbers, side by side: the USA spends about $12,555 per person on health and Canada "
+                       "about $6,319, yet Canadians live about 82 years and Americans about 78. "
+                       "Which two countries next? #usavscanada #countries #reels"),
+        "emphasis": ["double", "longer", "half"],
+        "scenes": scenes,
+    }
+
+
+def raw_for(draft, style="hybrid"):
+    p = {"theme": "navy_gold", "category": "health and lifespan", "hook": "versus", "style": style,
+         "niche": niches.NICHES["country_vs"], "facts": FACTS}
+    return writer.to_spec(draft, p, "clash_test")
+
+
+# ---------------------------------------------------------------- facts module
+def test_flags_are_crisp_vector_pictures():
+    for c in countries.COUNTRIES:
+        ch = countries.flag(c[1])
+        assert images.flag_code(ch) == c[1]
+        assert images.is_emoji(ch), c
+        g = images.emoji_glyph(ch, 240)
+        assert g is not None and g.width == 240
+
+
+def test_short_names_fit_a_versus_card():
+    assert all(len(c[2]) <= 12 for c in countries.COUNTRIES)
+    assert len({c[0] for c in countries.COUNTRIES}) == len(countries.COUNTRIES)
+    for a, b in countries.RIVALS:
+        assert a in countries.BY_ISO3 and b in countries.BY_ISO3
+
+
+def test_pick_pair_skips_recent_pairs_and_resting_countries():
+    import random
+    hist = [{"pair": "CAN-USA"}, {"pair": "FRA-GBR"}]
+    for seed in range(200):
+        a, b = countries.pick_pair(hist, random.Random(seed))
+        assert a != b
+        assert countries.pair_key(a, b) not in ("CAN-USA", "FRA-GBR")
+        assert not {a, b} & {"CAN", "USA", "FRA", "GBR"}
+
+
+def wb_answer(ind, rows):
+    body = [{"page": 1, "pages": 1, "per_page": 50, "total": len(rows)},
+            [{"indicator": {"id": ind, "value": "x"}, "country": {"id": iso[:2], "value": iso},
+              "countryiso3code": iso, "date": year, "value": v, "unit": "", "obs_status": "", "decimal": 1}
+             for iso, v, year in rows]]
+    return 200, {}, json.dumps(body).encode()
+
+
+def test_fetch_parses_world_bank_rows_and_drops_incomplete_series():
+    calls = []
+
+    def req(method, url, *a, **k):
+        calls.append(url)
+        if "SP.DYN.LE00.IN" in url:
+            return wb_answer("SP.DYN.LE00.IN", [("USA", 78.4, "2023"), ("CAN", 81.7, "2022")])
+        if "SH.XPD.CHEX.PC.CD" in url:
+            return wb_answer("SH.XPD.CHEX.PC.CD", [("USA", 12555.0, "2022"), ("CAN", 6319.0, "2022")])
+        if "SP.POP.65UP.TO.ZS" in url:
+            return wb_answer("SP.POP.65UP.TO.ZS", [("USA", 17.9, "2023"), ("CAN", None, "2023")])  # CAN missing
+        return 200, {}, json.dumps([{"message": [{"id": "120", "value": "Invalid value"}]}]).encode()
+
+    f = countries.fetch(("USA", "CAN"), "health and lifespan", req)
+    assert [x["id"] for x in f["facts"]] == ["SP.DYN.LE00.IN", "SH.XPD.CHEX.PC.CD"]
+    assert f["facts"][0]["values"]["CAN"] == (81.7, "2022")
+    assert all("country/USA;CAN/indicator/" in u and "format=json" in u for u in calls)
+    assert sum("mrnev=1" in u for u in calls) == 4  # one per indicator; the range query only as a fallback
+    block = countries.facts_block(f)
+    assert "USA 78.4 years (2023) vs Canada 81.7 years (2022)" in block
+    assert "USA $12,555 (2022) vs Canada $6,319 (2022) (about 2.0x)" in block
+    assert US in block and CA in block
+
+
+def test_fetch_falls_back_to_a_year_range_and_takes_the_newest_values():
+    def req(method, url, *a, **k):
+        if "mrnev" in url:
+            return 400, {}, b"bad"
+        if "SP.DYN.LE00.IN" in url:
+            return wb_answer("SP.DYN.LE00.IN", [("USA", 78.0, "2021"), ("USA", 78.4, "2023"), ("USA", None, "2024"),
+                                                ("CAN", 81.7, "2022"), ("CAN", 81.0, "2019")])
+        if "SH.XPD.CHEX.PC.CD" in url:
+            return wb_answer("SH.XPD.CHEX.PC.CD", [("USA", 12555.0, "2022"), ("CAN", 6319.0, "2022")])
+        return 404, {}, b"no"
+
+    f = countries.fetch(("USA", "CAN"), "health and lifespan", req)
+    assert f["facts"][0]["values"] == {"USA": (78.4, "2023"), "CAN": (81.7, "2022")}
+
+
+def test_fetch_needs_two_complete_facts():
+    def req(method, url, *a, **k):
+        if "SP.DYN.LE00.IN" in url:
+            return wb_answer("SP.DYN.LE00.IN", [("USA", 78.4, "2023"), ("CAN", 81.7, "2022")])
+        return 500, {}, b"down"
+
+    with pytest.raises(countries.FactsError):
+        countries.fetch(("USA", "CAN"), "health and lifespan", req)
+
+
+def test_human_formats():
+    assert countries.human(2.7e13, "money") == "$27.00 trillion"
+    assert countries.human(333287557, "count") == "333.3 million"
+    assert countries.human(9984670, "km2") == "10.0 million km²"
+    assert countries.human(4.25, "pct") == "4.2%" or countries.human(4.25, "pct") == "4.3%"
+
+
+def test_number_check_accepts_sheet_figures_ratios_and_rounding():
+    raw = raw_for(clash_draft())
+    assert countries.check_numbers(raw, FACTS) == []
+
+
+def test_number_check_rejects_invented_figures():
+    d = clash_draft()
+    d["scenes"][3]["say"] = "Yet a baby born in Canada can expect about ninety one years, or 91 to be exact."
+    d["scenes"][1]["params"]["value"] = 15000
+    issues = countries.check_numbers(raw_for(d), FACTS)
+    assert any("91" in i for i in issues) and any("15000" in i for i in issues)
+
+
+def test_number_check_wants_digits_not_words():
+    d = clash_draft()
+    d["scenes"][3]["say"] = "Yet a baby born in Canada can expect about eighty two years of life."
+    assert any("digits" in i for i in countries.check_numbers(raw_for(d), FACTS))
+    d["scenes"][3]["say"] = "Canada has about 40 million people, not a billion."
+    assert any("digits" in i for i in countries.check_numbers(raw_for(d), FACTS))
+    d["scenes"][3]["say"] = "Canada: about 41.3 million people."
+    assert not any("digits" in i for i in countries.check_numbers(raw_for(d), FACTS))
+
+
+def test_clash_draft_passes_all_writer_checks():
+    raw = raw_for(clash_draft())
+    assert writer.check(raw, []) == []
+
+
+def test_prompt_uses_fact_sheet_and_non_finance_wording():
+    p = {"theme": "navy_gold", "category": "health and lifespan", "hook": "versus", "style": "hybrid",
+         "niche": niches.NICHES["country_vs"], "facts": FACTS, "slot_index": 0}
+    pr = writer.build_prompt(p, [])
+    assert "FACT SHEET" in pr and "Canada 81.7 years" in pr
+    assert "viewers worldwide" in pr and '"country comparison"' in pr
+    assert '"personal finance", "money tips", "usa"' not in pr
+    assert "Topic area:" not in pr
+
+
+# ---------------------------------------------------------------- the channel runner
+ENV = {"YT_CLIENT_ID": "cid", "YT_CLIENT_SECRET": "sec", "YT_REFRESH_TOKEN": "MAIN", "YT_CHANNEL_ID": "UCmain",
+       "CLASH_YT_REFRESH_TOKEN": "CLASH", "CLASH_YT_CHANNEL_ID": "UCclash", "FB_PAGE_TOKEN": "fb",
+       "TT_REFRESH_TOKEN": "tt"}
+
+
+def test_channel_env_swaps_in_this_channels_login_only():
+    ch = channels.get_channel("clash")
+    e = channels.channel_env(ch, ENV)
+    assert e["YT_REFRESH_TOKEN"] == "CLASH" and e["YT_CHANNEL_ID"] == "UCclash"
+    assert e["YT_CLIENT_ID"] == "cid"
+    assert not any(k.startswith(("FB_", "TT_")) for k in e)
+    assert channels.channel_env(ch, {"YT_CHANNEL_ID": "UCmain"}).get("YT_CHANNEL_ID") is None
+
+
+def test_next_topic_rotates_least_recent():
+    import random
+    cats = niches.NICHES["country_vs"]["categories"]
+    hist = [{"category": c} for c in cats[1:]]
+    assert channels.next_topic(hist, cats, random.Random(1)) == cats[0]
+
+
+def test_not_connected_yet_is_a_quiet_skip():
+    env = {k: v for k, v in ENV.items() if not k.startswith("CLASH_")}
+    res = channels.run(FakeGem([]), "clash", env=env, log=lambda m: None)
+    assert res[0]["status"] == "skipped"
+
+
+def test_refuses_main_channel_id():
+    env = dict(ENV, CLASH_YT_CHANNEL_ID="UCmain")
+    with pytest.raises(Exception, match="SAFETY STOP"):
+        channels.run(FakeGem([]), "clash", env=env, log=lambda m: None)
+
+
+def test_run_writes_with_facts_uploads_with_channel_login_and_records_pair(tmp_path, monkeypatch):
+    import datetime as dt
+    monkeypatch.setattr(countries, "gather", lambda history, topic, _req, rng=None: copy.deepcopy(FACTS))
+    monkeypatch.setattr(channels, "next_topic", lambda h, c, r: "health and lifespan")
+    review_ok = {"approve": True, "hook_score": 9, "issues": []}
+    gem = FakeGem([clash_draft(), review_ok])
+    seen = {}
+
+    def render(raw, out_root, log=print):
+        seen["raw"] = raw
+        return str(tmp_path)
+
+    def upload(outdir, env, unscheduled=False):
+        seen["env"] = env
+        return {"video_id": "vid1", "url": "https://youtube.com/shorts/vid1", "publish_at": "2026-12-11T13:30:00Z"}
+
+    def req(method, url, headers=None, data=None, timeout=120):
+        if "oauth2" in url or "token" in url:
+            return 200, {}, json.dumps({"access_token": "AT"}).encode()
+        if "playlists?" in url and method == "GET":
+            return 200, {}, json.dumps({"items": []}).encode()
+        if "playlists?" in url:
+            return 200, {}, json.dumps({"id": "PL1"}).encode()
+        return 200, {}, json.dumps({"id": "item1"}).encode()
+
+    hist = tmp_path / "history_clash.json"
+    now = dt.datetime(2026, 12, 10, 10, 17, tzinfo=dt.timezone.utc)
+    res = channels.run(gem, "clash", env=ENV, now=now, _req=req, render=render, upload=upload,
+                       log=lambda m: None, hist_path=str(hist))
+    assert res[0]["status"] == "ok", res
+    assert seen["env"]["YT_REFRESH_TOKEN"] == "CLASH" and seen["env"]["YT_CHANNEL_ID"] == "UCclash"
+    assert seen["raw"]["style"] == "hybrid"
+    assert "Source: World Bank Open Data" in seen["raw"]["meta"]["description"]
+    assert "FACT SHEET" in gem.prompts[0]
+    h = json.loads(hist.read_text())
+    assert h[0]["pair"] == "CAN-USA" and h[0]["category"] == "health and lifespan"
+    assert h[0]["video_id"] == "vid1" and h[0]["playlist_id"] == "PL1" and h[0]["slot"] == "19:00"
+    # a second run for the same day does nothing
+    res2 = channels.run(FakeGem([]), "clash", env=ENV, now=now, _req=req, render=render, upload=upload,
+                        log=lambda m: None, hist_path=str(hist))
+    assert res2[0]["status"] == "skipped"
