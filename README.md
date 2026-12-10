@@ -263,3 +263,17 @@ Themes: `navy_gold`, `paper`, `mint`, `alert`, `dusk`. Tones: accent, good, bad,
 4. ✅ Weekly report (Mondays): YouTube numbers emailed as an issue + `data/performance.json`;
    the planner favours hook styles / topic areas / looks with the best % viewed (60%), and keeps
    rotating the rest of the time so new ideas are still tested
+
+## Extra YouTube channels (Country Clash)
+
+`data/channels.json` lists extra YouTube channels that reuse the pipeline with their own topic, sign-in, history
+(`data/history_<key>.json`) and series playlist. Nothing there touches the main channel, Facebook or TikTok.
+
+**Country Clash** (`clash`) compares two countries on one topic a day, using real numbers from the free
+World Bank Open Data API (`wcs/countries.py`). The writer gets a fact sheet and every figure in the script is
+checked against it; flags are drawn crisp from `fonts/flags` (flag-icons, MIT).
+
+Setup, once: run the **Country Clash** workflow with task `signin` (paste the address from the Google consent
+page after choosing the Country Clash channel). It saves `CLASH_YT_REFRESH_TOKEN` and `CLASH_YT_CHANNEL_ID`
+and sets the channel description. Then run task `shorts`, mode `test` for one private test upload. After that
+it schedules one Short a day at 19:00 Sri Lanka time.
