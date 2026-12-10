@@ -150,5 +150,25 @@
   ],
   "fb_video_id": "4545746802307956",
   "publish_at": "2026-12-10T14:30:00Z"
+ },
+ {
+  "id": "what-if_20261211",
+  "date": "2026-12-11",
+  "slot": "20:00",
+  "title": "Closest US State to Africa 🌍 #geography #shorts",
+  "topic": "closest US state to Africa",
+  "theme": "paper",
+  "category": "amazing geography facts",
+  "hook": "a myth stated, then busted",
+  "scene_types": [
+   "versus",
+   "story_text",
+   "big_number",
+   "bar_chart",
+   "checklist",
+   "cta"
+  ],
+  "fb_video_id": "980810431547059",
+  "publish_at": "2026-12-11T14:30:00Z"
  }
 ]

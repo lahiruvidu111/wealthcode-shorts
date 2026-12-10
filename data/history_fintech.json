@@ -129,5 +129,25 @@
   ],
   "fb_video_id": "1980434726644751",
   "publish_at": "2026-12-10T13:00:00Z"
+ },
+ {
+  "id": "fintech_20261211",
+  "date": "2026-12-11",
+  "slot": "18:30",
+  "title": "how chargebacks really work: the hidden fee #chargeback #shorts",
+  "topic": "chargeback fee penalty vs standard refund",
+  "theme": "paper",
+  "category": "chargebacks and refunds",
+  "hook": "a myth stated, then busted",
+  "scene_types": [
+   "versus",
+   "talk",
+   "flow",
+   "big_number",
+   "checklist",
+   "cta"
+  ],
+  "fb_video_id": "2090926228276643",
+  "publish_at": "2026-12-11T13:00:00Z"
  }
 ]

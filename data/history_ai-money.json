@@ -151,5 +151,25 @@
   ],
   "fb_video_id": "1592901962582845",
   "publish_at": "2026-12-10T11:30:00Z"
+ },
+ {
+  "id": "ai-money_20261211",
+  "date": "2026-12-11",
+  "slot": "17:00",
+  "title": "AI receipt sorting for beginners: save hours fast ⏱️ #ai #shorts",
+  "topic": "AI invoice receipt sorting",
+  "theme": "navy_gold",
+  "category": "automation for everyday tasks",
+  "hook": "two people, the same money, two different choices - and a big gap at the end",
+  "scene_types": [
+   "versus",
+   "story_text",
+   "checklist",
+   "statement",
+   "big_number",
+   "cta"
+  ],
+  "fb_video_id": "1731167478714293",
+  "publish_at": "2026-12-11T11:30:00Z"
  }
 ]
