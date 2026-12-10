@@ -277,3 +277,30 @@ def test_run_writes_with_facts_uploads_with_channel_login_and_records_pair(tmp_p
     res2 = channels.run(FakeGem([]), "clash", env=ENV, now=now, _req=req, render=render, upload=upload,
                         log=lambda m: None, hist_path=str(hist))
     assert res2[0]["status"] == "skipped"
+
+
+def test_extra_channel_signin_runs_without_video_packages(tmp_path):
+    """The sign-in job installs only PyNaCl: it must not import Pillow, numpy or cairosvg."""
+    import subprocess
+    import sys
+    script = tmp_path / "s.py"
+    script.write_text('''
+import os, sys
+for m in ("PIL", "numpy", "cairosvg"):
+    sys.modules[m] = None
+sys.path.insert(0, os.getcwd())
+from wcs import cli, ghadmin, youtube
+saved = {}
+youtube.exchange_pasted = lambda *a, **k: {"access_token": "AT", "refresh_token": "RT", "scope": " ".join(youtube.SCOPES)}
+youtube.my_channel = lambda tok, *a: ("UCclash", "Country Clash")
+youtube.update_branding = lambda *a, **k: None
+ghadmin.save_secret = lambda repo, name, val, tok, *a: saved.setdefault(name, val)
+os.environ.update(YT_CLIENT_ID="c", YT_CLIENT_SECRET="s", YT_CHANNEL_ID="UCmain", REDIRECT_URL="x")
+os.environ.pop("CLASH_YT_CHANNEL_ID", None)
+assert cli.main(["signin-finish", "--channel", "clash"]) == 0
+assert saved == {"CLASH_YT_REFRESH_TOKEN": "RT", "CLASH_YT_CHANNEL_ID": "UCclash"}, saved
+print("OK")
+''')
+    env = {k: v for k, v in __import__("os").environ.items() if k != "GITHUB_STEP_SUMMARY"}
+    r = subprocess.run([sys.executable, str(script)], capture_output=True, text=True, env=env)
+    assert r.returncode == 0 and "OK" in r.stdout, r.stderr[-800:]
