@@ -85,7 +85,8 @@ def versus(c, t, ctx, top):
         c.text(x + cw / 2, yy + 60, d.get("label", ""), c.fit_size(d.get("label", ""), 36, cw - 40, "body"),
                th.card_ink, role="body")
         val = str(d.get("value", ""))
-        c.text(x + cw / 2, yy + 190, val, c.fit_size(val, 110, cw - 50), th.tone(d.get("tone", "ink")))
+        c.text(x + cw / 2, yy + 190, val, c.fit_size(val, 110, cw - 100),  # clear of the VS badge
+               th.tone(d.get("tone", "ink")))
         if d.get("sub"):
             c.text(x + cw / 2, yy + 310, d["sub"], c.fit_size(d["sub"], 30, cw - 40, "light"), th.muted,
                    role="light")
