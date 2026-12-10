@@ -1,0 +1,114 @@
+name: Country Clash
+
+# Extra YouTube channel (data/channels.json, key "clash"). Once a day it writes, renders and schedules
+# tomorrow's Short(s) on that channel only. 10:17 UTC = 15:47 Sri Lanka.
+# Run it by hand to:
+#   task = signin  -> first-time sign-in: paste the address your browser showed after approving
+#   task = shorts, mode = test -> one private test upload, nothing recorded
+on:
+  schedule:
+    - cron: "17 10 * * *"
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "shorts = make videos; signin = connect the channel"
+        required: true
+        default: "shorts"
+        type: choice
+        options: [shorts, signin]
+      mode:
+        description: "(shorts) test = one private upload, nothing recorded; scheduled = tomorrow's Shorts"
+        required: true
+        default: "test"
+        type: choice
+        options: [test, scheduled]
+      redirect_url:
+        description: "(signin) the whole address your browser showed after approving (starts with http://127.0.0.1:8765/?)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-shorts   # never write data/ at the same time as the other runs
+  cancel-in-progress: false
+
+env:
+  CHANNEL: clash
+
+jobs:
+  signin:
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.task == 'signin'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyNaCl (encrypts the token for GitHub secrets)
+        run: pip install -q PyNaCl
+      - name: Exchange the code and save this channel's secrets
+        env:
+          GH_ADMIN_TOKEN: ${{ secrets.GH_ADMIN_TOKEN }}
+          REDIRECT_URL: ${{ github.event.inputs.redirect_url }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
+          CLASH_YT_CHANNEL_ID: ${{ secrets.CLASH_YT_CHANNEL_ID }}
+        run: python -m wcs signin-finish --channel "$CHANNEL"
+
+  shorts:
+    if: github.event_name == 'schedule' || github.event.inputs.task == 'shorts'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      MODE: ${{ github.event.inputs.mode || 'scheduled' }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ffmpeg and Python packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Write, render and schedule
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
+          CLASH_YT_REFRESH_TOKEN: ${{ secrets.CLASH_YT_REFRESH_TOKEN }}
+          CLASH_YT_CHANNEL_ID: ${{ secrets.CLASH_YT_CHANNEL_ID }}
+        run: python -m wcs channel-daily "$CHANNEL" --mode "$MODE"
+      - name: Save the channel's history
+        if: always() && env.MODE == 'scheduled'
+        run: |
+          git config user.name "wealthcode-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "nothing new to save"
+          else
+            git commit -m "Country Clash: scheduled Shorts for $(TZ=Asia/Colombo date -d tomorrow +%F)"
+            git pull --rebase -q
+            git push
+          fi
+      - name: Keep the videos (30 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: clash-${{ github.run_number }}
+          path: |
+            out/*/video.mp4
+            out/*/spec.json
+            out/*/sheet.jpg
+          if-no-files-found: ignore
+          retention-days: 30
