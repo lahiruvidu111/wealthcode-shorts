@@ -208,6 +208,9 @@ FINANCE_ARC = '- Follow this arc, one scene per beat (5-7 scenes in all), fast b
 FINANCE_SAFETY = '- Use round, realistic example numbers in US dollars and say they are examples where it matters.\n- Educational only: explain how money works. Never tell the viewer to buy/sell a specific stock, coin or product,\n  never promise returns, never say "guaranteed". No real company is accused of anything.\n- Don\'t overgeneralise: fees and practices vary, so say "some banks", "many stores", "a typical card" -\n  never imply every bank or company does it. Example fee amounts must be realistic for the US.\n'
 
 
+BASE_TAGS = '"personal finance", "money tips", "usa"'
+
+
 def _kit(p):
     """Wording that depends on the page: the finance channel's built-ins, or a niche profile (wcs/niches.py)."""
     n = p.get("niche")
@@ -215,10 +218,11 @@ def _kit(p):
         return {"intro": FINANCE_INTRO, "arc": FINANCE_ARC, "safety": FINANCE_SAFETY, "cats": CATEGORIES,
                 "desc_tags": "#shorts #money #personalfinance", "ex_title": "credit card minimum payment trap",
                 "ex_fb": "Credit card minimum payment trap: why paying only the minimum can keep you in debt for years.",
-                "disclaimer": "Not financial advice."}
+                "disclaimer": "Not financial advice.", "desc_for": "US viewers", "base_tags": BASE_TAGS}
     return {"intro": n["intro"], "arc": n["arc"], "safety": n["safety"], "cats": n["categories"],
             "desc_tags": n["desc_tags"], "ex_title": n["ex_title"], "ex_fb": n["ex_fb"],
-            "disclaimer": n["disclaimer"]}
+            "disclaimer": n["disclaimer"], "desc_for": n.get("desc_for", "US viewers"),
+            "base_tags": n.get("base_tags", BASE_TAGS)}
 
 
 def build_prompt(p, history, feedback=None):
@@ -246,6 +250,9 @@ def build_prompt(p, history, feedback=None):
             f"  Title: put \"Part {q['part']}\" in it (e.g. \"... (Part {q['part']})\"). Hook: you may open with\n"
             f"  \"Part {q['part']}:\" but the surprise must come in the same sentence. The rule about not resembling\n"
             "  past videos does not apply to Part 1, only to the others.\n")
+    elif p.get("facts"):
+        from .countries import facts_block
+        topic_block = facts_block(p["facts"])
     else:
         topic_block = f"- Topic area: {p['category']}. Pick a specific, concrete, surprising angle inside it.\n"
     prompt = f"""{K["intro"]}
@@ -279,10 +286,9 @@ title (<= 65 chars INCLUDING hashtags; SEARCH-FIRST: start with the plain phrase
 "{K["ex_title"]}"; then a curiosity twist. Don't open with "The Hidden",
 "The True", "Why You" or "What If" every time; a number or a dollar figure helps; at most 1 emoji; END the title with
 #shorts plus 1 topic hashtag, e.g. "... #scams #shorts"),
-description (400-900 chars: line 1 = one keyword-rich sentence saying exactly what the Short explains and for whom (US
-viewers), then 2-3 sentences of value using the topic words naturally, then a comment question, then 6-8 relevant
+description (400-900 chars: line 1 = one keyword-rich sentence saying exactly what the Short explains and for whom ({K["desc_for"]}), then 2-3 sentences of value using the topic words naturally, then a comment question, then 6-8 relevant
 hashtags incl. {K["desc_tags"]}), tags (12-16 tags: the main keyword phrase, 3-4 long-tail questions
-people ask, related terms, "personal finance", "money tips", "usa"),
+people ask, related terms, {K["base_tags"]}),
 fb_caption (Facebook Reel caption, 250-600 chars, search-first: the first 120 chars - all that shows before "See more" -
 must hold the main keyword phrase people search on Facebook plus the hook, e.g. "{K["ex_fb"]}"; then 2-3 plain sentences with the key numbers and related
 terms, one specific comment question (invites a real answer), then 3-5 hashtags: the main keyword hashtag, 2-3 topic
@@ -415,7 +421,8 @@ def to_spec(draft, p, spec_id, publish=None, voice=None):
                  "hook_text": (draft.get("hook_text") or "").strip(),
                  "title_text": (draft.get("title_text") or "").strip(),
                  "trend": (draft.get("trend") or "").strip() if p.get("trend_options") else "",
-                 **({"niche": p["niche"]["label"]} if p.get("niche") else {})},
+                 **({"niche": p["niche"]["label"]} if p.get("niche") else {}),
+                 **({"brand": p["niche"]["brand"]} if (p.get("niche") or {}).get("brand") else {})},
         "scenes": draft.get("scenes") or [],
     }
 
@@ -590,11 +597,14 @@ def review(gem, raw_spec, subject="personal finance"):
 
 # ---------------------------------------------------------------- main entry
 def write(gem, history, spec_id, publish=None, attempts=4, rng=None, slot_index=0, log=print, performance=None,
-          trends=None, sequel=None, style="classic", niche=None):
+          trends=None, sequel=None, style="classic", niche=None, facts=None):
     p = plan(history, rng, slot_index, performance, categories=(niche or {}).get("categories"))
     p["style"] = style
     if niche:
         p["niche"] = niche
+    if facts:  # Country Clash: the topic and every statistic come from the fact sheet
+        p["facts"] = facts
+        p["category"] = facts["topic"]
     check_history = history
     if sequel and slot_index == 0:  # first video of the day: Part 2 of a recent winner
         p["sequel"] = sequel
@@ -623,6 +633,9 @@ def write(gem, history, spec_id, publish=None, attempts=4, rng=None, slot_index=
         if filled:
             log(f"filled in {filled} scene emoji")
         issues = check(raw, check_history)
+        if facts:
+            from .countries import check_numbers
+            issues += check_numbers(raw, facts)
         if not issues and p.get("sequel") and f"part {p['sequel']['part']}" not in raw["meta"]["title"].lower():
             issues = [f"the title must contain 'Part {p['sequel']['part']}'"]
         if not issues:
@@ -634,6 +647,10 @@ def write(gem, history, spec_id, publish=None, attempts=4, rng=None, slot_index=
             log(f"attempt {n}: passed - '{raw['meta']['title']}'"
                 + (f" (timely: {raw['meta']['trend']})" if raw["meta"].get("trend") else ""))
             p["category"] = raw["meta"]["category"]
+            if facts:
+                from .countries import description_footer, pair_key
+                raw["meta"]["description"] = raw["meta"]["description"].rstrip() + "\n\n" + description_footer(facts)
+                raw["meta"]["pair"] = pair_key(*facts["pair"])
             if p.get("sequel"):
                 from .sequel import link_line
                 q = p["sequel"]

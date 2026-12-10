@@ -104,6 +104,12 @@ def main(argv=None):
     sub.add_parser("report", help="weekly YouTube numbers -> reports/ + data/performance.json (+ issue in CI)")
     pf = sub.add_parser("signin-finish", help="(GitHub Actions) exchange the pasted sign-in address, set up channel")
     pf.add_argument("--no-setup", action="store_true")
+    pf.add_argument("--channel", default="", help="key in data/channels.json: sign in an extra channel instead")
+    pc = sub.add_parser("channel-daily", help="write, render and schedule Shorts for an extra channel (data/channels.json)")
+    pc.add_argument("channel", help="channel key, e.g. clash")
+    pc.add_argument("--mode", choices=["scheduled", "test"], default="scheduled",
+                    help="test = one private, unscheduled upload; nothing recorded")
+    pc.add_argument("--model", default=os.environ.get("GEMINI_MODEL", ""))
     pl = sub.add_parser("signin-link", help="print the Google consent link for the YouTube sign-in")
     pl.add_argument("client_id")
     sub.add_parser("tiktok-signin", help="(GitHub Actions) exchange the pasted TikTok sign-in address")
@@ -185,6 +191,8 @@ def main(argv=None):
         from . import youtube
         print(youtube.auth_url(args.client_id))
         return 0
+    if args.cmd == "signin-finish" and args.channel:
+        return _signin_extra(args.channel)
     if args.cmd == "signin-finish":
         from . import growth, youtube
         env = os.environ
@@ -227,6 +235,20 @@ def main(argv=None):
                 json.dump(history, f, indent=1, ensure_ascii=False)
         print(f"Signed in as {ch_title}. Token saved to the YT_REFRESH_TOKEN secret.")
         return 0
+
+    if args.cmd == "channel-daily":
+        from . import channels, gemini
+        key = "".join((os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_TTS_API_KEY") or "").split())
+        models = [m.strip() for m in args.model.split(",") if m.strip()] or None
+        res = channels.run(gemini.Gemini(key, models), args.channel, mode=args.mode)
+        print(json.dumps(res, indent=1, ensure_ascii=False))
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as f:
+                f.write(f"### {args.channel} ({args.mode})\n\n| slot | status | title / reason |\n|---|---|---|\n")
+                for r in res:
+                    f.write(f"| {r['slot']} | {r['status']} | {r.get('title') or r.get('reason', '')} {r.get('url') or ''} |\n")
+        return 1 if any(r["status"] == "failed" for r in res) else 0
 
     if args.cmd == "pages-daily":
         from . import gemini, pages
@@ -410,4 +432,46 @@ def main(argv=None):
             bed = audiomod.build_bed(sp, tl, os.path.join(outdir, "bed.wav"))
         out = render_video(sp, tl, os.path.join(outdir, "video.mp4"), audio=audio, workers=args.workers, bed=bed)
         print(f"rendered {out} in {time.time() - t0:.0f}s")
+    return 0
+
+
+def _signin_extra(key):
+    """Sign in an extra channel: save ITS token (and channel ID) as <PREFIX>YT_* secrets, then set its
+    description and keywords from data/channels.json. Refuses the main channel."""
+    from . import channels, ghadmin, youtube
+    env = os.environ
+    ch = channels.get_channel(key)
+    pre = ch["env_prefix"]
+    cid_, sec_ = ("".join(env[k].split()) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET"))
+    tok = youtube.exchange_pasted(cid_, sec_, env.get("REDIRECT_URL", ""))
+    ch_id, ch_title = youtube.my_channel(tok["access_token"])
+    main = "".join(env.get("YT_CHANNEL_ID", "").split())
+    if main and ch_id == main:
+        sys.exit(f"SAFETY STOP: you signed in as the main channel '{ch_title}'. Run it again and pick the channel "
+                 f"for {ch['name']}. Nothing was changed.")
+    want = "".join(env.get(pre + "YT_CHANNEL_ID", "").split())
+    if want and ch_id != want:
+        sys.exit(f"SAFETY STOP: you signed in as '{ch_title}' ({ch_id}), but {pre}YT_CHANNEL_ID is {want}. "
+                 "Nothing was changed.")
+    repo, admin = env.get("GITHUB_REPOSITORY", ""), env.get("GH_ADMIN_TOKEN")
+    ghadmin.save_secret(repo, pre + "YT_REFRESH_TOKEN", tok["refresh_token"], admin)
+    if not want:
+        ghadmin.save_secret(repo, pre + "YT_CHANNEL_ID", ch_id, admin)
+    lines = [f"Signed in as **{ch_title}** ({ch_id}). Saved {pre}YT_REFRESH_TOKEN"
+             + ("" if want else f" and {pre}YT_CHANNEL_ID") + "."]
+    granted = set(tok.get("scope", "").split())
+    missing = [s_ for s_ in youtube.SCOPES if s_ not in granted]
+    if missing:
+        lines.append("WARNING - these permissions were not ticked: " + ", ".join(missing))
+    else:
+        try:
+            youtube.update_branding(tok["access_token"], ch_id, ch.get("description", ""), ch.get("keywords", ""))
+            lines.append("Channel description and keywords set.")
+        except Exception as e:  # noqa: BLE001 - the sign-in itself succeeded
+            lines.append(f"Channel description not set: {e}")
+    summary = env.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+    print(f"Signed in as {ch_title}. Secrets saved.")
     return 0

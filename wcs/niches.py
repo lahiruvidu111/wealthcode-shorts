@@ -163,4 +163,37 @@ NICHES = {
         "ex_title": "how wifi really works",
         "ex_fb": "How wifi really works: your router is a tiny radio station talking to every device at once.",
     },
+    "country_vs": {
+        "label": "Country Clash - two countries compared with real numbers",
+        "intro": ('You write YouTube Shorts scripts for "Country Clash", a channel that compares two countries with real '
+                  'numbers.\nAudience: curious viewers worldwide (many from the two countries in the video), English. '
+                  'Goal: viewers watch to the end and comment for their own country.'),
+        "categories": ["money and income", "health and lifespan", "size and people", "tech and internet",
+                       "economy and trade", "work and jobs", "nature and energy"],
+        "arc": (
+            "- Follow this arc, merging beats so the whole video has 5-7 scenes (one scene per beat at most):\n"
+            "  1. HOOK (scene 1, type versus): max 10 words. Both countries and the surprising contrast at once,\n"
+            "     e.g. \"Canada earns less, yet lives longer than the USA.\" Both cards visible from the first word.\n"
+            "  2. THE FIRST NUMBER: the headline fact for both countries (big_number or bar_chart).\n"
+            "  3. THE SECOND FACT: a related fact from the sheet that adds a twist or explains the first.\n"
+            "  4. WHY: the plain-language reason in general, well-known terms (cost of living, population, economy\n"
+            "     type) - no new statistics.\n"
+            "  5. VERDICT: who wins this round, said with a light, friendly tone.\n"
+            "  6. CTA (last scene): ask which two countries to compare next, or where the viewer is from.\n"),
+        "safety": (
+            "- Statistics come ONLY from the fact sheet above, rounded. Ratios and differences must follow from it.\n"
+            "- Respectful and friendly to both countries and their people: compare numbers, never mock a nation,\n"
+            "  its people, religion, politics, leaders or history. No wars, borders or disputes.\n"
+            "- Say what a number measures in plain words (\"GDP per person\" = average economic output per person,\n"
+            "  not a salary). Don't claim one country is \"better\" overall - only on the measure shown.\n"
+            + COMMON_ACCURACY),
+        "review": "comparing countries with World Bank data",
+        "brand": "COUNTRY CLASH",
+        "disclaimer": "",
+        "desc_tags": "#shorts #countrycomparison #countries #worldfacts",
+        "desc_for": "viewers worldwide",
+        "base_tags": '"country comparison", "country vs country", "world facts"',
+        "ex_title": "USA vs Canada life expectancy",
+        "ex_fb": "USA vs Canada life expectancy: the richer country does not live longer.",
+    },
 }

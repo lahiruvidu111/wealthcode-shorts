@@ -54,6 +54,35 @@ PALETTES = [  # (top, bottom) - saturated, high contrast for white captions
 
 
 VECTOR_EMOJI = os.path.join(os.path.dirname(EMOJI_FONT), "emoji_fluent.json.gz")  # Fluent Emoji SVGs (MIT)
+FLAGS_DIR = os.path.join(os.path.dirname(EMOJI_FONT), "flags")  # flag-icons 4x3 SVGs (MIT), Fluent has no flags
+
+
+def flag_code(ch):
+    """'us' for the US flag emoji (two regional-indicator letters), else None."""
+    ch = (ch or "").replace("\ufe0f", "").strip()
+    if len(ch) == 2 and all(0x1F1E6 <= ord(c) <= 0x1F1FF for c in ch):
+        return "".join(chr(ord(c) - 0x1F1E6 + ord("a")) for c in ch)
+    return None
+
+
+def _flag_glyph(ch, size):
+    """A crisp flag with rounded corners and a thin light edge, `size` px wide (None if we have no file)."""
+    cc = flag_code(ch)
+    path = os.path.join(FLAGS_DIR, f"{cc}.svg") if cc else None
+    if not path or not os.path.exists(path):
+        return None
+    import io
+    import cairosvg
+    from PIL import Image, ImageDraw
+    w, h = int(size), int(size * 3 / 4)
+    im = Image.open(io.BytesIO(cairosvg.svg2png(url=path, output_width=w, output_height=h))).convert("RGBA")
+    r = max(2, w // 14)
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, w - 1, h - 1), r, fill=255)
+    im.putalpha(mask)
+    edge = ImageDraw.Draw(im)
+    edge.rounded_rectangle((0, 0, w - 1, h - 1), r, outline=(255, 255, 255, 200), width=max(1, w // 90))
+    return im
 _VEC = {}
 
 
@@ -72,6 +101,8 @@ def _vector_map():
 
 
 def _vector_glyph(ch, size):
+    if flag_code(ch):
+        return _flag_glyph(ch, size)
     ic = _vector_map().get((ch or "").replace("\ufe0f", ""))
     if not ic:
         return None
@@ -138,6 +169,8 @@ def is_emoji(ch):
     ch = (ch or "").strip()
     if not ch or len(ch) > 8 or any(c.isalnum() and ord(c) < 128 for c in ch):
         return False
+    if flag_code(ch):
+        return os.path.exists(os.path.join(FLAGS_DIR, f"{flag_code(ch)}.svg"))
     if _vector_map():
         return ch.replace("\ufe0f", "") in _vector_map()
     try:
