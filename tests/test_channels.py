@@ -101,60 +101,83 @@ def test_pick_pair_skips_recent_pairs_and_resting_countries():
 
 
 def wb_answer(ind, rows):
-    body = [{"page": 1, "pages": 1, "per_page": 50, "total": len(rows)},
+    body = [{"page": 1, "pages": 1, "per_page": 2000, "total": len(rows)},
             [{"indicator": {"id": ind, "value": "x"}, "country": {"id": iso[:2], "value": iso},
               "countryiso3code": iso, "date": year, "value": v, "unit": "", "obs_status": "", "decimal": 1}
              for iso, v, year in rows]]
     return 200, {}, json.dumps(body).encode()
 
 
-def test_fetch_parses_world_bank_rows_and_drops_incomplete_series():
-    calls = []
+HEALTH = {
+    "SP.DYN.LE00.IN": [("USA", 78.0, "2021"), ("USA", 78.4, "2023"), ("USA", None, "2024"),
+                       ("CAN", 81.7, "2022"), ("CAN", 81.0, "2019")],
+    "SH.XPD.CHEX.PC.CD": [("USA", 12555.0, "2022"), ("CAN", 6319.0, "2022")],
+    "SP.POP.65UP.TO.ZS": [("USA", 17.9, "2023"), ("CAN", None, "2023")],  # CAN missing
+}
 
-    def req(method, url, *a, **k):
-        calls.append(url)
-        if "SP.DYN.LE00.IN" in url:
-            return wb_answer("SP.DYN.LE00.IN", [("USA", 78.4, "2023"), ("CAN", 81.7, "2022")])
-        if "SH.XPD.CHEX.PC.CD" in url:
-            return wb_answer("SH.XPD.CHEX.PC.CD", [("USA", 12555.0, "2022"), ("CAN", 6319.0, "2022")])
-        if "SP.POP.65UP.TO.ZS" in url:
-            return wb_answer("SP.POP.65UP.TO.ZS", [("USA", 17.9, "2023"), ("CAN", None, "2023")])  # CAN missing
+
+def health_req(calls):
+    def req(method, url, headers=None, data=None, timeout=None):
+        calls.append((url, headers, timeout))
+        for ind, rows in HEALTH.items():
+            if f"/indicator/{ind}?" in url:
+                return wb_answer(ind, rows)
         return 200, {}, json.dumps([{"message": [{"id": "120", "value": "Invalid value"}]}]).encode()
+    return req
 
-    f = countries.fetch(("USA", "CAN"), "health and lifespan", req)
+
+def test_refresh_fetches_all_countries_once_with_timeout_and_user_agent(tmp_path):
+    import datetime as dt
+    calls = []
+    cache = {}
+    api = countries._Api(health_req(calls))
+    assert countries.refresh(countries.TOPICS["health and lifespan"], api, cache, dt.date(2026, 12, 11), log=lambda m: None)
+    url, headers, timeout = calls[0]
+    assert "country/USA;CAN;GBR" in url and "format=json" in url and "date=2012:2030" in url
+    assert "Mozilla" in headers["User-Agent"] and timeout == countries.TIMEOUT
+    assert cache["SP.DYN.LE00.IN"]["USA"] == [78.4, "2023"]  # newest non-empty value
+    assert cache["SP.DYN.LE00.IN"]["CAN"] == [81.7, "2022"]
+    # fresh cache: no more calls
+    n = len(calls)
+    assert not countries.refresh(countries.TOPICS["health and lifespan"][:2], api, cache, dt.date(2026, 12, 20),
+                                 log=lambda m: None)
+    assert len(calls) == n
+    f = countries.fetch(("USA", "CAN"), "health and lifespan", cache)
     assert [x["id"] for x in f["facts"]] == ["SP.DYN.LE00.IN", "SH.XPD.CHEX.PC.CD"]
-    assert f["facts"][0]["values"]["CAN"] == (81.7, "2022")
-    assert all("country/USA;CAN/indicator/" in u and "format=json" in u for u in calls)
-    assert sum("mrnev=1" in u for u in calls) == 4  # one per indicator; the range query only as a fallback
     block = countries.facts_block(f)
     assert "USA 78.4 years (2023) vs Canada 81.7 years (2022)" in block
     assert "USA $12,555 (2022) vs Canada $6,319 (2022) (about 2.0x)" in block
     assert US in block and CA in block
 
 
-def test_fetch_falls_back_to_a_year_range_and_takes_the_newest_values():
-    def req(method, url, *a, **k):
-        if "mrnev" in url:
-            return 400, {}, b"bad"
-        if "SP.DYN.LE00.IN" in url:
-            return wb_answer("SP.DYN.LE00.IN", [("USA", 78.0, "2021"), ("USA", 78.4, "2023"), ("USA", None, "2024"),
-                                                ("CAN", 81.7, "2022"), ("CAN", 81.0, "2019")])
-        if "SH.XPD.CHEX.PC.CD" in url:
-            return wb_answer("SH.XPD.CHEX.PC.CD", [("USA", 12555.0, "2022"), ("CAN", 6319.0, "2022")])
-        return 404, {}, b"no"
+def test_api_timeouts_give_up_fast_and_the_saved_copy_is_used(tmp_path):
+    import datetime as dt
+    calls = []
 
-    f = countries.fetch(("USA", "CAN"), "health and lifespan", req)
-    assert f["facts"][0]["values"] == {"USA": (78.4, "2023"), "CAN": (81.7, "2022")}
+    def slow(method, url, headers=None, data=None, timeout=None):
+        calls.append(url)
+        raise TimeoutError("The read operation timed out")
+
+    path = tmp_path / "wb.json"
+    old = {ind: {"USA": [v[0][1], "2020"], "CAN": [v[0][1] + 1, "2020"], "_fetched": "2026-01-01"}
+           for ind, v in [(k, [(None, 70.0)]) for k in countries.TOPICS["health and lifespan"]]}
+    countries.save_cache(old, str(path))
+    logs = []
+    f = countries.gather([], "health and lifespan", slow, cache_path=str(path), today=dt.date(2026, 12, 11),
+                         log=logs.append)
+    assert len(calls) == 3  # three failures in a row -> stop calling for the rest of the run
+    assert f["facts"] and any("saved copy" in m for m in logs)
 
 
-def test_fetch_needs_two_complete_facts():
-    def req(method, url, *a, **k):
-        if "SP.DYN.LE00.IN" in url:
-            return wb_answer("SP.DYN.LE00.IN", [("USA", 78.4, "2023"), ("CAN", 81.7, "2022")])
-        return 500, {}, b"down"
+def test_no_data_at_all_is_a_clear_error(tmp_path):
+    import datetime as dt
+
+    def down(method, url, headers=None, data=None, timeout=None):
+        raise OSError("network unreachable")
 
     with pytest.raises(countries.FactsError):
-        countries.fetch(("USA", "CAN"), "health and lifespan", req)
+        countries.gather([], "health and lifespan", down, cache_path=str(tmp_path / "wb.json"),
+                         today=dt.date(2026, 12, 11), log=lambda m: None)
 
 
 def test_human_formats():
@@ -238,7 +261,7 @@ def test_refuses_main_channel_id():
 
 def test_run_writes_with_facts_uploads_with_channel_login_and_records_pair(tmp_path, monkeypatch):
     import datetime as dt
-    monkeypatch.setattr(countries, "gather", lambda history, topic, _req, rng=None: copy.deepcopy(FACTS))
+    monkeypatch.setattr(countries, "gather", lambda history, topic, _req, rng=None, **k: copy.deepcopy(FACTS))
     monkeypatch.setattr(channels, "next_topic", lambda h, c, r: "health and lifespan")
     review_ok = {"approve": True, "hook_score": 9, "issues": []}
     gem = FakeGem([clash_draft(), review_ok])
