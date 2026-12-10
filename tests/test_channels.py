@@ -169,6 +169,14 @@ def test_api_timeouts_give_up_fast_and_the_saved_copy_is_used(tmp_path):
     assert f["facts"] and any("saved copy" in m for m in logs)
 
 
+def test_values_from_far_apart_years_are_not_compared():
+    cache = {"SP.DYN.LE00.IN": {"USA": [78.4, "2023"], "CAN": [81.7, "2018"]},
+             "SH.XPD.CHEX.PC.CD": {"USA": [12555.0, "2022"], "CAN": [6319.0, "2022"]},
+             "SP.POP.65UP.TO.ZS": {"USA": [17.9, "2023"], "CAN": [19.5, "2022"]}}
+    f = countries.fetch(("USA", "CAN"), "health and lifespan", cache)
+    assert [x["id"] for x in f["facts"]] == ["SH.XPD.CHEX.PC.CD", "SP.POP.65UP.TO.ZS"]
+
+
 def test_no_data_at_all_is_a_clear_error(tmp_path):
     import datetime as dt
 
