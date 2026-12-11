@@ -98,12 +98,13 @@ def _write_wav(path, ch, rate, frames):
         w.writeframes(frames)
 
 
-def google_tts(spec, api_key: str, out_mp3: str, _post=_post, _intervals=None) -> timing.Timeline:
+def google_tts(spec, api_key: str, out_mp3: str, _post=_post, _intervals=None, synth=None,
+               source=None) -> timing.Timeline:
     """Generate the voice scene by scene, write out_mp3, return the timeline.
 
     `_intervals(path) -> (speech_intervals, duration)` can be injected by tests.
     """
-    if not api_key:
+    if not api_key and synth is None:
         raise TTSError("GOOGLE_TTS_API_KEY is not set")
     intervals_of = _intervals or timing.speech_intervals
     cfg = voice_config(spec)
@@ -116,7 +117,8 @@ def google_tts(spec, api_key: str, out_mp3: str, _post=_post, _intervals=None) -
     with tempfile.TemporaryDirectory() as tmp:
         for i, ((a, b), scene) in enumerate(zip(spec.scene_char_ranges(), spec.scenes)):
             say = scene.say.strip()
-            ch, rate, frames = _read_wav(synthesize(say, api_key, cfg, _post=_post))
+            wav = synth(say) if synth else synthesize(say, api_key, cfg, _post=_post)
+            ch, rate, frames = _read_wav(wav)
             if fmt is None:
                 fmt = (ch, rate)
             elif fmt != (ch, rate):
@@ -155,4 +157,4 @@ def google_tts(spec, api_key: str, out_mp3: str, _post=_post, _intervals=None) -
                             "-b:a", "192k", out_mp3], check=True)
 
     words = timing._words_from_char_times(text, starts, ends)
-    return timing.Timeline(spec, words, t, f"google-tts:{cfg['name']}")
+    return timing.Timeline(spec, words, t, source or f"google-tts:{cfg['name']}")

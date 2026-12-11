@@ -94,7 +94,24 @@ def render_spec(raw, out_root="out", workers=4, log=print):
     with open(os.path.join(outdir, "spec.json"), "w", encoding="utf-8") as f:
         json.dump(raw, f, indent=1, ensure_ascii=False)
     mp3 = os.path.join(outdir, "voice.mp3")
-    tl = tts_google.google_tts(sp, key, mp3)
+    tl = None
+    if (os.environ.get("VOICE_ENGINE") or "").strip().lower() == "gemini":  # expressive Gemini voice, if it works
+        from . import tts_gemini
+        gkey = "".join((os.environ.get("GEMINI_API_KEY") or "").split())
+        cfg = tts_gemini.config(os.environ.get("GEMINI_TTS_MODEL"), os.environ.get("GEMINI_TTS_VOICE"))
+        try:
+            tl = tts_google.google_tts(sp, key, mp3, synth=lambda say: tts_gemini.synthesize(say, gkey, cfg),
+                                       source=f"gemini-tts:{cfg['model']}:{cfg['voice']}")
+            if tl.duration > MAX_SECONDS:
+                log(f"Gemini voice too long ({tl.duration:.1f}s) - using Google voice")
+                tl = None
+            else:
+                log(f"voice: Gemini TTS {cfg['model']} ({cfg['voice']})")
+        except Exception as e:  # noqa: BLE001 - never lose the video over the voice: fall back
+            log(f"Gemini voice failed ({e}) - using Google voice")
+            tl = None
+    if tl is None:
+        tl = tts_google.google_tts(sp, key, mp3)
     if tl.duration > MAX_SECONDS:  # a bit long: speak slightly faster instead of failing the slot
         g = sp.voice.setdefault("google", {})
         rate = round(min(1.2, float(g.get("rate") or 1.0) * tl.duration / (MAX_SECONDS - 2)), 2)
