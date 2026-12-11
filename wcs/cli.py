@@ -45,6 +45,17 @@ def get_timeline(sp, args, outdir):
             sys.exit("GOOGLE_TTS_API_KEY is not set")
         mp3 = os.path.join(outdir, "voice.mp3")
         return tts_google.google_tts(sp, key, mp3), mp3
+    if getattr(args, "gemini_tts", False):
+        from . import tts_gemini, tts_google
+        key = "".join(os.environ.get("GEMINI_API_KEY", "").split())
+        if not key:
+            sys.exit("GEMINI_API_KEY is not set")
+        cfg = tts_gemini.config(os.environ.get("GEMINI_TTS_MODEL"), os.environ.get("GEMINI_TTS_VOICE"))
+        mp3 = os.path.join(outdir, "voice.mp3")
+        tl = tts_google.google_tts(sp, "", mp3, synth=lambda say: tts_gemini.synthesize(say, key, cfg),
+                                   source=f"gemini-tts:{cfg['model']}:{cfg['voice']}")
+        print(f"voice: Gemini TTS {cfg['model']} ({cfg['voice']}), {tl.duration:.1f}s")
+        return tl, mp3
     if args.elevenlabs:
         key = os.environ.get("ELEVENLABS_API_KEY")
         if not key:
@@ -66,6 +77,7 @@ def main(argv=None):
         g.add_argument("--audio", help="existing voiceover mp3/wav")
         g.add_argument("--google-tts", action="store_true", help="generate voice via Google Cloud TTS")
         g.add_argument("--elevenlabs", action="store_true", help="generate voice via ElevenLabs API")
+        g.add_argument("--gemini-tts", action="store_true", help="generate voice via Gemini TTS (GEMINI_API_KEY)")
         g.add_argument("--estimate", action="store_true", help="no audio, estimated timing (default)")
         p.add_argument("--out", default="out")
         p.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2)))
