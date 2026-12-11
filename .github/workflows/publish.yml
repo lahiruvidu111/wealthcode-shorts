@@ -8,11 +8,11 @@ on:
         required: true
         default: "specs/d07_price_99.json"
       voice:
-        description: "google = generate the voice with Google TTS; silent = no voice (layout test)"
+        description: "google = Google TTS voice; gemini = expressive Gemini TTS voice; silent = no voice (layout test)"
         required: true
         default: "google"
         type: choice
-        options: [google, silent]
+        options: [google, gemini, silent]
       audio:
         description: "Optional: your own voiceover file in the repo (overrides the voice choice)"
         required: false
@@ -62,9 +62,12 @@ jobs:
       - name: Render video
         env:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           if [ -n "$AUDIO" ]; then
             python -m wcs render "$SPEC" --audio "$AUDIO" --workers 4
+          elif [ "$VOICE" = "gemini" ]; then
+            python -m wcs render "$SPEC" --gemini-tts --workers 4
           elif [ "$VOICE" = "google" ]; then
             python -m wcs render "$SPEC" --google-tts --workers 4
           else
