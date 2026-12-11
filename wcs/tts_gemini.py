@@ -18,8 +18,7 @@ from .tts_google import TTSError, _post
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 MODEL = "gemini-3.8-flash-tts"
 VOICE = "Charon"
-STYLE = ("Read this as a confident, upbeat YouTube Shorts narrator: clear, punchy, natural pace, "
-         "a little excitement on the surprising numbers")
+STYLE = "Say in an upbeat, confident voice"  # short, like Google's examples ("Say cheerfully: ..."), so it isn't read out
 MAX_SEC_PER_WORD = 0.75  # a normal read is ~0.3-0.45 s per word
 
 
@@ -38,8 +37,18 @@ def _wav(pcm: bytes, rate: int) -> bytes:
 
 
 def synthesize(text, api_key, cfg, _post=_post, retries=2, sleep=time.sleep):
-    """One scene -> WAV bytes (16-bit mono)."""
-    body = {"contents": [{"role": "user", "parts": [{"text": f"{cfg['style']}:\n{text}"}]}],
+    """One scene -> WAV bytes (16-bit mono). If the styled request comes back far too long (the style note was
+    read out), it is asked once more with the plain words only."""
+    try:
+        return _synth(f"{cfg['style']}: {text}" if cfg.get("style") else text, text, api_key, cfg, _post, retries, sleep)
+    except TTSError as e:
+        if not cfg.get("style") or "read extra text" not in str(e):
+            raise
+        return _synth(text, text, api_key, cfg, _post, retries, sleep)
+
+
+def _synth(prompt, text, api_key, cfg, _post, retries, sleep):
+    body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": cfg["voice"]}}}}}
     url = URL.format(model=cfg["model"])
