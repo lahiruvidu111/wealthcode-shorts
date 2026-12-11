@@ -834,6 +834,31 @@
   "publish_at": "2026-12-11T00:00:00Z",
   "fb_video_id": "1761810474911189",
   "tt_publish_id": null,
-  "playlist_id": "PLGzHXfsMHRQ4"
+  "playlist_id": "PLGzHXfsMHRQ4",
+  "comment_id": "UgyN5KxgTCY0NfpPF4B4AaABAg"
+ },
+ {
+  "id": "auto_20261212_0530",
+  "date": "2026-12-12",
+  "slot": "05:30",
+  "title": "Credit card grace period trap: pay in full? 💳 #credit #shorts",
+  "topic": "credit card grace period loss from trailing interest",
+  "theme": "alert",
+  "category": "debt and credit cards",
+  "trend": "",
+  "hook": "a side-by-side comparison (choice A vs choice B)",
+  "scene_types": [
+   "versus",
+   "checklist",
+   "flow",
+   "big_number",
+   "checklist",
+   "cta"
+  ],
+  "video_id": "KgM3z2v2SCA",
+  "publish_at": "2026-12-12T00:00:00Z",
+  "fb_video_id": "1481511847292034",
+  "tt_publish_id": null,
+  "playlist_id": "PLKD8Uw0lVp_0"
  }
 ]

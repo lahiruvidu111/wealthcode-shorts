@@ -1,0 +1,192 @@
+{
+ "id": "auto_20261212_0530",
+ "theme": "navy_gold",
+ "style": "hybrid",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "zero",
+  "grace",
+  "coffee",
+  "daily",
+  "full"
+ ],
+ "publish": {
+  "date": "2026-12-12",
+  "time": "05:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "Credit card grace period trap: pay in full? 💳 #credit #shorts",
+  "description": "Carrying just a $5 balance on your credit card can cancel your interest-free grace period instantly. Learn how credit card trailing interest works and why paying your statement balance in full every single month is crucial. Many US banks start charging daily interest on every new coffee or swipe the second you carry even a tiny balance. Do you pay your card balance in full every month? Comment below.\n\n#shorts #money #personalfinance #creditcard #debtfree #financetips #creditscore",
+  "tags": [
+   "credit card grace period",
+   "trailing interest credit card",
+   "credit card interest explained",
+   "how credit cards charge interest",
+   "credit card balance trap",
+   "credit card debt",
+   "personal finance",
+   "money tips",
+   "usa"
+  ],
+  "fb_caption": "Credit card grace period trap: carrying even $5 can trigger instant daily interest on every swipe. 💳 Most credit cards give you 21-25 days interest-free, but only if your balance was zero. Leave a small balance, and your grace period disappears completely. Do you pay your statement in full every month? Not financial advice. #creditcards #debtfree #moneytips #personalfinance #reels",
+  "topic": "credit card grace period loss from trailing interest",
+  "category": "debt and credit cards",
+  "hook": "a side-by-side comparison (choice A vs choice B)",
+  "hook_text": "ZERO GRACE PERIOD",
+  "title_text": "",
+  "trend": ""
+ },
+ "scenes": [
+  {
+   "type": "versus",
+   "say": "Pay in full or leave five dollars? The difference is shocking.",
+   "params": {
+    "left": {
+     "label": "Paid in Full",
+     "value": "$0 Due",
+     "sub": "Grace period active",
+     "tone": "good"
+    },
+    "right": {
+     "label": "Carried",
+     "value": "$5 Due",
+     "sub": "Grace period lost",
+     "tone": "bad"
+    },
+    "left_at": 0,
+    "right_at": "@leave",
+    "highlight": "right",
+    "highlight_at": "@shocking",
+    "verdict": {
+     "text": "TRAP TRIGGERED",
+     "tone": "bad",
+     "at": "@shocking"
+    }
+   },
+   "emoji": "💳"
+  },
+  {
+   "type": "checklist",
+   "say": "Most cards give twenty-one days interest free, but only if your balance stays zero.",
+   "headline": "The Grace Period Rule",
+   "tag": "HOW IT WORKS",
+   "params": {
+    "items": [
+     {
+      "text": "Pay statement in full",
+      "at": "@cards"
+     },
+     {
+      "text": "Get 21 interest-free days",
+      "at": "@interest"
+     },
+     {
+      "text": "Carry $1: Grace period gone",
+      "at": "@zero"
+     }
+    ],
+    "style": "cross"
+   },
+   "emoji": "⏳"
+  },
+  {
+   "type": "flow",
+   "say": "Carry five dollars, and interest starts on every new purchase the exact second you swipe.",
+   "headline": "Instant Interest",
+   "tag": "THE NUMBERS",
+   "params": {
+    "from": {
+     "label": "Your Card",
+     "icon": "card"
+    },
+    "to": {
+     "label": "Daily Interest",
+     "icon": "bank"
+    },
+    "coins": 6,
+    "start_at": "@starts",
+    "end_at": "@swipe",
+    "counter": {
+     "from": 0,
+     "to": 28,
+     "prefix": "$",
+     "label": "Extra APR charges",
+     "tone": "bad"
+    }
+   },
+   "emoji": "💸"
+  },
+  {
+   "type": "big_number",
+   "say": "That tiny leftover balance can add hundreds in surprise interest across a single year.",
+   "headline": "Trailing Interest",
+   "tag": "THE TWIST",
+   "params": {
+    "value": 180,
+    "from": 5,
+    "prefix": "+$",
+    "decimals": 0,
+    "count_at": "@hundreds",
+    "count_dur": 1.2,
+    "size": 200,
+    "y": 680,
+    "label_top": "Annual trailing interest",
+    "label_bottom": "On ordinary everyday swipes",
+    "label_bottom_at": "@year",
+    "tone": "bad"
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "NO GRACE",
+     "tone": "bad",
+     "at": "@surprise",
+     "x": 540,
+     "y": 980
+    }
+   ],
+   "emoji": "😱"
+  },
+  {
+   "type": "checklist",
+   "say": "Always pay the statement balance to keep your grace period alive.",
+   "headline": "The Fix",
+   "tag": "SMART HABIT",
+   "params": {
+    "items": [
+     {
+      "text": "Turn on autopay",
+      "at": "@Always"
+     },
+     {
+      "text": "Select 'Statement Balance'",
+      "at": "@statement"
+     },
+     {
+      "text": "Keep 0% grace period",
+      "at": "@alive"
+     }
+    ],
+    "style": "check"
+   },
+   "emoji": "💡"
+  },
+  {
+   "type": "cta",
+   "say": "Do you pay your full credit card balance every month? Comment below.",
+   "params": {
+    "line1": "Do you pay in full",
+    "line2": "every month?",
+    "sub_at": "@Comment"
+   },
+   "emoji": "📱"
+  }
+ ]
+}
