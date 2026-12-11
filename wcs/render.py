@@ -19,6 +19,15 @@ DRIFT = 0.018      # slow camera drift (zoom in by 1.8% across a scene) - keeps 
 LOOP = 0.25        # last 0.25 s cross-fades into the first frame so replays feel seamless
 HOOK_PUNCH = 0.10  # scene 1 opens with a zoom-out from 110% -> 100% over 0.7 s: the very first frame moves
 HOOK_BOTTOM = 440  # the scene-1 hook title (two lines from y=150) ends above this
+
+
+def overlay_bottom(c, ov):
+    """Lowest y a stamp / badge / callout overlay reaches (same sizes as draw_overlays), so the hybrid emoji
+    is placed below it instead of under it."""
+    kind = ov.get("kind", "badge")
+    size = ov.get("size", 64 if kind == "stamp" else 52)
+    h = size * (1.9 if kind == "stamp" else 1.8 if kind == "callout" else (2.6 if ov.get("sub") else 1.8))
+    return float(ov.get("y", 900)) + h / 2
 PREROLL = 0.45     # scene 1 is drawn this far into its animations, so the very first frame is already complete
                    # (a frame that pops in from empty is what viewers swipe past)
 KB_ZOOM = 0.10     # illustrated style: Ken Burns zoom across a scene (100% -> 110%)
@@ -199,7 +208,7 @@ class Composer:
                 top = max(top, HOOK_BOTTOM)
             t.owner = f"scene:{sc.type}"
             REGISTRY[sc.type](t, end, self.ctxs[idx], top)
-            used = [bx[3] for bx in t.text_boxes] + [t.low_y]
+            used = [bx[3] for bx in t.text_boxes] + [t.low_y] + [overlay_bottom(t, ov) for ov in sc.overlays or []]
             cache[idx] = max(used) if max(used) > 0 else 650
         return cache[idx]
 
