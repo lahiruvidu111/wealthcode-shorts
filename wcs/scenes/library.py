@@ -244,10 +244,15 @@ def bar_chart(c, t, ctx, top):
         col = th.accent if i == hl else th.blue
         c.rect(x0 + i * bw + 10, base - bh, bw - 20, bh, col, r=10)
         lab = b.get("label", "")
-        c.text(x0 + i * bw + bw / 2, base + 34, lab, c.fit_size(lab, 26, bw - 6, "body"), th.muted, role="body")
+        c.text(x0 + i * bw + bw / 2, base + 34, lab, c.fit_size(lab, 28, bw - 6, "body"), th.text, role="body",
+               stroke=3)
         if p.get("show_values") and g >= 1:
             val = fmt_money(b["value"], p.get("prefix", ""), p.get("suffix", ""))
-            c.text(x0 + i * bw + bw / 2, base - bh - 28, val, c.fit_size(val, 30, bw - 6), th.text)
+            vy = base - bh - 28
+            thv = (p.get("threshold") or {}).get("value")
+            if thv is not None and abs(vy - (base - (h - 60) * thv / vmax)) < 26:  # don't sit on the dashed line
+                vy = base - (h - 60) * thv / vmax - 30
+            c.text(x0 + i * bw + bw / 2, vy, val, c.fit_size(val, 30, bw - 6), th.text, stroke=3)
     thr = p.get("threshold")
     if thr:
         at = ctx.cue(thr.get("at"), 1.5)
@@ -255,12 +260,15 @@ def bar_chart(c, t, ctx, top):
         if q > 0:
             ly = base - (h - 60) * thr["value"] / vmax
             c.dashed((x0, ly), (lerp(x0, x0 + w, q), ly), th.accent, 7)
-            if q >= 1 and thr.get("label"):
-                lw = c.text_width(thr["label"], 32) + 50
-                c.rect(x0 + w - lw, ly - 80, lw, 64, th.accent, r=16)
-                c.text(x0 + w - lw / 2, ly - 48, thr["label"], 32, th.card_ink)
+            if q >= 1 and thr.get("label"):  # a legend in the title row: never on top of the bars' values
+                lab = thr["label"]
+                lw = c.text_width(lab, 28, "body")
+                tw = c.text_width(p.get("title") or "", 32, "body")
+                ry = y0 - 20 if tw + lw + 110 < w else y0 + 22  # its own row when the title is long
+                c.dashed((x0 + w - lw - 80, ry), (x0 + w - lw - 24, ry), th.accent, 6)
+                c.text(x0 + w, ry, lab, 28, th.text, anchor="rm", role="body", stroke=3)
     if p.get("note"):
-        c.text(W / 2, base + 100, p["note"], 30, th.accent, role="body")
+        c.text(W / 2, base + 100, p["note"], 30, th.text, role="body", stroke=3)
 
 
 # ------------------------------------------------------------------ statement
@@ -403,7 +411,7 @@ def flow(c, t, ctx, top):
     if cnt:
         k = ease_in_out(prog(t, st, en))
         v = lerp(cnt.get("from", 0), cnt["to"], k)
-        c.text(W / 2, y + 330, cnt.get("label", ""), 40, th.muted, role="body")
+        c.text(W / 2, y + 330, cnt.get("label", ""), 40, th.text, role="body", stroke=3)
         c.text(W / 2, y + 430, fmt_money(v, cnt.get("prefix", "$")), 96, th.tone(cnt.get("tone", "bad")),
                stroke=text_stroke(th))
 
