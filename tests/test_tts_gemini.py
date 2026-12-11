@@ -23,7 +23,8 @@ class FakeGeminiTTS:
         self.bodies.append(body)
         if self.status != 200:
             return self.status, {"error": {"message": "busy"}}
-        text = body["contents"][0]["parts"][0]["text"].split(":\n", 1)[1]
+        full = body["contents"][0]["parts"][0]["text"]
+        text = full.split(": ", 1)[1] if full.startswith(tts_gemini.STYLE) else full
         phrases = [p.strip() for p in text.replace(",", ".").split(".") if p.strip()]
         pcm = pcm_of(tone_wav(phrases)) + b"\x00\x00" * int(self.extra * RATE)
         return 200, {"candidates": [{"content": {"parts": [{"inlineData": {
@@ -36,14 +37,28 @@ def test_request_asks_for_audio_with_the_voice_and_a_style_note():
     body = fake.bodies[0]
     assert body["generationConfig"]["responseModalities"] == ["AUDIO"]
     assert body["generationConfig"]["speechConfig"]["voiceConfig"]["prebuiltVoiceConfig"]["voiceName"] == "Charon"
-    assert body["contents"][0]["parts"][0]["text"].endswith(":\nShampoo is cheap.")
+    assert body["contents"][0]["parts"][0]["text"] == tts_gemini.STYLE + ": Shampoo is cheap."
     with wave.open(io.BytesIO(wav)) as w:
         assert (w.getnchannels(), w.getsampwidth(), w.getframerate()) == (1, 2, RATE)
 
 
-def test_clip_far_too_long_for_its_words_is_rejected():
+def test_clip_far_too_long_for_its_words_is_rejected_after_a_plain_retry():
+    fake = FakeGeminiTTS(extra_seconds=8)
     with pytest.raises(tts_google.TTSError, match="read extra text"):
-        tts_gemini.synthesize("Shampoo is cheap.", "GKEY", tts_gemini.config(), _post=FakeGeminiTTS(extra_seconds=8))
+        tts_gemini.synthesize("Shampoo is cheap.", "GKEY", tts_gemini.config(), _post=fake)
+    assert [b["contents"][0]["parts"][0]["text"] for b in fake.bodies] == [
+        tts_gemini.STYLE + ": Shampoo is cheap.", "Shampoo is cheap."]
+
+
+def test_style_read_aloud_falls_back_to_the_plain_words():
+    class StyleReadAloud(FakeGeminiTTS):
+        def __call__(self, url, headers, body):
+            styled = body["contents"][0]["parts"][0]["text"].startswith(tts_gemini.STYLE)
+            self.extra = 8 if styled else 0
+            return super().__call__(url, headers, body)
+    fake = StyleReadAloud()
+    wav = tts_gemini.synthesize("Shampoo is cheap.", "GKEY", tts_gemini.config(), _post=fake)
+    assert len(fake.bodies) == 2 and wav[:4] == b"RIFF"
 
 
 def test_busy_api_is_retried_then_reported():
