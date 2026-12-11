@@ -23,6 +23,16 @@ on:
         default: ""
         type: choice
         options: ["", classic, illustrated]
+      voice:
+        description: "google = current voice; gemini = expressive Gemini voice (falls back to google if it fails)"
+        required: false
+        default: ""
+        type: choice
+        options: ["", google, gemini]
+      model:
+        description: "writer model(s), comma separated, e.g. gemini-4-hydrogen,gemini-3.8-flash (blank = default)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -38,6 +48,8 @@ jobs:
     env:
       MODE: ${{ github.event.inputs.mode || 'scheduled' }}
       STYLE: ${{ github.event.inputs.style || vars.STYLE || 'classic' }}
+      VOICE_ENGINE: ${{ github.event.inputs.voice || vars.VOICE_ENGINE || 'google' }}
+      GEMINI_MODEL: ${{ github.event.inputs.model || vars.GEMINI_MODEL || '' }}
       PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v4
