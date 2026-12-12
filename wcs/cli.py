@@ -130,7 +130,14 @@ def main(argv=None):
     pw = sub.add_parser("weekly", help="build + upload the weekly long video from this week's Shorts")
     pw.add_argument("--mode", choices=["scheduled", "test"], default="scheduled")
     pw.add_argument("--time", default="18:30", help="publish time (Sri Lanka) for scheduled mode")
+    pv = sub.add_parser("voice", help="voice only (for the 3D shorts): spec -> <out>/voice.wav + words.json")
+    pv.add_argument("spec")
+    pv.add_argument("--out", required=True)
+    pv.add_argument("--engine", choices=["gemini", "google"], default="gemini")
     args = ap.parse_args(argv)
+
+    if args.cmd == "voice":
+        return _voice_only(args)
 
     if args.cmd == "weekly":
         from . import weekly
@@ -489,4 +496,38 @@ def _signin_extra(key):
         with open(summary, "a", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")
     print(f"Signed in as {ch_title}. Secrets saved.")
+    return 0
+
+
+def _voice_only(args):
+    """Narration for a short rendered elsewhere (the 3D cartoon shorts): voice.wav + words.json (word, start, end,
+    scene) + scenes.json (each line's start/end), using the same scene-by-scene voice code as the daily Shorts."""
+    from . import spec as specmod, tts_google
+    sp = specmod.load(args.spec)
+    os.makedirs(args.out, exist_ok=True)
+    wav = os.path.join(args.out, "voice.wav")
+    if args.engine == "gemini":
+        from . import tts_gemini
+        key = "".join(os.environ.get("GEMINI_API_KEY", "").split())
+        if not key:
+            sys.exit("GEMINI_API_KEY is not set")
+        cfg = tts_gemini.config(os.environ.get("GEMINI_TTS_MODEL"), os.environ.get("GEMINI_TTS_VOICE"))
+        tl = tts_google.google_tts(sp, "", wav, synth=lambda say: tts_gemini.synthesize(say, key, cfg),
+                                   source=f"gemini-tts:{cfg['model']}:{cfg['voice']}")
+    else:
+        key = "".join(os.environ.get("GOOGLE_TTS_API_KEY", "").split())
+        if not key:
+            sys.exit("GOOGLE_TTS_API_KEY is not set")
+        tl = tts_google.google_tts(sp, key, wav)
+    words = [{"w": w.text, "start": round(w.start, 3), "end": round(w.end, 3), "scene": i}
+             for i, ws in enumerate(tl.scene_words) for w in ws]
+    scenes = [{"say": sc.say, "start": round(ws[0].start, 3), "end": round(ws[-1].end, 3)}
+              for sc, ws in zip(sp.scenes, tl.scene_words)]
+    with open(os.path.join(args.out, "words.json"), "w", encoding="utf-8") as f:
+        json.dump({"source": tl.source, "speech_end": round(tl.speech_end, 3), "words": words}, f, indent=1)
+    with open(os.path.join(args.out, "scenes.json"), "w", encoding="utf-8") as f:
+        json.dump(scenes, f, indent=1)
+    print(f"voice: {tl.source}, {tl.speech_end:.1f}s, {len(words)} words -> {args.out}")
+    for i, sc in enumerate(scenes):
+        print(f"  {i + 1:2d}. {sc['start']:6.2f}-{sc['end']:6.2f}  {sc['say']}")
     return 0
