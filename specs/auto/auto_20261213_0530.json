@@ -1,0 +1,187 @@
+{
+ "id": "auto_20261213_0530",
+ "theme": "navy_gold",
+ "style": "hybrid",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "trap",
+  "steal",
+  "decoy",
+  "eight",
+  "small"
+ ],
+ "publish": {
+  "date": "2026-12-13",
+  "time": "05:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "Decoy pricing trick: why you buy large #psychology #shorts",
+  "description": "Decoy pricing trick explained: why movie theatres and coffee shops add a middle option just to force you to spend more. Learn how asymmetric dominance manipulates your brain into picking the expensive size, and the 1-second mental trick to stop overpaying today. What decoy price got you recently? Comment below! #shorts #money #personalfinance #marketingtricks #decoypricing #spendinghabits",
+  "tags": [
+   "decoy pricing",
+   "decoy effect",
+   "marketing tricks",
+   "spending psychology",
+   "popcorn pricing trick",
+   "why you buy large",
+   "asymmetric dominance effect",
+   "consumer psychology",
+   "personal finance",
+   "money tips",
+   "usa"
+  ],
+  "fb_caption": "Decoy pricing trick: why you buy the large size without even realising it. 🍿 That middle $7 popcorn only exists to make the $8 bucket feel like a steal compared to the $4 small. Over 24 movies a year, that tiny decoy trick costs you $96 extra on snacks you didn't even want. Have you fallen for this pricing trap? Not financial advice. #marketingtricks #spendingpsychology #personalfinance #reels",
+  "topic": "decoy pricing trick",
+  "category": "spending psychology and marketing tricks",
+  "hook": "a myth stated, then busted",
+  "hook_text": "$8 IS A TRAP",
+  "title_text": "",
+  "trend": ""
+ },
+ "scenes": [
+  {
+   "type": "versus",
+   "emoji": "🍿",
+   "say": "Myth: large popcorn is a bargain. Reality: it's a decoy trap.",
+   "params": {
+    "left": {
+     "label": "Small",
+     "value": "$4",
+     "tone": "neutral"
+    },
+    "right": {
+     "label": "Large",
+     "value": "$8",
+     "sub": "Real target",
+     "tone": "bad"
+    },
+    "left_at": 0,
+    "right_at": "@bargain",
+    "highlight": "right",
+    "highlight_at": "@decoy"
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "BAIT",
+     "tone": "bad",
+     "at": "@trap",
+     "x": 750,
+     "y": 700
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "emoji": "🧠",
+   "say": "Stores insert a medium for seven dollars just to make eight look cheap.",
+   "headline": "The Decoy Effect",
+   "params": {
+    "title": "Snack Menu",
+    "rows": [
+     {
+      "name": "Small size",
+      "amount": "$4.00"
+     },
+     {
+      "name": "Medium (Decoy)",
+      "amount": "$7.00"
+     },
+     {
+      "name": "Large size",
+      "amount": "$8.00"
+     }
+    ],
+    "highlight": 1,
+    "highlight_at": "@medium",
+    "total": {
+     "label": "Gap",
+     "amount": "+$1.00",
+     "at": "@eight",
+     "tone": "accent"
+    }
+   }
+  },
+  {
+   "type": "flow",
+   "emoji": "💸",
+   "say": "Nobody buys the medium. It just steers your four dollars into eight.",
+   "params": {
+    "from": {
+     "label": "Your wallet",
+     "icon": "wallet"
+    },
+    "to": {
+     "label": "Cash register",
+     "icon": "store"
+    },
+    "coins": 4,
+    "start_at": "@steers",
+    "end_at": "@eight",
+    "counter": {
+     "from": 4,
+     "to": 8,
+     "prefix": "$",
+     "label": "Spent",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "big_number",
+   "emoji": "📅",
+   "say": "That extra four bucks twice a month burns nearly a hundred dollars yearly.",
+   "params": {
+    "value": 96,
+    "from": 0,
+    "prefix": "$",
+    "decimals": 0,
+    "count_at": "@hundred",
+    "count_dur": 1,
+    "size": 200,
+    "y": 760,
+    "label_top": "Annual waste on decoys",
+    "label_bottom": "$4 x 24 trips = $96",
+    "label_bottom_at": "@yearly",
+    "tone": "bad"
+   }
+  },
+  {
+   "type": "checklist",
+   "emoji": "💡",
+   "say": "The fix: ignore the middle choice and order only what you actually eat.",
+   "headline": "Beat the decoy",
+   "params": {
+    "items": [
+     {
+      "text": "Ignore the middle size",
+      "at": "@middle"
+     },
+     {
+      "text": "Buy only what fills you",
+      "at": "@actually"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "cta",
+   "emoji": "🎯",
+   "say": "What menu item always tricks you into sizing up? Comment below.",
+   "params": {
+    "line1": "What decoy trap",
+    "line2": "fooled you?",
+    "sub": "Comment below",
+    "sub_at": "@comment"
+   }
+  }
+ ]
+}

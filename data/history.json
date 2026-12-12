@@ -859,6 +859,31 @@
   "publish_at": "2026-12-12T00:00:00Z",
   "fb_video_id": "1481511847292034",
   "tt_publish_id": null,
-  "playlist_id": "PLKD8Uw0lVp_0"
+  "playlist_id": "PLKD8Uw0lVp_0",
+  "comment_id": "UgyOHmm--HmK9bDGwQt4AaABAg"
+ },
+ {
+  "id": "auto_20261213_0530",
+  "date": "2026-12-13",
+  "slot": "05:30",
+  "title": "Decoy pricing trick: why you buy large #psychology #shorts",
+  "topic": "decoy pricing trick",
+  "theme": "paper",
+  "category": "spending psychology and marketing tricks",
+  "trend": "",
+  "hook": "a myth stated, then busted",
+  "scene_types": [
+   "versus",
+   "statement",
+   "flow",
+   "big_number",
+   "checklist",
+   "cta"
+  ],
+  "video_id": "4jGZor-D934",
+  "publish_at": "2026-12-13T00:00:00Z",
+  "fb_video_id": "1160783926658224",
+  "tt_publish_id": null,
+  "playlist_id": "PLYCaBVvUhMGI"
  }
 ]
