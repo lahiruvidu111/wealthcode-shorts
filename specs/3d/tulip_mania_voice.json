@@ -1,0 +1,53 @@
+{
+  "id": "3d_tulip_mania",
+  "theme": "paper",
+  "tail": 0.8,
+  "voice": {
+    "google": {
+      "name": "en-US-Chirp3-HD-Charon",
+      "gap": 0.22
+    }
+  },
+  "scenes": [
+    {
+      "type": "story_text",
+      "say": "In 1637, a Dutchman agreed to pay the price of a house for one tulip bulb."
+    },
+    {
+      "type": "story_text",
+      "say": "In Haarlem, everyone is trading tulips. Not flowers. Paper promising flowers."
+    },
+    {
+      "type": "story_text",
+      "say": "They called it windhandel. Air trade."
+    },
+    {
+      "type": "story_text",
+      "say": "One contract changes hands five times, and the price climbs every time."
+    },
+    {
+      "type": "story_text",
+      "say": "Then, on February 3rd, an auctioneer names his price, and nobody raises a hand."
+    },
+    {
+      "type": "story_text",
+      "say": "He lowers it. Silence. Lowers it again. Nothing."
+    },
+    {
+      "type": "story_text",
+      "say": "Within days, the paper is worth almost nothing."
+    },
+    {
+      "type": "story_text",
+      "say": "You see, a price only holds while people believe a bigger fool is coming."
+    },
+    {
+      "type": "story_text",
+      "say": "When the fools ran out, so did the money."
+    },
+    {
+      "type": "story_text",
+      "say": "But historians found almost nobody went broke. The biggest bubble was the story."
+    }
+  ]
+}
