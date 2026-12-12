@@ -100,3 +100,30 @@ def test_billing_error_is_explained(tmp_path):
 def test_missing_key():
     with pytest.raises(tts_google.TTSError):
         tts_google.google_tts(specmod.load(SPEC), "", "x.mp3")
+
+
+def test_fast_pace_cuts_pauses_and_speeds_up(tmp_path):
+    slow = {**SPEC, "voice": {"google": {"name": "en-US-Chirp3-HD-Kore", "gap": 0.25}}}
+    fast = {**SPEC, "voice": {"pace": "fast", "google": {"name": "en-US-Chirp3-HD-Kore", "gap": 0.25}}}
+
+    def synth(say):  # long pauses between phrases, slow speech
+        phrases = [p.strip() for p in say.replace(",", ".").split(".") if p.strip()]
+        return tone_wav(phrases, pause=0.7, cps=8.0)
+
+    a = tts_google.google_tts(specmod.load(slow), "", str(tmp_path / "a.wav"), synth=synth)
+    b = tts_google.google_tts(specmod.load(fast), "", str(tmp_path / "b.wav"), synth=synth)
+    assert b.speech_end < a.speech_end * 0.75
+    words = len(specmod.load(fast).full_script.split())
+    assert words / b.speech_end > words / a.speech_end * 1.3
+    starts = [w.start for w in b.words]
+    assert starts == sorted(starts) and b.words[-1].end <= b.speech_end + 1e-6
+    import subprocess
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                str(tmp_path / "b.wav")], capture_output=True, text=True).stdout)
+    assert abs(dur - b.speech_end) < 0.08  # the audio and the word times agree after the speed-up
+
+
+def test_tempo_is_gentle():
+    assert tts_google.tempo_for(75, 25) == 1.0          # already 3 words/s
+    assert tts_google.tempo_for(75, 37) == 1.35         # capped
+    assert 1.0 < tts_google.tempo_for(75, 28) < 1.35
