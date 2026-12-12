@@ -1,0 +1,672 @@
+{
+ "source": "google-tts:en-US-Chirp3-HD-Charon",
+ "speech_end": 42.803,
+ "words": [
+  {
+   "w": "In",
+   "start": 0.0,
+   "end": 0.133,
+   "scene": 0
+  },
+  {
+   "w": "1637,",
+   "start": 0.199,
+   "end": 0.531,
+   "scene": 0
+  },
+  {
+   "w": "a",
+   "start": 0.598,
+   "end": 0.664,
+   "scene": 0
+  },
+  {
+   "w": "Dutchman",
+   "start": 0.731,
+   "end": 1.262,
+   "scene": 0
+  },
+  {
+   "w": "agreed",
+   "start": 1.328,
+   "end": 1.727,
+   "scene": 0
+  },
+  {
+   "w": "to",
+   "start": 1.793,
+   "end": 1.926,
+   "scene": 0
+  },
+  {
+   "w": "pay",
+   "start": 1.993,
+   "end": 2.192,
+   "scene": 0
+  },
+  {
+   "w": "the",
+   "start": 2.258,
+   "end": 2.458,
+   "scene": 0
+  },
+  {
+   "w": "price",
+   "start": 2.524,
+   "end": 2.856,
+   "scene": 0
+  },
+  {
+   "w": "of",
+   "start": 2.923,
+   "end": 3.055,
+   "scene": 0
+  },
+  {
+   "w": "a",
+   "start": 3.122,
+   "end": 3.188,
+   "scene": 0
+  },
+  {
+   "w": "house",
+   "start": 3.255,
+   "end": 3.587,
+   "scene": 0
+  },
+  {
+   "w": "for",
+   "start": 3.653,
+   "end": 3.852,
+   "scene": 0
+  },
+  {
+   "w": "one",
+   "start": 3.919,
+   "end": 4.118,
+   "scene": 0
+  },
+  {
+   "w": "tulip",
+   "start": 4.184,
+   "end": 4.517,
+   "scene": 0
+  },
+  {
+   "w": "bulb.",
+   "start": 4.583,
+   "end": 4.915,
+   "scene": 0
+  },
+  {
+   "w": "In",
+   "start": 5.275,
+   "end": 5.381,
+   "scene": 1
+  },
+  {
+   "w": "Haarlem,",
+   "start": 5.433,
+   "end": 5.856,
+   "scene": 1
+  },
+  {
+   "w": "everyone",
+   "start": 5.909,
+   "end": 6.331,
+   "scene": 1
+  },
+  {
+   "w": "is",
+   "start": 6.384,
+   "end": 6.49,
+   "scene": 1
+  },
+  {
+   "w": "trading",
+   "start": 6.542,
+   "end": 6.912,
+   "scene": 1
+  },
+  {
+   "w": "tulips.",
+   "start": 6.965,
+   "end": 7.334,
+   "scene": 1
+  },
+  {
+   "w": "Not",
+   "start": 8.304,
+   "end": 8.475,
+   "scene": 1
+  },
+  {
+   "w": "flowers.",
+   "start": 8.532,
+   "end": 8.987,
+   "scene": 1
+  },
+  {
+   "w": "Paper",
+   "start": 9.573,
+   "end": 9.861,
+   "scene": 1
+  },
+  {
+   "w": "promising",
+   "start": 9.918,
+   "end": 10.436,
+   "scene": 1
+  },
+  {
+   "w": "flowers.",
+   "start": 10.493,
+   "end": 10.954,
+   "scene": 1
+  },
+  {
+   "w": "They",
+   "start": 11.314,
+   "end": 11.462,
+   "scene": 2
+  },
+  {
+   "w": "called",
+   "start": 11.499,
+   "end": 11.722,
+   "scene": 2
+  },
+  {
+   "w": "it",
+   "start": 11.759,
+   "end": 11.833,
+   "scene": 2
+  },
+  {
+   "w": "windhandel.",
+   "start": 11.87,
+   "end": 12.279,
+   "scene": 2
+  },
+  {
+   "w": "Air",
+   "start": 12.903,
+   "end": 13.116,
+   "scene": 2
+  },
+  {
+   "w": "trade.",
+   "start": 13.186,
+   "end": 13.611,
+   "scene": 2
+  },
+  {
+   "w": "One",
+   "start": 13.871,
+   "end": 14.025,
+   "scene": 3
+  },
+  {
+   "w": "contract",
+   "start": 14.077,
+   "end": 14.488,
+   "scene": 3
+  },
+  {
+   "w": "changes",
+   "start": 14.539,
+   "end": 14.899,
+   "scene": 3
+  },
+  {
+   "w": "hands",
+   "start": 14.95,
+   "end": 15.207,
+   "scene": 3
+  },
+  {
+   "w": "five",
+   "start": 15.258,
+   "end": 15.464,
+   "scene": 3
+  },
+  {
+   "w": "times,",
+   "start": 15.515,
+   "end": 15.824,
+   "scene": 3
+  },
+  {
+   "w": "and",
+   "start": 16.408,
+   "end": 16.531,
+   "scene": 3
+  },
+  {
+   "w": "the",
+   "start": 16.573,
+   "end": 16.696,
+   "scene": 3
+  },
+  {
+   "w": "price",
+   "start": 16.737,
+   "end": 16.943,
+   "scene": 3
+  },
+  {
+   "w": "climbs",
+   "start": 16.984,
+   "end": 17.231,
+   "scene": 3
+  },
+  {
+   "w": "every",
+   "start": 17.273,
+   "end": 17.479,
+   "scene": 3
+  },
+  {
+   "w": "time.",
+   "start": 17.52,
+   "end": 17.726,
+   "scene": 3
+  },
+  {
+   "w": "Then,",
+   "start": 18.086,
+   "end": 18.431,
+   "scene": 4
+  },
+  {
+   "w": "on",
+   "start": 18.5,
+   "end": 18.638,
+   "scene": 4
+  },
+  {
+   "w": "February",
+   "start": 18.708,
+   "end": 19.26,
+   "scene": 4
+  },
+  {
+   "w": "3rd,",
+   "start": 19.329,
+   "end": 19.606,
+   "scene": 4
+  },
+  {
+   "w": "an",
+   "start": 20.127,
+   "end": 20.223,
+   "scene": 4
+  },
+  {
+   "w": "auctioneer",
+   "start": 20.271,
+   "end": 20.751,
+   "scene": 4
+  },
+  {
+   "w": "names",
+   "start": 20.799,
+   "end": 21.039,
+   "scene": 4
+  },
+  {
+   "w": "his",
+   "start": 21.087,
+   "end": 21.231,
+   "scene": 4
+  },
+  {
+   "w": "price,",
+   "start": 21.279,
+   "end": 21.567,
+   "scene": 4
+  },
+  {
+   "w": "and",
+   "start": 22.006,
+   "end": 22.15,
+   "scene": 4
+  },
+  {
+   "w": "nobody",
+   "start": 22.198,
+   "end": 22.487,
+   "scene": 4
+  },
+  {
+   "w": "raises",
+   "start": 22.535,
+   "end": 22.823,
+   "scene": 4
+  },
+  {
+   "w": "a",
+   "start": 22.872,
+   "end": 22.92,
+   "scene": 4
+  },
+  {
+   "w": "hand.",
+   "start": 22.968,
+   "end": 23.208,
+   "scene": 4
+  },
+  {
+   "w": "He",
+   "start": 23.568,
+   "end": 23.645,
+   "scene": 5
+  },
+  {
+   "w": "lowers",
+   "start": 23.684,
+   "end": 23.915,
+   "scene": 5
+  },
+  {
+   "w": "it.",
+   "start": 23.953,
+   "end": 24.069,
+   "scene": 5
+  },
+  {
+   "w": "Silence.",
+   "start": 24.664,
+   "end": 25.179,
+   "scene": 5
+  },
+  {
+   "w": "Lowers",
+   "start": 25.996,
+   "end": 26.278,
+   "scene": 5
+  },
+  {
+   "w": "it",
+   "start": 26.325,
+   "end": 26.418,
+   "scene": 5
+  },
+  {
+   "w": "again.",
+   "start": 26.465,
+   "end": 26.747,
+   "scene": 5
+  },
+  {
+   "w": "Nothing.",
+   "start": 27.292,
+   "end": 27.729,
+   "scene": 5
+  },
+  {
+   "w": "Within",
+   "start": 27.989,
+   "end": 28.318,
+   "scene": 6
+  },
+  {
+   "w": "days,",
+   "start": 28.373,
+   "end": 28.647,
+   "scene": 6
+  },
+  {
+   "w": "the",
+   "start": 28.702,
+   "end": 28.866,
+   "scene": 6
+  },
+  {
+   "w": "paper",
+   "start": 28.921,
+   "end": 29.195,
+   "scene": 6
+  },
+  {
+   "w": "is",
+   "start": 29.25,
+   "end": 29.36,
+   "scene": 6
+  },
+  {
+   "w": "worth",
+   "start": 29.414,
+   "end": 29.689,
+   "scene": 6
+  },
+  {
+   "w": "almost",
+   "start": 29.743,
+   "end": 30.072,
+   "scene": 6
+  },
+  {
+   "w": "nothing.",
+   "start": 30.127,
+   "end": 30.566,
+   "scene": 6
+  },
+  {
+   "w": "You",
+   "start": 30.826,
+   "end": 30.979,
+   "scene": 7
+  },
+  {
+   "w": "see,",
+   "start": 31.03,
+   "end": 31.233,
+   "scene": 7
+  },
+  {
+   "w": "a",
+   "start": 31.284,
+   "end": 31.335,
+   "scene": 7
+  },
+  {
+   "w": "price",
+   "start": 31.386,
+   "end": 31.641,
+   "scene": 7
+  },
+  {
+   "w": "only",
+   "start": 31.692,
+   "end": 31.895,
+   "scene": 7
+  },
+  {
+   "w": "holds",
+   "start": 31.946,
+   "end": 32.201,
+   "scene": 7
+  },
+  {
+   "w": "while",
+   "start": 32.252,
+   "end": 32.507,
+   "scene": 7
+  },
+  {
+   "w": "people",
+   "start": 32.558,
+   "end": 32.863,
+   "scene": 7
+  },
+  {
+   "w": "believe",
+   "start": 32.914,
+   "end": 33.271,
+   "scene": 7
+  },
+  {
+   "w": "a",
+   "start": 33.322,
+   "end": 33.373,
+   "scene": 7
+  },
+  {
+   "w": "bigger",
+   "start": 33.424,
+   "end": 33.729,
+   "scene": 7
+  },
+  {
+   "w": "fool",
+   "start": 33.78,
+   "end": 33.984,
+   "scene": 7
+  },
+  {
+   "w": "is",
+   "start": 34.035,
+   "end": 34.137,
+   "scene": 7
+  },
+  {
+   "w": "coming.",
+   "start": 34.188,
+   "end": 34.544,
+   "scene": 7
+  },
+  {
+   "w": "When",
+   "start": 34.904,
+   "end": 35.09,
+   "scene": 8
+  },
+  {
+   "w": "the",
+   "start": 35.137,
+   "end": 35.276,
+   "scene": 8
+  },
+  {
+   "w": "fools",
+   "start": 35.322,
+   "end": 35.555,
+   "scene": 8
+  },
+  {
+   "w": "ran",
+   "start": 35.601,
+   "end": 35.741,
+   "scene": 8
+  },
+  {
+   "w": "out,",
+   "start": 35.787,
+   "end": 35.973,
+   "scene": 8
+  },
+  {
+   "w": "so",
+   "start": 36.367,
+   "end": 36.466,
+   "scene": 8
+  },
+  {
+   "w": "did",
+   "start": 36.515,
+   "end": 36.663,
+   "scene": 8
+  },
+  {
+   "w": "the",
+   "start": 36.713,
+   "end": 36.861,
+   "scene": 8
+  },
+  {
+   "w": "money.",
+   "start": 36.91,
+   "end": 37.206,
+   "scene": 8
+  },
+  {
+   "w": "But",
+   "start": 37.466,
+   "end": 37.633,
+   "scene": 9
+  },
+  {
+   "w": "historians",
+   "start": 37.689,
+   "end": 38.244,
+   "scene": 9
+  },
+  {
+   "w": "found",
+   "start": 38.3,
+   "end": 38.578,
+   "scene": 9
+  },
+  {
+   "w": "almost",
+   "start": 38.633,
+   "end": 38.967,
+   "scene": 9
+  },
+  {
+   "w": "nobody",
+   "start": 39.022,
+   "end": 39.356,
+   "scene": 9
+  },
+  {
+   "w": "went",
+   "start": 39.411,
+   "end": 39.634,
+   "scene": 9
+  },
+  {
+   "w": "broke.",
+   "start": 39.689,
+   "end": 40.023,
+   "scene": 9
+  },
+  {
+   "w": "The",
+   "start": 40.816,
+   "end": 40.997,
+   "scene": 9
+  },
+  {
+   "w": "biggest",
+   "start": 41.057,
+   "end": 41.478,
+   "scene": 9
+  },
+  {
+   "w": "bubble",
+   "start": 41.539,
+   "end": 41.9,
+   "scene": 9
+  },
+  {
+   "w": "was",
+   "start": 41.96,
+   "end": 42.14,
+   "scene": 9
+  },
+  {
+   "w": "the",
+   "start": 42.201,
+   "end": 42.381,
+   "scene": 9
+  },
+  {
+   "w": "story.",
+   "start": 42.441,
+   "end": 42.803,
+   "scene": 9
+  }
+ ]
+}
