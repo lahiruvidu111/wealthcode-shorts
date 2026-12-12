@@ -1,0 +1,61 @@
+name: Voice only (3D shorts)
+
+# Makes the narration for a short that is rendered elsewhere (the 3D cartoon shorts, rendered on the PC):
+# voice.wav + words.json + scenes.json, committed to voice/<spec id>/. Nothing is uploaded anywhere.
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: "Voice spec, e.g. specs/3d/tulip_mania_voice.json"
+        required: true
+        default: "specs/3d/tulip_mania_voice.json"
+      engine:
+        description: "gemini = current channel voice (Gemini TTS); google = Google TTS"
+        required: true
+        default: "gemini"
+        type: choice
+        options: [gemini, google]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voice-${{ github.event.inputs.spec }}
+  cancel-in-progress: false
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SPEC: ${{ github.event.inputs.spec }}
+      ENGINE: ${{ github.event.inputs.engine }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg and Python packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+
+      - name: Make the voice
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+        run: |
+          ID=$(python -c 'import json,os; print(json.load(open(os.environ["SPEC"]))["id"])')
+          echo "ID=$ID" >> "$GITHUB_ENV"
+          python -m wcs voice "$SPEC" --out "voice/$ID" --engine "$ENGINE" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit the voice
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add "voice/$ID"
+          git commit -m "Voice for $ID ($ENGINE)" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
