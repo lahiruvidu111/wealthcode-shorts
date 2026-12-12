@@ -27,6 +27,7 @@ def test_voice_only_writes_wav_words_and_scenes(tmp_path, monkeypatch):
     sp = tmp_path / "s.json"
     sp.write_text(json.dumps(spec))
     monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setenv("VOICE_PAUSE", "0")
     monkeypatch.setattr(tts_gemini, "synthesize", lambda say, key, cfg: _tone_wav(len(say.split())))
     out = tmp_path / "v"
     assert cli.main(["voice", str(sp), "--out", str(out)]) == 0
@@ -38,3 +39,23 @@ def test_voice_only_writes_wav_words_and_scenes(tmp_path, monkeypatch):
     assert scenes[1]["start"] > scenes[0]["end"]
     with wave.open(str(out / "voice.wav")) as w:
         assert w.getnframes() / w.getframerate() >= scenes[-1]["end"]
+
+
+def test_voice_only_waits_out_rate_limits(tmp_path, monkeypatch):
+    from wcs import tts_google
+    spec = {"id": "t", "theme": "paper", "scenes": [{"type": "story_text", "say": "One two."}]}
+    sp = tmp_path / "s.json"
+    sp.write_text(json.dumps(spec))
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setenv("VOICE_PAUSE", "0")
+    calls, waits = [], []
+    monkeypatch.setattr(cli.time, "sleep", lambda s: waits.append(s))
+
+    def flaky(say, key, cfg):
+        calls.append(say)
+        if len(calls) < 3:
+            raise tts_google.TTSError("Gemini TTS failed (429: quota)")
+        return _tone_wav(2)
+    monkeypatch.setattr(tts_gemini, "synthesize", flaky)
+    assert cli.main(["voice", str(sp), "--out", str(tmp_path / "v")]) == 0
+    assert len(calls) == 3 and waits[:2] == [30, 45]
