@@ -512,8 +512,22 @@ def _voice_only(args):
         if not key:
             sys.exit("GEMINI_API_KEY is not set")
         cfg = tts_gemini.config(os.environ.get("GEMINI_TTS_MODEL"), os.environ.get("GEMINI_TTS_VOICE"))
-        tl = tts_google.google_tts(sp, "", wav, synth=lambda say: tts_gemini.synthesize(say, key, cfg),
-                                   source=f"gemini-tts:{cfg['model']}:{cfg['voice']}")
+        pause = float(os.environ.get("VOICE_PAUSE", "8"))  # free tier allows only a few voice requests a minute
+
+        def patient(say, waits=(30, 45, 60, 60, 90)):
+            # no hurry here (nothing is scheduled): sit out per-minute limits instead of failing
+            for w in (*waits, None):
+                try:
+                    out = tts_gemini.synthesize(say, key, cfg)
+                    time.sleep(pause)
+                    return out
+                except tts_google.TTSError as e:
+                    if w is None or "429" not in str(e):
+                        raise
+                    print(f"  voice limit reached, waiting {w}s...", flush=True)
+                    time.sleep(w)
+
+        tl = tts_google.google_tts(sp, "", wav, synth=patient, source=f"gemini-tts:{cfg['model']}:{cfg['voice']}")
     else:
         key = "".join(os.environ.get("GOOGLE_TTS_API_KEY", "").split())
         if not key:
