@@ -48,6 +48,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
         run: |
+          set -o pipefail
           ID=$(python -c 'import json,os; print(json.load(open(os.environ["SPEC"]))["id"])')
           echo "ID=$ID" >> "$GITHUB_ENV"
           python -m wcs voice "$SPEC" --out "voice/$ID" --engine "$ENGINE" | tee -a "$GITHUB_STEP_SUMMARY"
