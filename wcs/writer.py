@@ -36,6 +36,27 @@ HOOKS = [
     "a myth stated, then busted",
     "a direct question the viewer can't ignore",
 ]
+# The Wealth Code's own Shorts open on a PERSON and their NUMBER (audit, Dec 2026: ~70 % of feed viewers swiped before
+# engaging; the Shorts that opened on "your raise" / "your budget" held best, and animated "same salary, different
+# choice" stories are breaking out in the niche). Other Pages keep the general HOOKS.
+PERSON_HOOKS = [
+    "one named person and their money number in the first sentence, then the twist (e.g. 'Sam got a $5,000 raise and lost money.')",
+    "two named people, the same money, two different choices - and a big gap at the end",
+    "the same paycheck, two named people: who ends up richer?",
+    "one named person, one everyday decision, and exactly what it cost them",
+]
+PERSON_RE = re.compile(r"\b(I|I'm|I've|my|me|you|your|you're|he|she|his|her|him|they|their)\b", re.I)
+NOT_NAMES = {"the", "a", "an", "this", "that", "these", "those", "what", "why", "how", "when", "if", "every", "most",
+             "some", "most", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "it", "there",
+             "here", "imagine", "same", "just", "never", "always", "only", "but", "and", "so", "now", "today", "banks",
+             "stores", "credit", "debt", "money", "prices", "inflation"}
+
+
+def has_person(text):
+    """a pronoun (I / you / she ...) or a capitalised word that is not an ordinary sentence opener (a first name)"""
+    if PERSON_RE.search(text):
+        return True
+    return any(w[0].isupper() and w.lower() not in NOT_NAMES and w.isalpha() for w in re.findall(r"[A-Za-z']+", text))
 BANNED = ["guaranteed", "guarantee", "risk-free", "risk free", "get rich", "you should buy", "you should invest in",
           "double your money", "100% safe", "can't lose", "cannot lose", "financial advisor", "not a scam"]
 TICKER = re.compile(r"(?<![\w.])\$[A-Z]{2,5}\b")
@@ -156,7 +177,7 @@ MIN_GAP = {"theme": 2, "category": 4, "hook": 2}  # don't reuse within this many
 EXPLOIT = 0.6  # chance of picking the best-performing fresh option (else rotate: least recently used)
 
 
-def plan(history, rng=None, slot_index=0, performance=None, categories=None):
+def plan(history, rng=None, slot_index=0, performance=None, categories=None, hooks=None):
     """Pick theme, topic area and hook style.
 
     Rotation keeps videos varied (nothing reused within MIN_GAP videos). Once the weekly report has
@@ -185,7 +206,7 @@ def plan(history, rng=None, slot_index=0, performance=None, categories=None):
         return rng.choice([o for o in fresh if age(o) == best])
 
     return {"theme": pick(sorted(THEMES), "theme"), "category": pick(categories or CATEGORIES, "category"),
-            "hook": pick(HOOKS, "hook"), "slot_index": slot_index}
+            "hook": pick(hooks or HOOKS, "hook"), "slot_index": slot_index}
 
 
 def _example():
@@ -196,6 +217,8 @@ def _example():
     except OSError:
         return "{}"
     m = raw.get("meta", {})
+    if raw.get("scenes"):  # the example opens the way our hooks must: a person and their number
+        raw["scenes"][0]["say"] = "Sam paid $9.99. His brain did not see ten dollars."
     ex = {"topic": "why prices end in .99 (charm pricing)", "title": m.get("title"),
           "description": m.get("description"), "tags": m.get("tags"), "fb_caption": m.get("fb_caption"),
           "emphasis": raw.get("emphasis"), "scenes": raw.get("scenes")}
@@ -204,7 +227,7 @@ def _example():
 
 FINANCE_INTRO = ('You write YouTube Shorts scripts for "The Wealth Code", a personal-finance education channel.\n'
                  'Audience: young adults worldwide, English. Goal: viewers watch to the end.')
-FINANCE_ARC = '- Follow this arc, one scene per beat (5-7 scenes in all), fast but complete:\n  1. HOOK (scene 1): max 10 words. A scenario, a "what if" or a surprising number with stakes, said in the first\n     second. No greeting, no channel name, no "did you know".\n  2. SETUP + HOW IT WORKS: the everyday situation and the mechanism behind it, in plain words.\n  3. THE NUMBERS: one concrete worked example with simple maths the viewer can check.\n  4. THE TWIST: what it adds up to over a year or ten years.\n  5. THE FIX: one simple, practical habit (educational, not personal advice).\n  6. CTA (last scene): a question that invites comments.\n'
+FINANCE_ARC = '- Follow this arc, one scene per beat (5-7 scenes in all), fast but complete:\n  1. HOOK (scene 1): max 10 words. A PERSON and their NUMBER in the first sentence: a first name (or "I"/"you")\n     plus a dollar figure, then the twist, e.g. "Sam got a $5,000 raise and lost money." No greeting, no channel\n     name, no "did you know", no topic label as the opener.\n  2. SETUP + HOW IT WORKS: the everyday situation and the mechanism behind it, in plain words.\n  3. THE NUMBERS: one concrete worked example with simple maths the viewer can check.\n  4. THE TWIST: what it adds up to over a year or ten years.\n  5. THE FIX: one simple, practical habit (educational, not personal advice).\n  6. CTA (last scene): a question that invites comments.\n'
 FINANCE_SAFETY = '- Use round, realistic example numbers in US dollars and say they are examples where it matters.\n- Educational only: explain how money works. Never tell the viewer to buy/sell a specific stock, coin or product,\n  never promise returns, never say "guaranteed". No real company is accused of anything.\n- Don\'t overgeneralise: fees and practices vary, so say "some banks", "many stores", "a typical card" -\n  never imply every bank or company does it. Example fee amounts must be realistic for the US.\n'
 
 
@@ -228,6 +251,15 @@ def _kit(p):
 def build_prompt(p, history, feedback=None):
     K = _kit(p)
     K["end_line"] = f'; end with "{K["disclaimer"]}"' if K["disclaimer"] else ""
+    K["title_rule"] = (
+        'title (<= 65 chars INCLUDING hashtags; STORY-FIRST: the person and their number with the twist, then the plain\n'
+        'search phrase in brackets, e.g. "Sam Got a $5,000 Raise and Lost Money (Bracket Creep) #shorts" or\n'
+        '"Same Paycheck, 2 Choices: Who Gets Richer? (Index Funds) #shorts"; no emoji; END with #shorts and use at most\n'
+        '1 other hashtag - fewer hashtags leave room for the words people read in the feed)') if not p.get("niche") else (
+        'title (<= 65 chars INCLUDING hashtags; SEARCH-FIRST: start with the plain phrase a person would type into YouTube for this topic, e.g.\n'
+        f'"{K["ex_title"]}"; then a curiosity twist. Don\'t open with "The Hidden",\n'
+        '"The True", "Why You" or "What If" every time; a number or a dollar figure helps; at most 1 emoji; END the title with\n'
+        '#shorts plus 1 topic hashtag, e.g. "... #scams #shorts")')
     past = "\n".join(f"- {h.get('title')} ({h.get('topic', '')})" for h in history[-80:]) or "- (none yet)"
     if p.get("trend_options"):
         opts = "\n".join(f"  - {t}" for t in p["trend_options"])
@@ -282,10 +314,7 @@ SCRIPT RULES
 {ILLUSTRATED_GUIDE if p.get("style") == "illustrated" else EMOJI_GUIDE if p.get("style") == "emoji" else HYBRID_GUIDE if p.get("style") == "hybrid" else ""}OUTPUT: only a JSON object (no markdown) with keys:
 topic (short), category (copy exactly one of: {" | ".join(K["cats"])}),
 trend (the current topic you used, or ""), hook_text,
-title (<= 65 chars INCLUDING hashtags; SEARCH-FIRST: start with the plain phrase a person would type into YouTube for this topic, e.g.
-"{K["ex_title"]}"; then a curiosity twist. Don't open with "The Hidden",
-"The True", "Why You" or "What If" every time; a number or a dollar figure helps; at most 1 emoji; END the title with
-#shorts plus 1 topic hashtag, e.g. "... #scams #shorts"),
+{K["title_rule"]},
 description (400-900 chars: line 1 = one keyword-rich sentence saying exactly what the Short explains and for whom ({K["desc_for"]}), then 2-3 sentences of value using the topic words naturally, then a comment question, then 6-8 relevant
 hashtags incl. {K["desc_tags"]}), tags (12-16 tags: the main keyword phrase, 3-4 long-tail questions
 people ask, related terms, {K["base_tags"]}),
@@ -500,7 +529,15 @@ def check(raw_spec, history, layout=True):
     if not title or len(title) > 70:
         issues.append("title missing or longer than 70 characters")
     tail_tags = re.findall(r"#\w+", title)
-    if not re.search(r"#shorts\s*$", title, re.I) or not 2 <= len(tail_tags) <= 3:
+    own = not (m.get("niche") or "")  # The Wealth Code itself: story-first titles, person + number hooks
+    if own:
+        if not re.search(r"#shorts\s*$", title, re.I) or len(tail_tags) > 2:
+            issues.append("title must end with #shorts and use at most 1 other hashtag")
+        first = sp.scenes[0].say
+        if not re.search(r"\d", first) or not has_person(first):
+            issues.append("scene 1 must open on a PERSON and their NUMBER: a first name (or I/you) and a dollar "
+                          "figure in the first sentence, e.g. 'Sam got a $5,000 raise and lost money.'")
+    elif not re.search(r"#shorts\s*$", title, re.I) or not 2 <= len(tail_tags) <= 3:
         issues.append("title must end with #shorts plus 1 topic hashtag (2-3 hashtags total)")
     hook_text = (m.get("hook_text") or "").strip()
     if not hook_text:
@@ -598,7 +635,8 @@ def review(gem, raw_spec, subject="personal finance"):
 # ---------------------------------------------------------------- main entry
 def write(gem, history, spec_id, publish=None, attempts=4, rng=None, slot_index=0, log=print, performance=None,
           trends=None, sequel=None, style="classic", niche=None, facts=None):
-    p = plan(history, rng, slot_index, performance, categories=(niche or {}).get("categories"))
+    p = plan(history, rng, slot_index, performance, categories=(niche or {}).get("categories"),
+             hooks=None if niche else PERSON_HOOKS)
     p["style"] = style
     if niche:
         p["niche"] = niche
