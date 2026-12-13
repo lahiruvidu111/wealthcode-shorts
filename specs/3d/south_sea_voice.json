@@ -1,0 +1,57 @@
+{
+ "id": "3d_south_sea",
+ "theme": "paper",
+ "tail": 0.8,
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.22
+  }
+ },
+ "scenes": [
+  {
+   "type": "story_text",
+   "say": "In 1720, Isaac Newton, the genius of gravity, bought a stock. And it beat him."
+  },
+  {
+   "type": "story_text",
+   "say": "The South Sea Company. It promised riches from trade with South America."
+  },
+  {
+   "type": "story_text",
+   "say": "In January, one share cost about 128 pounds."
+  },
+  {
+   "type": "story_text",
+   "say": "By summer, it cost over 1,000. All of London was buying."
+  },
+  {
+   "type": "story_text",
+   "say": "Maids, lords, poets. Everyone wanted in before the price climbed again."
+  },
+  {
+   "type": "story_text",
+   "say": "But the company made almost no real profit. The price was pure hope."
+  },
+  {
+   "type": "story_text",
+   "say": "Then, late that summer, the selling started. And it did not stop."
+  },
+  {
+   "type": "story_text",
+   "say": "By December, a share was worth 124 pounds. Less than where it began."
+  },
+  {
+   "type": "story_text",
+   "say": "Newton had bought back in, near the top. He lost heavily."
+  },
+  {
+   "type": "story_text",
+   "say": "Legend says he admitted: I can calculate the motions of the stars, but not the madness of people."
+  },
+  {
+   "type": "story_text",
+   "say": "Would you have sold in time? Tell me below."
+  }
+ ]
+}
