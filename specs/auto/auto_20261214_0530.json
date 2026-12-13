@@ -1,0 +1,203 @@
+{
+ "id": "auto_20261214_0530",
+ "theme": "navy_gold",
+ "style": "hybrid",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "thirty-six",
+  "paper",
+  "mail",
+  "statement",
+  "toggle",
+  "free"
+ ],
+ "publish": {
+  "date": "2026-12-14",
+  "time": "05:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "Paper statement fee: why mail costs $36 #bankfees #shorts",
+  "description": "Paper statement fees cost US account holders up to $3 a month just to receive mail. Learn how banks charge paper statement fees and how switching to e-statements saves easy cash.\n\nMany banks charge $2 to $5 every month simply to print and mail a checking account summary. Over a year, that quiet fee drains $36 or more without you noticing. A simple toggle stops it instantly.\n\nDoes your bank charge for paper statements? Comment below 👇\n\n#shorts #money #personalfinance #bankfees #wealthcode #budgeting #savingmoney",
+  "tags": [
+   "paper statement fee",
+   "bank paper statement charge",
+   "avoid bank fees",
+   "paper statement fees explained",
+   "how banks make money",
+   "checking account fees",
+   "electronic statements vs paper",
+   "hidden bank charges",
+   "bank fee traps",
+   "personal finance",
+   "money tips",
+   "usa"
+  ],
+  "fb_caption": "Paper statement fees can quietly drain $36 a year from your checking account. 🏦 Many banks charge $3 every month just to print and mail paper statements. That is $360 over ten years for envelopes you recycle. Turning on e-statements eliminates this fee in seconds. Does your bank charge for paper mail? Comment below 👇\n\nNot financial advice.\n\n#bankfees #moneytips #personalfinance #reels",
+  "topic": "paper statement fees and how banks charge for mail",
+  "category": "bank fees and how banks make money",
+  "hook": "a shocking number on screen in the first second",
+  "hook_text": "$36 A YEAR FOR PAPER",
+  "title_text": "",
+  "trend": ""
+ },
+ "scenes": [
+  {
+   "type": "big_number",
+   "emoji": "📬",
+   "say": "Thirty-six dollars a year might vanish just for receiving mail.",
+   "params": {
+    "value": 36,
+    "from": 0,
+    "prefix": "$",
+    "suffix": "/yr",
+    "count_at": "@Thirty-six",
+    "count_dur": 0.5,
+    "size": 200,
+    "y": 680,
+    "label_bottom": "Paper Statement Charge",
+    "label_bottom_at": "@mail",
+    "tone": "bad"
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "FEE FOR MAIL",
+     "tone": "bad",
+     "at": "@vanish",
+     "x": 540,
+     "y": 950
+    }
+   ]
+  },
+  {
+   "type": "flow",
+   "emoji": "🏦",
+   "say": "Many banks charge three dollars each month to print paper statements.",
+   "headline": "The Paper Fee",
+   "tag": "Hidden Cost",
+   "params": {
+    "from": {
+     "label": "Account",
+     "icon": "wallet"
+    },
+    "to": {
+     "label": "Bank",
+     "icon": "bank"
+    },
+    "coins": 3,
+    "start_at": "@charge",
+    "end_at": "@print",
+    "counter": {
+     "from": 0,
+     "to": 3,
+     "prefix": "$",
+     "label": "Monthly Fee",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "statement",
+   "emoji": "📄",
+   "say": "Twelve monthly envelopes quietly subtract thirty-six dollars from your balance.",
+   "headline": "Checking Summary",
+   "tag": "Statement",
+   "params": {
+    "title": "Monthly Fees",
+    "rows": [
+     {
+      "name": "Service Fee",
+      "amount": "$0.00"
+     },
+     {
+      "name": "Paper Statement",
+      "amount": "$3.00"
+     },
+     {
+      "name": "Months Billed",
+      "amount": "x 12"
+     }
+    ],
+    "highlight": 1,
+    "highlight_at": "@envelopes",
+    "total": {
+     "label": "Annual Drain",
+     "amount": "$36.00",
+     "at": "@thirty-six",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "big_number",
+   "emoji": "⏳",
+   "say": "Over ten years, that envelope tax drains three hundred sixty dollars.",
+   "headline": "The 10-Year Drag",
+   "tag": "Compound Loss",
+   "params": {
+    "value": 360,
+    "from": 36,
+    "prefix": "$",
+    "count_at": "@drains",
+    "count_dur": 0.6,
+    "size": 210,
+    "y": 700,
+    "label_bottom": "Paid for Paper Recycled",
+    "label_bottom_at": "@sixty",
+    "tone": "bad"
+   },
+   "overlays": [
+    {
+     "kind": "badge",
+     "text": "10 YEARS",
+     "tone": "neutral",
+     "at": "@Over",
+     "x": 540,
+     "y": 480
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "emoji": "💡",
+   "say": "The fix is simple: opt into electronic statements online to pay zero.",
+   "headline": "Stop The Fee",
+   "tag": "Quick Fix",
+   "params": {
+    "items": [
+     {
+      "text": "Open bank app",
+      "at": "@fix"
+     },
+     {
+      "text": "Toggle e-statements",
+      "at": "@electronic"
+     },
+     {
+      "text": "Save $36 every year",
+      "at": "@zero"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "cta",
+   "emoji": "💬",
+   "say": "Does your bank charge you for paper statements? Comment below.",
+   "params": {
+    "line1": "Does your bank",
+    "line2": "charge for paper?",
+    "sub": "Comment below",
+    "sub_at": "@Comment"
+   }
+  }
+ ]
+}

@@ -884,6 +884,31 @@
   "publish_at": "2026-12-13T00:00:00Z",
   "fb_video_id": "1160783926658224",
   "tt_publish_id": null,
-  "playlist_id": "PLYCaBVvUhMGI"
+  "playlist_id": "PLYCaBVvUhMGI",
+  "comment_id": "UgyvKydjxLKc95QMBDB4AaABAg"
+ },
+ {
+  "id": "auto_20261214_0530",
+  "date": "2026-12-14",
+  "slot": "05:30",
+  "title": "Paper statement fee: why mail costs $36 #bankfees #shorts",
+  "topic": "paper statement fees and how banks charge for mail",
+  "theme": "dusk",
+  "category": "bank fees and how banks make money",
+  "trend": "",
+  "hook": "a shocking number on screen in the first second",
+  "scene_types": [
+   "big_number",
+   "flow",
+   "statement",
+   "big_number",
+   "checklist",
+   "cta"
+  ],
+  "video_id": "Wjl1aOleHoM",
+  "publish_at": "2026-12-14T00:00:00Z",
+  "fb_video_id": "1586329530208260",
+  "tt_publish_id": null,
+  "playlist_id": "PLFLs5l-i0kks"
  }
 ]
