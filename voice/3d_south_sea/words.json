@@ -1,0 +1,804 @@
+{
+ "source": "google-tts:en-US-Chirp3-HD-Charon",
+ "speech_end": 50.705,
+ "words": [
+  {
+   "w": "In",
+   "start": 0.04,
+   "end": 0.161,
+   "scene": 0
+  },
+  {
+   "w": "1720,",
+   "start": 0.222,
+   "end": 0.524,
+   "scene": 0
+  },
+  {
+   "w": "Isaac",
+   "start": 0.585,
+   "end": 0.888,
+   "scene": 0
+  },
+  {
+   "w": "Newton,",
+   "start": 0.948,
+   "end": 1.732,
+   "scene": 0
+  },
+  {
+   "w": "the",
+   "start": 1.793,
+   "end": 1.974,
+   "scene": 0
+  },
+  {
+   "w": "genius",
+   "start": 2.035,
+   "end": 2.398,
+   "scene": 0
+  },
+  {
+   "w": "of",
+   "start": 2.459,
+   "end": 2.58,
+   "scene": 0
+  },
+  {
+   "w": "gravity,",
+   "start": 2.641,
+   "end": 3.125,
+   "scene": 0
+  },
+  {
+   "w": "bought",
+   "start": 3.186,
+   "end": 3.549,
+   "scene": 0
+  },
+  {
+   "w": "a",
+   "start": 3.61,
+   "end": 3.67,
+   "scene": 0
+  },
+  {
+   "w": "stock.",
+   "start": 3.731,
+   "end": 4.094,
+   "scene": 0
+  },
+  {
+   "w": "And",
+   "start": 4.64,
+   "end": 4.788,
+   "scene": 0
+  },
+  {
+   "w": "it",
+   "start": 4.837,
+   "end": 4.935,
+   "scene": 0
+  },
+  {
+   "w": "beat",
+   "start": 4.984,
+   "end": 5.181,
+   "scene": 0
+  },
+  {
+   "w": "him.",
+   "start": 5.23,
+   "end": 5.427,
+   "scene": 0
+  },
+  {
+   "w": "The",
+   "start": 5.787,
+   "end": 5.922,
+   "scene": 1
+  },
+  {
+   "w": "South",
+   "start": 5.967,
+   "end": 6.191,
+   "scene": 1
+  },
+  {
+   "w": "Sea",
+   "start": 6.236,
+   "end": 6.371,
+   "scene": 1
+  },
+  {
+   "w": "Company.",
+   "start": 6.416,
+   "end": 6.775,
+   "scene": 1
+  },
+  {
+   "w": "It",
+   "start": 7.199,
+   "end": 7.301,
+   "scene": 1
+  },
+  {
+   "w": "promised",
+   "start": 7.352,
+   "end": 7.76,
+   "scene": 1
+  },
+  {
+   "w": "riches",
+   "start": 7.811,
+   "end": 8.117,
+   "scene": 1
+  },
+  {
+   "w": "from",
+   "start": 8.168,
+   "end": 8.373,
+   "scene": 1
+  },
+  {
+   "w": "trade",
+   "start": 8.424,
+   "end": 8.679,
+   "scene": 1
+  },
+  {
+   "w": "with",
+   "start": 8.73,
+   "end": 8.934,
+   "scene": 1
+  },
+  {
+   "w": "South",
+   "start": 8.985,
+   "end": 9.24,
+   "scene": 1
+  },
+  {
+   "w": "America.",
+   "start": 9.291,
+   "end": 9.7,
+   "scene": 1
+  },
+  {
+   "w": "In",
+   "start": 10.06,
+   "end": 10.166,
+   "scene": 2
+  },
+  {
+   "w": "January,",
+   "start": 10.22,
+   "end": 10.645,
+   "scene": 2
+  },
+  {
+   "w": "one",
+   "start": 11.132,
+   "end": 11.344,
+   "scene": 2
+  },
+  {
+   "w": "share",
+   "start": 11.414,
+   "end": 11.767,
+   "scene": 2
+  },
+  {
+   "w": "cost",
+   "start": 11.837,
+   "end": 12.12,
+   "scene": 2
+  },
+  {
+   "w": "about",
+   "start": 12.19,
+   "end": 12.543,
+   "scene": 2
+  },
+  {
+   "w": "128",
+   "start": 12.613,
+   "end": 12.825,
+   "scene": 2
+  },
+  {
+   "w": "pounds.",
+   "start": 12.895,
+   "end": 13.389,
+   "scene": 2
+  },
+  {
+   "w": "By",
+   "start": 13.749,
+   "end": 13.882,
+   "scene": 3
+  },
+  {
+   "w": "summer,",
+   "start": 13.948,
+   "end": 14.412,
+   "scene": 3
+  },
+  {
+   "w": "it",
+   "start": 14.478,
+   "end": 14.61,
+   "scene": 3
+  },
+  {
+   "w": "cost",
+   "start": 14.676,
+   "end": 14.941,
+   "scene": 3
+  },
+  {
+   "w": "over",
+   "start": 15.008,
+   "end": 15.273,
+   "scene": 3
+  },
+  {
+   "w": "1,000.",
+   "start": 15.339,
+   "end": 15.736,
+   "scene": 3
+  },
+  {
+   "w": "All",
+   "start": 16.581,
+   "end": 16.751,
+   "scene": 3
+  },
+  {
+   "w": "of",
+   "start": 16.808,
+   "end": 16.921,
+   "scene": 3
+  },
+  {
+   "w": "London",
+   "start": 16.978,
+   "end": 17.318,
+   "scene": 3
+  },
+  {
+   "w": "was",
+   "start": 17.374,
+   "end": 17.544,
+   "scene": 3
+  },
+  {
+   "w": "buying.",
+   "start": 17.601,
+   "end": 17.997,
+   "scene": 3
+  },
+  {
+   "w": "Maids,",
+   "start": 18.257,
+   "end": 18.815,
+   "scene": 4
+  },
+  {
+   "w": "lords,",
+   "start": 19.199,
+   "end": 19.764,
+   "scene": 4
+  },
+  {
+   "w": "poets.",
+   "start": 19.858,
+   "end": 20.423,
+   "scene": 4
+  },
+  {
+   "w": "Everyone",
+   "start": 21.83,
+   "end": 22.258,
+   "scene": 4
+  },
+  {
+   "w": "wanted",
+   "start": 22.311,
+   "end": 22.631,
+   "scene": 4
+  },
+  {
+   "w": "in",
+   "start": 22.685,
+   "end": 22.791,
+   "scene": 4
+  },
+  {
+   "w": "before",
+   "start": 22.845,
+   "end": 23.165,
+   "scene": 4
+  },
+  {
+   "w": "the",
+   "start": 23.218,
+   "end": 23.379,
+   "scene": 4
+  },
+  {
+   "w": "price",
+   "start": 23.432,
+   "end": 23.699,
+   "scene": 4
+  },
+  {
+   "w": "climbed",
+   "start": 23.752,
+   "end": 24.126,
+   "scene": 4
+  },
+  {
+   "w": "again.",
+   "start": 24.179,
+   "end": 24.5,
+   "scene": 4
+  },
+  {
+   "w": "But",
+   "start": 24.86,
+   "end": 24.987,
+   "scene": 5
+  },
+  {
+   "w": "the",
+   "start": 25.03,
+   "end": 25.158,
+   "scene": 5
+  },
+  {
+   "w": "company",
+   "start": 25.2,
+   "end": 25.498,
+   "scene": 5
+  },
+  {
+   "w": "made",
+   "start": 25.541,
+   "end": 25.711,
+   "scene": 5
+  },
+  {
+   "w": "almost",
+   "start": 25.754,
+   "end": 26.009,
+   "scene": 5
+  },
+  {
+   "w": "no",
+   "start": 26.052,
+   "end": 26.137,
+   "scene": 5
+  },
+  {
+   "w": "real",
+   "start": 26.179,
+   "end": 26.35,
+   "scene": 5
+  },
+  {
+   "w": "profit.",
+   "start": 26.392,
+   "end": 26.69,
+   "scene": 5
+  },
+  {
+   "w": "The",
+   "start": 27.252,
+   "end": 27.395,
+   "scene": 5
+  },
+  {
+   "w": "price",
+   "start": 27.443,
+   "end": 27.681,
+   "scene": 5
+  },
+  {
+   "w": "was",
+   "start": 27.728,
+   "end": 27.871,
+   "scene": 5
+  },
+  {
+   "w": "pure",
+   "start": 27.919,
+   "end": 28.11,
+   "scene": 5
+  },
+  {
+   "w": "hope.",
+   "start": 28.157,
+   "end": 28.395,
+   "scene": 5
+  },
+  {
+   "w": "Then,",
+   "start": 28.655,
+   "end": 28.975,
+   "scene": 6
+  },
+  {
+   "w": "late",
+   "start": 29.297,
+   "end": 29.476,
+   "scene": 6
+  },
+  {
+   "w": "that",
+   "start": 29.52,
+   "end": 29.699,
+   "scene": 6
+  },
+  {
+   "w": "summer,",
+   "start": 29.743,
+   "end": 30.055,
+   "scene": 6
+  },
+  {
+   "w": "the",
+   "start": 30.411,
+   "end": 30.529,
+   "scene": 6
+  },
+  {
+   "w": "selling",
+   "start": 30.568,
+   "end": 30.843,
+   "scene": 6
+  },
+  {
+   "w": "started.",
+   "start": 30.882,
+   "end": 31.196,
+   "scene": 6
+  },
+  {
+   "w": "And",
+   "start": 31.865,
+   "end": 32.041,
+   "scene": 6
+  },
+  {
+   "w": "it",
+   "start": 32.1,
+   "end": 32.218,
+   "scene": 6
+  },
+  {
+   "w": "did",
+   "start": 32.276,
+   "end": 32.453,
+   "scene": 6
+  },
+  {
+   "w": "not",
+   "start": 32.511,
+   "end": 32.688,
+   "scene": 6
+  },
+  {
+   "w": "stop.",
+   "start": 32.747,
+   "end": 33.04,
+   "scene": 6
+  },
+  {
+   "w": "By",
+   "start": 33.4,
+   "end": 33.512,
+   "scene": 7
+  },
+  {
+   "w": "December,",
+   "start": 33.568,
+   "end": 34.069,
+   "scene": 7
+  },
+  {
+   "w": "a",
+   "start": 34.396,
+   "end": 34.462,
+   "scene": 7
+  },
+  {
+   "w": "share",
+   "start": 34.528,
+   "end": 34.859,
+   "scene": 7
+  },
+  {
+   "w": "was",
+   "start": 34.925,
+   "end": 35.124,
+   "scene": 7
+  },
+  {
+   "w": "worth",
+   "start": 35.19,
+   "end": 35.52,
+   "scene": 7
+  },
+  {
+   "w": "124",
+   "start": 35.586,
+   "end": 35.785,
+   "scene": 7
+  },
+  {
+   "w": "pounds.",
+   "start": 35.851,
+   "end": 36.314,
+   "scene": 7
+  },
+  {
+   "w": "Less",
+   "start": 36.874,
+   "end": 37.062,
+   "scene": 7
+  },
+  {
+   "w": "than",
+   "start": 37.108,
+   "end": 37.296,
+   "scene": 7
+  },
+  {
+   "w": "where",
+   "start": 37.343,
+   "end": 37.577,
+   "scene": 7
+  },
+  {
+   "w": "it",
+   "start": 37.624,
+   "end": 37.718,
+   "scene": 7
+  },
+  {
+   "w": "began.",
+   "start": 37.765,
+   "end": 38.046,
+   "scene": 7
+  },
+  {
+   "w": "Newton",
+   "start": 38.306,
+   "end": 38.573,
+   "scene": 8
+  },
+  {
+   "w": "had",
+   "start": 38.617,
+   "end": 38.751,
+   "scene": 8
+  },
+  {
+   "w": "bought",
+   "start": 38.795,
+   "end": 39.062,
+   "scene": 8
+  },
+  {
+   "w": "back",
+   "start": 39.107,
+   "end": 39.284,
+   "scene": 8
+  },
+  {
+   "w": "in,",
+   "start": 39.329,
+   "end": 39.462,
+   "scene": 8
+  },
+  {
+   "w": "near",
+   "start": 39.826,
+   "end": 40.022,
+   "scene": 8
+  },
+  {
+   "w": "the",
+   "start": 40.071,
+   "end": 40.219,
+   "scene": 8
+  },
+  {
+   "w": "top.",
+   "start": 40.268,
+   "end": 40.465,
+   "scene": 8
+  },
+  {
+   "w": "He",
+   "start": 40.869,
+   "end": 40.97,
+   "scene": 8
+  },
+  {
+   "w": "lost",
+   "start": 41.02,
+   "end": 41.221,
+   "scene": 8
+  },
+  {
+   "w": "heavily.",
+   "start": 41.271,
+   "end": 41.673,
+   "scene": 8
+  },
+  {
+   "w": "Legend",
+   "start": 42.033,
+   "end": 42.333,
+   "scene": 9
+  },
+  {
+   "w": "says",
+   "start": 42.382,
+   "end": 42.582,
+   "scene": 9
+  },
+  {
+   "w": "he",
+   "start": 42.632,
+   "end": 42.731,
+   "scene": 9
+  },
+  {
+   "w": "admitted:",
+   "start": 42.781,
+   "end": 43.23,
+   "scene": 9
+  },
+  {
+   "w": "I",
+   "start": 43.708,
+   "end": 43.755,
+   "scene": 9
+  },
+  {
+   "w": "can",
+   "start": 43.803,
+   "end": 43.944,
+   "scene": 9
+  },
+  {
+   "w": "calculate",
+   "start": 43.992,
+   "end": 44.417,
+   "scene": 9
+  },
+  {
+   "w": "the",
+   "start": 44.464,
+   "end": 44.606,
+   "scene": 9
+  },
+  {
+   "w": "motions",
+   "start": 44.653,
+   "end": 44.984,
+   "scene": 9
+  },
+  {
+   "w": "of",
+   "start": 45.031,
+   "end": 45.125,
+   "scene": 9
+  },
+  {
+   "w": "the",
+   "start": 45.173,
+   "end": 45.314,
+   "scene": 9
+  },
+  {
+   "w": "stars,",
+   "start": 45.362,
+   "end": 45.645,
+   "scene": 9
+  },
+  {
+   "w": "but",
+   "start": 46.118,
+   "end": 46.274,
+   "scene": 9
+  },
+  {
+   "w": "not",
+   "start": 46.325,
+   "end": 46.481,
+   "scene": 9
+  },
+  {
+   "w": "the",
+   "start": 46.533,
+   "end": 46.688,
+   "scene": 9
+  },
+  {
+   "w": "madness",
+   "start": 46.74,
+   "end": 47.103,
+   "scene": 9
+  },
+  {
+   "w": "of",
+   "start": 47.155,
+   "end": 47.259,
+   "scene": 9
+  },
+  {
+   "w": "people.",
+   "start": 47.31,
+   "end": 47.673,
+   "scene": 9
+  },
+  {
+   "w": "Would",
+   "start": 47.933,
+   "end": 48.143,
+   "scene": 10
+  },
+  {
+   "w": "you",
+   "start": 48.185,
+   "end": 48.312,
+   "scene": 10
+  },
+  {
+   "w": "have",
+   "start": 48.354,
+   "end": 48.522,
+   "scene": 10
+  },
+  {
+   "w": "sold",
+   "start": 48.564,
+   "end": 48.732,
+   "scene": 10
+  },
+  {
+   "w": "in",
+   "start": 48.774,
+   "end": 48.858,
+   "scene": 10
+  },
+  {
+   "w": "time?",
+   "start": 48.9,
+   "end": 49.11,
+   "scene": 10
+  },
+  {
+   "w": "Tell",
+   "start": 49.789,
+   "end": 50.05,
+   "scene": 10
+  },
+  {
+   "w": "me",
+   "start": 50.116,
+   "end": 50.247,
+   "scene": 10
+  },
+  {
+   "w": "below.",
+   "start": 50.312,
+   "end": 50.705,
+   "scene": 10
+  }
+ ]
+}
