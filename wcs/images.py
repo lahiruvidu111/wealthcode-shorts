@@ -203,6 +203,30 @@ def backdrop(seed, size=EMOJI_SIZE, glow_y=0.47):
     return im
 
 
+def backdrop_layers(seed, size=EMOJI_SIZE, glow_y=0.47):
+    """The backdrop in moving parts (hybrid style): (gradient RGB, stripe mask L one period wider than the frame,
+    stripe period, glow RGBA). render.py scrolls the stripes and lets the glow breathe, so the background is never
+    a still picture."""
+    from PIL import Image, ImageDraw, ImageFilter
+    W_, H_ = size
+    top, bot = PALETTES[seed % len(PALETTES)]
+    col = Image.new("RGB", (1, H_))
+    for y in range(H_):
+        t = y / (H_ - 1)
+        col.putpixel((0, y), tuple(int(top[i] + (bot[i] - top[i]) * t) for i in range(3)))
+    base = col.resize((W_, H_))
+    step = max(40, W_ // 14)
+    mask = Image.new("L", (W_ + 2 * step, H_), 0)
+    md = ImageDraw.Draw(mask)
+    for x in range(-H_, W_ + 2 * step, step):
+        md.line([(x, 0), (x + H_, H_)], fill=16, width=max(8, step // 3))
+    cx, cy = W_ // 2, int(H_ * glow_y)
+    glow = Image.new("RGBA", size, (0, 0, 0, 0))
+    r = int(W_ * 0.42)
+    ImageDraw.Draw(glow).ellipse((cx - r, cy - r, cx + r, cy + r), fill=(255, 255, 255, 70))
+    return base, mask, step, glow.filter(ImageFilter.GaussianBlur(max(20, W_ // 18)))
+
+
 def emoji_picture(ch, seed, size=EMOJI_SIZE):
     """One scene picture: gradient + glow + hero emoji + a few small floating copies. No text."""
     import random as _r

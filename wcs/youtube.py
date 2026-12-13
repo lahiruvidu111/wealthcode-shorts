@@ -46,6 +46,10 @@ class YouTubeError(RuntimeError):
     pass
 
 
+class ThumbnailForbidden(YouTubeError):
+    """Custom thumbnails need a phone-verified channel (youtube.com/verify)."""
+
+
 class ScopeError(YouTubeError):
     """The saved sign-in doesn't include the permission this call needs (run the sign-in again)."""
 
@@ -454,6 +458,21 @@ def set_title(token, video_id, title, snippet, _req=_request):
                   {"id": video_id, "snippet": dict(keep, title=title)})
 
 
+def processing_status(token, video_ids, _req=_request):
+    """{id: processingStatus} ("processing", "succeeded", "failed", "terminated"); missing ids are left out."""
+    out = {}
+    ids = [v for v in video_ids if v]
+    for i in range(0, len(ids), 50):
+        status, _, body = _req("GET", f"{API}/videos?part=processingDetails&id={','.join(ids[i:i + 50])}",
+                               {"Authorization": f"Bearer {token}"})
+        data = _json(body)
+        if status != 200:
+            raise YouTubeError(f"videos.list failed ({status}): {data}")
+        for it in data.get("items", []):
+            out[it["id"]] = (it.get("processingDetails") or {}).get("processingStatus", "")
+    return out
+
+
 def set_thumbnail(token, video_id, jpeg_path, _req=_request):
     """Custom thumbnail (needs a phone-verified channel; otherwise YouTube answers 403)."""
     with open(jpeg_path, "rb") as f:
@@ -461,6 +480,8 @@ def set_thumbnail(token, video_id, jpeg_path, _req=_request):
     url = f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={video_id}&uploadType=media"
     status, _, body = _req("POST", url, {"Authorization": f"Bearer {token}", "Content-Type": "image/jpeg",
                                          "Content-Length": str(len(data))}, data)
+    if status == 403:
+        raise ThumbnailForbidden(f"thumbnail refused (403): {(_json(body).get('error') or {}).get('message', '')}")
     if status != 200:
         raise YouTubeError(f"thumbnail upload failed ({status}): {(_json(body).get('error') or {}).get('message', '')}")
     return True

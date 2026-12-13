@@ -21,6 +21,15 @@ HOOK_PUNCH = 0.10  # scene 1 opens with a zoom-out from 110% -> 100% over 0.7 s:
 HOOK_BOTTOM = 440  # the scene-1 hook title (two lines from y=150) ends above this
 
 
+def _over(dst, src, x, y):
+    """alpha_composite src onto dst at (x, y), clipped at the edges (PIL refuses negative positions)."""
+    sx, sy = max(0, -x), max(0, -y)
+    dx, dy = max(0, x), max(0, y)
+    w, h = min(src.width - sx, dst.width - dx), min(src.height - sy, dst.height - dy)
+    if w > 0 and h > 0:
+        dst.alpha_composite(src, (dx, dy), (sx, sy, sx + w, sy + h))
+
+
 def overlay_bottom(c, ov):
     """Lowest y a stamp / badge / callout overlay reaches (same sizes as draw_overlays), so the hybrid emoji
     is placed below it instead of under it."""
@@ -33,6 +42,13 @@ PREROLL = 0.45     # scene 1 is drawn this far into its animations, so the very 
 KB_ZOOM = 0.10     # illustrated style: Ken Burns zoom across a scene (100% -> 110%)
 KB_PAN = 0.035     # ... plus a slow sideways pan (fraction of the width), alternating direction
 TITLE_Y = 150      # illustrated style: top of the big title block
+# hybrid style motion (audit Dec 2026: during holds only ~3-6 % of the picture changed): the background stripes
+# scroll, the glow breathes, soft particles drift up, the emoji sways and pulses on the key words, and scenes
+# push in from below instead of fading from a flat colour.
+STRIPE_SPEED = 46   # px per second (output pixels) the diagonal stripes scroll
+GLOW_BREATH = 0.05  # glow grows/shrinks by 5 %
+PARTICLES = 16      # soft light dots drifting up behind the content
+PUSH = 0.22         # seconds of the push-in transition between scenes
 
 
 class Composer:
@@ -44,6 +60,12 @@ class Composer:
         self.captions = Captions(timeline, spec.emphasis, size=88 if pictured else 80,
                                  max_words=3 if spec.style == "illustrated" else 2)
         self.ctxs = [Ctx(spec, i, timeline) for i in range(len(spec.scenes))]
+        if spec.scenes and spec.scenes[0].type == "big_number":
+            p = self.ctxs[0].p  # the very first frame (and the feed preview) shows the number, never "$0"
+            v = p.get("value")
+            if isinstance(v, (int, float)) and v > 0 and float(p.get("from", 0) or 0) < v * 0.7:
+                p["from"] = round(v * 0.7, int(p.get("decimals", 0) or 0))
+                p["count_at"], p["count_dur"] = 0.0, min(float(p.get("count_dur", 0.6)), 0.6)
 
     def scene_at(self, T):
         for i, (a, b) in enumerate(self.tl.windows):
@@ -51,7 +73,7 @@ class Composer:
                 return i
         return len(self.tl.windows) - 1
 
-    def canvas_at(self, T, idx=None):
+    def canvas_at(self, T, idx=None, captions=True):
         idx = self.scene_at(T) if idx is None else idx
         sc = self.spec.scenes[idx]
         ctx = self.ctxs[idx]
@@ -59,12 +81,13 @@ class Composer:
         c = Canvas(self.theme)
         if self.spec.style in ("illustrated", "emoji"):
             self._illustrated(c, T, idx, rel)
-            self.captions.draw(c, T)
-            if not self.spec.meta.get("no_progress"):
+            if captions:
+                self.captions.draw(c, T)
+            if not self.spec.meta.get("no_progress") and captions:
                 self._progress(c, T)
             return c, idx, rel
         if self.spec.style == "hybrid":
-            c.im.paste(self._backdrop(idx), (0, 0))  # bright per-scene colour instead of the flat theme
+            self._moving_backdrop(c, T, idx)  # bright per-scene colour, always moving
         else:
             background(c)
         r = rel + PREROLL if idx == 0 else rel  # scene 1: start mid-animation, never from an empty frame
@@ -83,10 +106,28 @@ class Composer:
         draw_overlays(c, r, ctx, sc.overlays)
         if idx == 0:
             self._hook_title(c, rel)
-        self.captions.draw(c, T)
-        if not self.spec.meta.get("no_progress"):
+        if captions:
+            self.captions.draw(c, T)
+        if not self.spec.meta.get("no_progress") and captions:
             self._progress(c, T)
         return c, idx, rel
+
+    def thumbnail(self, path, brand_text="THE WEALTH CODE"):
+        """Custom thumbnail (1080x1920 JPEG): scene 1 once its number has landed - hook title, emoji, number -
+        without captions or the progress bar, plus a small brand tag."""
+        a, b = self.tl.windows[0]
+        T = a + max(0.0, min(b - a - 0.05, 1.6))
+        c, _, _ = self.canvas_at(T, 0, captions=False)
+        if brand_text:
+            th = self.theme
+            c.owner = "brand"
+            w = c.text_width(brand_text, 40) + 64
+            c.rect(W / 2 - w / 2, H - 250, w, 68, th.accent, r=34)
+            c.text(W / 2, H - 216, brand_text, 40, (255, 255, 255) if sum(th.accent) / 3 < 170 else (10, 12, 20),
+                   record=False)
+        im = c.output().convert("RGB")
+        im.save(path, "JPEG", quality=90, optimize=True)
+        return path
 
     # ------------------------------------------------------------ illustrated style
     def _picture(self, idx):
@@ -194,6 +235,46 @@ class Composer:
             cache[idx] = images.backdrop(seed, (W * SS, H * SS), glow_y=0.6).convert("RGB")
         return cache[idx]
 
+    def _moving_backdrop(self, c, T, idx):
+        cache = self.__dict__.setdefault("_layers", {})
+        if idx not in cache:
+            from . import images
+            import zlib
+            seed = zlib.crc32(str(self.spec.id).encode()) % 10_000 + idx
+            cache[idx] = images.backdrop_layers(seed, (W * SS, H * SS), glow_y=0.6)
+        base, mask, step, glow = cache[idx]
+        im = base.copy()
+        off = int((T * STRIPE_SPEED * SS) % step)
+        im.paste((255, 255, 255), (0, 0), mask.crop((off, 0, off + W * SS, H * SS)))
+        import math
+        g = 1 + GLOW_BREATH * math.sin(T * 1.7)
+        gw, gh = int(glow.width * g), int(glow.height * g)
+        gi = glow.resize((gw, gh), Image.BILINEAR)
+        im = im.convert("RGBA")
+        _over(im, gi, int(W * SS / 2 - 0.5 * gw), int(0.6 * H * SS - 0.6 * gh))  # breathe around the glow centre
+        self._particles(im, T, idx)
+        c.im.paste(im.convert("RGB"), (0, 0))
+
+    def _particles(self, im, T, idx):
+        """Soft light dots drifting slowly upward (deterministic per video), behind everything."""
+        import random as _r
+        sprites = self.__dict__.setdefault("_dots", {})
+        if not sprites:
+            for r in (10, 16, 24):
+                d = Image.new("RGBA", (r * 4 * SS, r * 4 * SS), (0, 0, 0, 0))
+                from PIL import ImageDraw
+                ImageDraw.Draw(d).ellipse((r * SS, r * SS, 3 * r * SS, 3 * r * SS), fill=(255, 255, 255, 120))
+                sprites[r] = d.filter(ImageFilter.GaussianBlur(r * SS * 0.45))
+        rng = _r.Random(hash(self.spec.id) & 0xFFFF)
+        import math
+        for k in range(PARTICLES):
+            r = (10, 16, 24)[k % 3]
+            x0, sp, ph, sw = rng.uniform(0.05, 0.95), rng.uniform(28, 70), rng.uniform(0, H), rng.uniform(10, 40)
+            y = (ph - T * sp) % (H + 200) - 100
+            x = x0 * W + math.sin(T * 0.9 + k) * sw
+            s = sprites[r]
+            _over(im, s, int(x * SS - s.width / 2), int(y * SS - s.height / 2))
+
     def _content_bottom(self, idx):
         """Lowest point of the scene's drawn content once everything has appeared (so the emoji keeps one
         size and place for the whole scene). Measured once on a throwaway canvas."""
@@ -241,12 +322,34 @@ class Composer:
         pop = back_out(prog(rel, 0.05, 0.45))
         if pop <= 0.01:
             return
-        k = 0.6 + 0.4 * pop
-        bob = math.sin(rel * 2.2) * 10 * SS
+        beat = self._beat(idx, rel)
+        k = (0.6 + 0.4 * pop) * (1 + 0.1 * beat) * (1 + 0.025 * math.sin(rel * 3.1))
+        bob = math.sin(rel * 2.2) * 16 * SS
         gi = g if abs(k - 1) < 0.01 else g.resize((max(1, int(g.width * k)), max(1, int(g.height * k))),
                                                    Image.BILINEAR)
+        ang = 5 * math.sin(rel * 1.6) + 8 * beat * math.sin(rel * 30)
+        if abs(ang) > 0.3:
+            gi = gi.rotate(ang, resample=Image.BICUBIC, expand=True)
         cx, cy = W * SS / 2, (top + bottom) / 2 * SS
         c.im.paste(gi, (int(cx - gi.width / 2), int(cy - gi.height / 2 + bob)), gi)
+
+    def _beat(self, idx, rel):
+        """0..1 kick that decays over ~0.25 s after each emphasised word (or each sentence start) of the scene."""
+        cache = self.__dict__.setdefault("_beats", {})
+        if idx not in cache:
+            a = self.tl.windows[idx][0]
+            words = self.tl.scene_words[idx]
+            emph = {e.lower() for e in self.spec.emphasis}
+            hits = [w.start - a for w in words if w.norm in emph]
+            if not hits:
+                hits = [w.start - a for i, w in enumerate(words) if i == 0 or words[i - 1].text[-1:] in ".!?"]
+            cache[idx] = hits
+        k = 0.0
+        for h in cache[idx]:
+            d = rel - h
+            if 0 <= d < 0.3:
+                k = max(k, (1 - d / 0.3) ** 2)
+        return k
 
     def _hook_title(self, c, rel):
         """Scene 1: the hook in big words at the top, complete from the first frame (works like a thumbnail)."""
@@ -294,7 +397,17 @@ class Composer:
                 cw, ch = W / z, H / z
                 x0, y0 = (W - cw) / 2, (H - ch) / 2
                 im = im.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch))
-        if idx > 0 and rel < FADE_IN:
+        if idx > 0 and self.spec.style == "hybrid" and motion and rel < PUSH:
+            u = rel / PUSH
+            e = 1 - (1 - u) ** 3  # ease out
+            prev = self.frame(self.tl.windows[idx][0] - 1e-3, idx - 1, motion=True)
+            dy = int(H * (1 - e))
+            canvas = Image.new("RGB", (W, H))
+            canvas.paste(prev, (0, -int(H * 0.35 * e)))
+            if dy < H:
+                canvas.paste(im.crop((0, 0, W, H - dy)), (0, dy))
+            im = canvas
+        elif idx > 0 and rel < FADE_IN:
             im = Image.blend(Image.new("RGB", im.size, self.theme.bg), im, rel / FADE_IN)
         tail = self.tl.duration - T
         if motion and tail < LOOP:

@@ -13,6 +13,8 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
+import shutil
+import time
 from zoneinfo import ZoneInfo
 
 from . import facebook, growth, tiktok, writer, youtube
@@ -138,14 +140,77 @@ def render_spec(raw, out_root="out", workers=4, log=print):
         from . import audio as audiomod
         bed = audiomod.build_bed(sp, tl, os.path.join(outdir, "bed.wav"))
     render_video(sp, tl, os.path.join(outdir, "video.mp4"), audio=mp3, workers=workers, bed=bed)
+    try:
+        comp.thumbnail(os.path.join(outdir, "thumb.jpg"))
+    except Exception as e:  # noqa: BLE001 - a missing cover never costs the video
+        log(f"thumbnail not made: {e}")
     log(f"rendered {sp.id}: {tl.duration:.1f}s, QA warnings {len(issues)}")
     return outdir
+
+
+THUMBS = os.path.join("data", "thumbs")
+
+
+def keep_thumbnail(outdir, video_id, folder=THUMBS):
+    """Park the cover until YouTube has finished processing the upload (thumbnails can only be set then)."""
+    src = os.path.join(outdir, "thumb.jpg")
+    if not (video_id and os.path.exists(src)):
+        return None
+    os.makedirs(folder, exist_ok=True)
+    dst = os.path.join(folder, f"{video_id}.jpg")
+    shutil.copyfile(src, dst)
+    return dst
+
+
+def apply_thumbnails(token, _req, log=print, folder=THUMBS, wait=0, sleep=time.sleep, keep=8):
+    """Set every parked cover whose video has finished processing; leftovers wait for the next run.
+    A channel that is not phone-verified gets 403: say so once and keep only the newest few covers."""
+    if not os.path.isdir(folder):
+        return 0
+    done, waited = 0, 0
+    while True:
+        files = sorted(f for f in os.listdir(folder) if f.endswith(".jpg"))
+        if not files:
+            return done
+        ids = [f[:-4] for f in files]
+        try:
+            st = youtube.processing_status(token, ids, _req)
+        except youtube.YouTubeError as e:
+            log(f"thumbnails: status check failed ({e}) - will retry next run")
+            return done
+        pending = []
+        for vid in ids:
+            path = os.path.join(folder, f"{vid}.jpg")
+            s = st.get(vid)
+            if s is None or s in ("failed", "terminated", "rejected"):
+                os.remove(path)  # the video is gone or broken: nothing to put a cover on
+            elif s == "succeeded":
+                try:
+                    youtube.set_thumbnail(token, vid, path, _req)
+                    os.remove(path)
+                    done += 1
+                    log(f"thumbnail set for {vid}")
+                except youtube.ThumbnailForbidden as e:
+                    log(f"thumbnails skipped: {e} - verify the channel at youtube.com/verify to enable them")
+                    for old in sorted(files, key=lambda f: os.path.getmtime(os.path.join(folder, f)))[:-keep]:
+                        os.remove(os.path.join(folder, old))
+                    return done
+                except youtube.YouTubeError as e:
+                    log(f"thumbnail for {vid} failed: {e} - will retry next run")
+            else:
+                pending.append(vid)
+        if not pending or waited >= wait:
+            if pending:
+                log(f"thumbnails: {len(pending)} still processing - will set them next run")
+            return done
+        sleep(30)
+        waited += 30
 
 
 def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="scheduled",
         history_path=HISTORY, out_root="out", env=None, now=None, _req=None,
         render=render_spec, upload=youtube.publish_dir, fb_publish=facebook.publish_reel, log=print,
-        fetch_trends=True, tt_publish=tiktok.publish, style="classic"):
+        fetch_trends=True, tt_publish=tiktok.publish, style="classic", thumb_wait=240):
     env = os.environ if env is None else env
     _req = _req or youtube._request
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -213,6 +278,7 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
             outdir = render(raw, out_root, log=log)
             up = upload(outdir, env=env, unscheduled=(mode != "scheduled"))
             log(f"[{res['slot']}] uploaded {up.get('url')} publish_at={up.get('publish_at')}")
+            keep_thumbnail(outdir, up.get("video_id"), os.path.join(THUMBS, cid))
             fb, fb_error = None, None
             if facebook.enabled(env):
                 try:
@@ -282,6 +348,10 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
             log(f"TikTok issued a new refresh token but saving it failed: {e}")
             results.append({"slot": "-", "status": "action needed",
                             "reason": "TikTok token could not be saved - run the TikTok sign-in again"})
+    try:
+        apply_thumbnails(token, _req, log=log, folder=os.path.join(THUMBS, cid), wait=thumb_wait)
+    except Exception as e:  # noqa: BLE001 - covers are a bonus; never fail the run over them
+        log(f"thumbnails: {type(e).__name__}: {e}")
     u = gem.usage
     log(f"Gemini: {u['calls']} calls, {u['input']} input + {u['output']} output tokens ({gem.model_used})")
     return results
