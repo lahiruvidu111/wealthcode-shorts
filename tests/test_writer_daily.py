@@ -18,6 +18,7 @@ def good_draft(title="The Coffee Math Nobody Does", topic="daily coffee cost"):
     if "#shorts" not in title.lower():  # titles end with #shorts + a topic hashtag
         title = f"{title} #money #shorts"
     sc = copy.deepcopy(D07["scenes"])
+    sc[0]["say"] = "Sam paid $9.99. His brain did not see ten dollars."  # The Wealth Code opens on a person and their number
     d["description"] = ("Why do prices end in .99 and how much does it quietly cost US shoppers every year? "
                         "This Short shows the nine-dollar illusion, the simple math behind it, and one habit that keeps "
                         "your grocery budget honest. Small pricing tricks add up to hundreds of dollars over a year, "
