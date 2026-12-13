@@ -20,5 +20,16 @@
   "lessons": 10,
   "thumbnail": "set",
   "fb_error": "FacebookError: Page video upload failed: (#200) User does not have sufficient administrative permission for this action on this page. If the page business requires Two Factor Authentication, the user also needs to enable Two Factor Authentication. [code 200] (the token is missing the pages_manage_posts permission for this Page)"
+ },
+ "week_2026_51": {
+  "status": "ok",
+  "video_id": "oMDbbbqzyyA",
+  "url": "https://youtu.be/oMDbbbqzyyA",
+  "publish_at": "2026-12-14T13:00:00Z",
+  "title": "8 Money Mistakes You Can Fix This Week",
+  "minutes": 4.6,
+  "lessons": 8,
+  "thumbnail": "set",
+  "fb_error": "FacebookError: Page video upload failed: (#200) User does not have sufficient administrative permission for this action on this page. If the page business requires Two Factor Authentication, the user also needs to enable Two Factor Authentication. [code 200] (the token is missing the pages_manage_posts permission for this Page)"
  }
 }
