@@ -248,6 +248,16 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
         log("trending money topics: " + " | ".join(hot[:5]))
     seq = find_sequel(token, history, now, _req, log)
     day = now.astimezone(ZoneInfo(tz)).date() + dt.timedelta(days=days_ahead)
+    from . import events as evmod, keywords, seofresh
+    bank, ev_data, live = keywords.load(), evmod.load(), []
+    try:
+        if fetch_trends and evmod.refresh_fomc(ev_data, now.date(), log=log):
+            evmod.save(ev_data)
+        live = evmod.active(day, ev_data)
+        if live:
+            log("money events on " + day.isoformat() + ": " + ", ".join(f"{e['label']} ({e['date']})" for e in live))
+    except Exception as e:  # noqa: BLE001 - events are a bonus
+        log(f"events skipped: {type(e).__name__}: {e}")
     results = []
     tt_env = {k: env.get(k) for k in ("TT_CLIENT_KEY", "TT_CLIENT_SECRET", "TT_REFRESH_TOKEN")}
     tt_token_changed = []
@@ -271,7 +281,12 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
             raw, p = writer.write(gem, channel_titles + history, spec_id,
                                   publish if mode == "scheduled" else {}, slot_index=k,
                                   log=lambda m, s=res["slot"]: log(f"[{s}] {m}"), performance=performance,
-                                  trends=hot, sequel=seq if k == 0 else None, style=style)
+                                  trends=hot, sequel=seq if k == 0 else None, style=style, events=live)
+            if bank.get("areas"):  # put the best search phrase for this topic + day on it before upload
+                meta, phrase = seofresh.optimize_new(raw["meta"], bank, p["category"], day, ev_data)
+                if phrase:
+                    raw["meta"].update(meta, search_phrase=phrase)
+                    log(f"[{res['slot']}] search phrase: '{phrase}' -> {meta['title']}")
             log(f"[{res['slot']}] script ({p['theme']}):")
             for i, sc in enumerate(raw["scenes"], 1):
                 log(f"    {i}. [{sc['type']}] {sc['say']}")
@@ -358,6 +373,11 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
                                 "reason": f"Facebook Reel {h['fb_video_id']} failed to publish: {h.get('title', '')}"})
         except Exception as e:  # noqa: BLE001 - YouTube is done; this is only a report
             log(f"Facebook publish check skipped: {type(e).__name__}: {e}")
+    if mode == "scheduled" and bank.get("areas"):
+        try:  # re-point every still-scheduled Short at today's best search phrase
+            seofresh.refresh(token, cid, history, bank, ev_data, now, _req, log=log, tz=tz)
+        except Exception as e:  # noqa: BLE001 - SEO is a bonus; never fail the run over it
+            log(f"SEO refresh skipped: {type(e).__name__}: {e}")
     try:
         apply_thumbnails(token, _req, log=log, folder=os.path.join(THUMBS, cid), wait=thumb_wait)
     except Exception as e:  # noqa: BLE001 - covers are a bonus; never fail the run over them

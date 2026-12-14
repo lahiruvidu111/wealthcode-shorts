@@ -441,7 +441,8 @@ def video_info(token, video_ids, _req=_request):
         for it in data.get("items", []):
             out[it["id"]] = {"snippet": it.get("snippet") or {},
                              "views": int((it.get("statistics") or {}).get("viewCount") or 0),
-                             "privacy": (it.get("status") or {}).get("privacyStatus", "")}
+                             "privacy": (it.get("status") or {}).get("privacyStatus", ""),
+                             "publish_at": (it.get("status") or {}).get("publishAt")}
     return out
 
 
@@ -456,6 +457,22 @@ def set_title(token, video_id, title, snippet, _req=_request):
     keep.setdefault("categoryId", CATEGORY_EDUCATION)
     return _write(_req, "PUT", f"{API}/videos?part=snippet", token,
                   {"id": video_id, "snippet": dict(keep, title=title)})
+
+
+def update_snippet(token, video_id, snippet, title=None, description=None, tags=None, _req=_request):
+    """Change title/description/tags of a video, sending the rest of its current snippet back unchanged."""
+    new = {k: snippet[k] for k in ("title", "description", "tags", "categoryId", "defaultLanguage",
+                                     "defaultAudioLanguage") if snippet.get(k) not in (None, "", [])}
+    if title is not None:
+        new["title"] = " ".join(title.split())
+    if description is not None:
+        new["description"] = description[:5000]
+    if tags is not None:
+        new["tags"] = clean_tags(tags)
+    if not new.get("title") or len(new["title"]) > 100:
+        raise YouTubeError(f"refusing to set an empty or too-long title: {new.get('title')!r}")
+    new.setdefault("categoryId", CATEGORY_EDUCATION)
+    return _write(_req, "PUT", f"{API}/videos?part=snippet", token, {"id": video_id, "snippet": new})
 
 
 def processing_status(token, video_ids, _req=_request):

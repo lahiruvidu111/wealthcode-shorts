@@ -634,7 +634,7 @@ def review(gem, raw_spec, subject="personal finance"):
 
 # ---------------------------------------------------------------- main entry
 def write(gem, history, spec_id, publish=None, attempts=4, rng=None, slot_index=0, log=print, performance=None,
-          trends=None, sequel=None, style="classic", niche=None, facts=None):
+          trends=None, sequel=None, style="classic", niche=None, facts=None, events=None):
     p = plan(history, rng, slot_index, performance, categories=(niche or {}).get("categories"),
              hooks=None if niche else PERSON_HOOKS)
     p["style"] = style
@@ -654,6 +654,11 @@ def write(gem, history, spec_id, publish=None, attempts=4, rng=None, slot_index=
         check_history = [h for h in history if " ".join((h.get("title") or "").split()).casefold() != parent]
     elif trends and slot_index == 1:  # second video of the day rides a current topic
         p["trend_options"] = list(trends)[:8]
+    elif events and slot_index == 0 and not facts:  # a money event is live on the publish day (Fed, CPI, holidays)
+        p["trend_options"] = [e["angle"] for e in events][:3]
+        areas = [a for a in events[0].get("areas", []) if a in CATEGORIES]
+        if areas and p["category"] not in areas:
+            p["category"] = areas[0]
     log(f"plan: theme={p['theme']} | area={p['category']} | hook={p['hook']}"
         + (f" | timely ({len(p['trend_options'])} trends)" if p.get("trend_options") else "")
         + (f" | PART {sequel['part']} of '{sequel['title']}'" if p.get("sequel") else ""))

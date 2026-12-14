@@ -113,6 +113,8 @@ def main(argv=None):
     px.add_argument("--mode", choices=["test", "live"], default="live",
                     help="test = show what would happen; no title changes, nothing saved")
     sub.add_parser("seo-audit", help="why aren't the Shorts found? traffic sources, search terms, metadata -> private repo")
+    sub.add_parser("keywords-refresh", help="weekly: YouTube autocomplete + our search terms -> data/keywords.json; "
+                   "Fed dates -> data/events.json")
     sub.add_parser("report", help="weekly YouTube numbers -> reports/ + data/performance.json (+ issue in CI)")
     pf = sub.add_parser("signin-finish", help="(GitHub Actions) exchange the pasted sign-in address, set up channel")
     pf.add_argument("--no-setup", action="store_true")
@@ -310,6 +312,29 @@ def main(argv=None):
         print(f"SEO audit saved privately: {url}" if url else "SEO audit built (not saved: GH_ADMIN_TOKEN missing).")
         return 0 if url or not env.get("GITHUB_ACTIONS") else 1
 
+    if args.cmd == "keywords-refresh":
+        from . import events as evmod, keywords, seo, youtube
+        env = os.environ
+        now = dt.datetime.now(dt.timezone.utc)
+        bank = keywords.load()
+        added = keywords.refresh_autocomplete(bank)
+        bank["last_added"] = added
+        print(f"autocomplete: {added} new search phrases")
+        try:
+            token = youtube.access_token(env["YT_CLIENT_ID"], env["YT_CLIENT_SECRET"], env["YT_REFRESH_TOKEN"])
+            rows = seo.collect(token, env["YT_CHANNEL_ID"], now).get("search") or []
+            learned = keywords.learn_weekly(bank, rows if isinstance(rows, list) else [])
+            print(f"search terms credited: {len(learned)}")
+        except Exception as e:  # noqa: BLE001 - autocomplete alone is still useful
+            print(f"search terms skipped: {type(e).__name__}: {e}")
+        bank["updated"] = now.date().isoformat()
+        keywords.save(bank)
+        ev = evmod.load()
+        evmod.refresh_fomc(ev, now.date(), max_age_days=0)
+        evmod.save(ev)
+        print(f"Fed meetings known: {len((ev.get('fomc') or {}).get('dates', []))}")
+        return 0
+
     if args.cmd == "report":
         from . import report  # standard library only - no Pillow/ffmpeg needed
         try:
@@ -320,6 +345,11 @@ def main(argv=None):
         from . import monetize
         snaps = monetize.load_snapshots()
         md, perf = report.build(history=history, snapshots=snaps)
+        try:
+            from . import events as evmod, keywords, seofresh
+            md += seofresh.report_section(keywords.load(), evmod.load(), dt.date.today())
+        except Exception as e:  # noqa: BLE001
+            md += f"\n(SEO section skipped: {e})\n"
         m = perf.get("monetization") or {}
         monetize.save_snapshot(snaps, m.get("youtube") or {}, m.get("facebook") or {},
                                dt.datetime.fromisoformat(perf["updated"]))
