@@ -122,7 +122,7 @@ def check_published(history, page_token_, now, _req=None, log=print, days=3, gra
     failed = []
     for h in history:
         vid, pub = h.get("fb_video_id"), h.get("publish_at")
-        if not vid or not pub or h.get("fb_status") in ("published", "failed"):
+        if not vid or not pub or h.get("fb_status") in ("published", "failed") or h.get("fb_state") == "DRAFT":
             continue
         try:
             when = dt.datetime.fromisoformat(pub.replace("Z", "+00:00"))

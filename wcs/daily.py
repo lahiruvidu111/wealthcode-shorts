@@ -286,9 +286,9 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
                     ptok = facebook.page_token(pid, ptok, _req)
                     with open(os.path.join(outdir, "meta.json"), encoding="utf-8") as f:
                         meta = json.load(f)
+                    fb_draft = mode != "scheduled" or env.get("FB_DRAFT") == "1"  # FB_DRAFT=1: you publish by hand
                     fb = fb_publish(os.path.join(outdir, "video.mp4"), meta, pid, ptok,
-                                    publish_at=up.get("publish_at") if mode == "scheduled" else None,
-                                    draft=(mode != "scheduled"))
+                                    publish_at=up.get("publish_at") if not fb_draft else None, draft=fb_draft)
                     log(f"[{res['slot']}] Facebook Reel {fb['video_id']}: {fb['state']}")
                 except Exception as e:  # YouTube is already done; report and carry on
                     fb_error = f"{type(e).__name__}: {e}"
@@ -315,7 +315,7 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
                     "topic": raw["meta"].get("topic", ""), "theme": p["theme"], "category": p["category"], "trend": raw["meta"].get("trend", ""),
                     "hook": p["hook"], "scene_types": [s["type"] for s in raw["scenes"]],
                     "video_id": up.get("video_id"), "publish_at": up.get("publish_at"),
-                    "fb_video_id": (fb or {}).get("video_id"),
+                    "fb_video_id": (fb or {}).get("video_id"), "fb_state": (fb or {}).get("state"),
                     "tt_publish_id": (tt or {}).get("publish_id"),
                     **({"sequel_of": raw["meta"]["sequel_of"]} if raw["meta"].get("sequel_of") else {}),
                 })
