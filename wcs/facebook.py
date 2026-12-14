@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import datetime as dt
 import os
+import re
 import time
 import urllib.parse
 
@@ -50,6 +51,12 @@ def caption(meta):
     return text[:2200]
 
 
+def fb_title(meta):
+    """The Reel title without YouTube's hashtags (#shorts etc. make a Reel look reposted from YouTube)."""
+    t = re.sub(r"(^|\s)#\w+", " ", meta.get("fb_title") or meta.get("title") or "")
+    return " ".join(t.split()).strip(" -|:")[:255]
+
+
 def publish_reel(video_path, meta, page_id, token, publish_at=None, draft=False, _req=None, sleep=time.sleep):
     """Upload the Reel and schedule it (publish_at = 'YYYY-MM-DDTHH:MM:SSZ'), publish now, or keep as draft.
     Returns {"video_id", "state", "publish_time"}."""
@@ -79,7 +86,7 @@ def publish_reel(video_path, meta, page_id, token, publish_at=None, draft=False,
 
     # 3. finish
     params = {"upload_phase": "finish", "video_id": vid, "access_token": token,
-              "description": caption(meta), "title": (meta.get("title") or "")[:255],
+              "description": caption(meta), "title": fb_title(meta),
               "is_ai_generated": "true"}
     if draft:
         params["video_state"] = "DRAFT"
@@ -107,6 +114,36 @@ def reel_status(video_id, token, _req=None):
     q = urllib.parse.urlencode({"fields": "status", "access_token": token})
     status, _, body = _req("GET", f"{GRAPH}/{VERSION}/{video_id}?{q}", {})
     return youtube._json(body).get("status") or {}
+
+
+def check_published(history, page_token_, now, _req=None, log=print, days=3, grace_min=20):
+    """Look up the Reels that should have gone live in the last few days and record whether Facebook really
+    published them (scheduled Reels can fail at publish time without telling anyone). Returns the failed ones."""
+    failed = []
+    for h in history:
+        vid, pub = h.get("fb_video_id"), h.get("publish_at")
+        if not vid or not pub or h.get("fb_status") in ("published", "failed"):
+            continue
+        try:
+            when = dt.datetime.fromisoformat(pub.replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        age = (now - when).total_seconds()
+        if age < grace_min * 60 or age > days * 86400:
+            continue
+        try:
+            st = reel_status(vid, page_token_, _req)
+        except Exception as e:  # noqa: BLE001 - a status check must never break the run
+            log(f"Facebook status check for {vid} failed: {e}")
+            continue
+        phase = (st.get("publishing_phase") or {}).get("status", "")
+        if phase == "complete":
+            h["fb_status"] = "published"
+        elif phase == "error" or st.get("video_status") == "error":
+            h["fb_status"] = "failed"
+            failed.append(h)
+            log(f"Facebook Reel {vid} ('{h.get('title', '')}') FAILED to publish")
+    return failed
 
 
 def check_page(page_id, token, _req=None):

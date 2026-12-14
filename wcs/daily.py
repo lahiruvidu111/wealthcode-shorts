@@ -348,6 +348,16 @@ def run(gem, slots=("05:30", "22:30"), tz="Asia/Colombo", days_ahead=1, mode="sc
             log(f"TikTok issued a new refresh token but saving it failed: {e}")
             results.append({"slot": "-", "status": "action needed",
                             "reason": "TikTok token could not be saved - run the TikTok sign-in again"})
+    if mode == "scheduled" and facebook.enabled(env):
+        try:  # did yesterday's scheduled Reels really go live? (Facebook can fail them silently)
+            pid, ptok = facebook.env_creds(env)
+            bad = facebook.check_published(history, facebook.page_token(pid, ptok, _req), now, _req, log=log)
+            save_history(history, history_path)
+            for h in bad:
+                results.append({"slot": h.get("slot", "-"), "status": "action needed",
+                                "reason": f"Facebook Reel {h['fb_video_id']} failed to publish: {h.get('title', '')}"})
+        except Exception as e:  # noqa: BLE001 - YouTube is done; this is only a report
+            log(f"Facebook publish check skipped: {type(e).__name__}: {e}")
     try:
         apply_thumbnails(token, _req, log=log, folder=os.path.join(THUMBS, cid), wait=thumb_wait)
     except Exception as e:  # noqa: BLE001 - covers are a bonus; never fail the run over them
