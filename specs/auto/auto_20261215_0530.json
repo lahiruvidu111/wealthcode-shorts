@@ -1,0 +1,197 @@
+{
+ "id": "auto_20261215_0530",
+ "theme": "navy_gold",
+ "style": "hybrid",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "five hundred",
+  "debt",
+  "deductible",
+  "thousand",
+  "credit card",
+  "match"
+ ],
+ "publish": {
+  "date": "2026-12-15",
+  "time": "05:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "Maya Saved $500 and Still Went into Debt (Emergency Fund) #shorts",
+  "description": "Maya saved a $500 emergency fund but still went into debt when an unexpected car repair hit. Learn how insurance deductibles dictate your real cash cushion. Most people build a random emergency fund without checking their health and auto deductibles first. Aligning your liquid savings with your out-of-pocket maximum prevents instant credit card debt when emergencies strike. How big is your emergency cushion? Comment below!\n\n#shorts #money #personalfinance #emergencyfund #savings #insurance #wealth",
+  "tags": [
+   "emergency fund",
+   "emergency fund basics",
+   "insurance deductible trap",
+   "how much emergency fund",
+   "starter emergency fund",
+   "health insurance deductible",
+   "car insurance deductible",
+   "avoid debt",
+   "personal finance",
+   "money tips",
+   "savings habits",
+   "usa"
+  ],
+  "fb_caption": "Emergency fund vs insurance deductible: why saving a random $500 might still leave you in debt. 🛡️ If your deductible is $1,500 and your starter emergency fund is only $500, a single repair puts $1,000 straight onto a credit card. Align your fund to your deductibles. How big is your safety buffer? Comment below. Not financial advice. #emergencyfund #personalfinance #insurance #savings #reels",
+  "topic": "emergency fund size matching insurance deductibles",
+  "category": "emergency funds and insurance basics",
+  "hook": "one named person and their money number in the first sentence, then the twist (e.g. 'Sam got a $5,000 raise and lost money.')",
+  "hook_text": "$500 EMERGENCY TRAP",
+  "title_text": "",
+  "trend": ""
+ },
+ "scenes": [
+  {
+   "type": "big_number",
+   "emoji": "🚨",
+   "say": "Maya saved $500 and still ended up in debt.",
+   "params": {
+    "value": 500,
+    "from": 350.0,
+    "prefix": "$",
+    "size": 220,
+    "y": 740,
+    "label_top": "Saved in cash",
+    "label_bottom": "Still ended up in debt",
+    "label_bottom_at": "@still",
+    "tone": "bad",
+    "count_at": 0.0,
+    "count_dur": 0.6
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "IN DEBT",
+     "tone": "bad",
+     "at": "@debt",
+     "x": 540,
+     "y": 1080
+    }
+   ]
+  },
+  {
+   "type": "versus",
+   "emoji": "🚗",
+   "say": "She had car insurance, but her deductible was fifteen hundred dollars.",
+   "headline": "The Hidden Gap",
+   "params": {
+    "left": {
+     "label": "Her Fund",
+     "value": "$500",
+     "sub": "Cash saved",
+     "tone": "good"
+    },
+    "right": {
+     "label": "Deductible",
+     "value": "$1,500",
+     "sub": "Must pay first",
+     "tone": "bad"
+    },
+    "left_at": "@insurance",
+    "right_at": "@deductible",
+    "highlight": "right",
+    "highlight_at": "@fifteen"
+   }
+  },
+  {
+   "type": "flow",
+   "emoji": "💳",
+   "say": "Insurance covered the crash, but she owed a thousand dollars out of pocket.",
+   "headline": "The Shortfall",
+   "params": {
+    "from": {
+     "label": "You Pay",
+     "icon": "wallet"
+    },
+    "to": {
+     "label": "Credit Card",
+     "icon": "card"
+    },
+    "coins": 5,
+    "start_at": "@owed",
+    "end_at": "@pocket",
+    "counter": {
+     "from": 0,
+     "to": 1000,
+     "prefix": "$",
+     "label": "Uncovered Gap",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "statement",
+   "emoji": "📉",
+   "say": "At typical credit card interest, that sudden gap cost her three hundred extra.",
+   "params": {
+    "title": "Repair Invoice",
+    "rows": [
+     {
+      "name": "Auto Repair",
+      "amount": "$4,000"
+     },
+     {
+      "name": "Insurance Pays",
+      "amount": "-$2,500"
+     },
+     {
+      "name": "Cash Fund Used",
+      "amount": "-$500"
+     },
+     {
+      "name": "Card Interest",
+      "amount": "+$300"
+     }
+    ],
+    "highlight": 3,
+    "highlight_at": "@interest",
+    "total": {
+     "label": "Leftover Debt",
+     "amount": "$1,300",
+     "at": "@extra",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "checklist",
+   "emoji": "💡",
+   "say": "The fix: match your starter cash fund to your highest insurance deductible.",
+   "headline": "The Rule",
+   "params": {
+    "items": [
+     {
+      "text": "Check your deductible",
+      "at": "@fix"
+     },
+     {
+      "text": "Match fund to deductible",
+      "at": "@match"
+     },
+     {
+      "text": "Zero debt on claims",
+      "at": "@highest"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "cta",
+   "emoji": "💬",
+   "say": "Does your emergency fund cover your biggest deductible? Comment below.",
+   "params": {
+    "line1": "Does your fund",
+    "line2": "cover your gap?",
+    "sub_at": "@comment"
+   }
+  }
+ ]
+}

@@ -910,5 +910,29 @@
   "fb_video_id": "1586329530208260",
   "tt_publish_id": null,
   "playlist_id": "PLFLs5l-i0kks"
+ },
+ {
+  "id": "auto_20261215_0530",
+  "date": "2026-12-15",
+  "slot": "05:30",
+  "title": "Maya Saved $500 and Still Went into Debt (Emergency Fund) #shorts",
+  "topic": "emergency fund size matching insurance deductibles",
+  "theme": "navy_gold",
+  "category": "emergency funds and insurance basics",
+  "trend": "",
+  "hook": "one named person and their money number in the first sentence, then the twist (e.g. 'Sam got a $5,000 raise and lost money.')",
+  "scene_types": [
+   "big_number",
+   "versus",
+   "flow",
+   "statement",
+   "checklist",
+   "cta"
+  ],
+  "video_id": "eiuPu8-JHEo",
+  "publish_at": "2026-12-15T00:00:00Z",
+  "fb_video_id": "1517506323597161",
+  "tt_publish_id": null,
+  "playlist_id": "PLD_bHZ3viAfg"
  }
 ]
