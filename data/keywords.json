@@ -1,0 +1,603 @@
+{
+ "updated": "2026-12-14",
+ "source": "vidIQ keyword research (US), seeded 2026-12-14; refreshed weekly from YouTube autocomplete and our own search traffic",
+ "areas": {
+  "spending psychology and marketing tricks": [
+   {
+    "phrase": "spending habits",
+    "searches": 85795,
+    "competition": 49,
+    "us": 11834
+   },
+   {
+    "phrase": "money mistakes",
+    "searches": 426941,
+    "competition": 55
+   },
+   {
+    "phrase": "financial mistakes",
+    "searches": 167333,
+    "competition": 47
+   },
+   {
+    "phrase": "frugal living",
+    "searches": 423370,
+    "competition": 42,
+    "us": 93285
+   },
+   {
+    "phrase": "money saving tips",
+    "searches": 201940,
+    "competition": 39,
+    "us": 26226
+   },
+   {
+    "phrase": "financial discipline",
+    "searches": 61329,
+    "competition": 37,
+    "us": 6133
+   }
+  ],
+  "debt and credit cards": [
+   {
+    "phrase": "credit card debt",
+    "searches": 302845,
+    "competition": 62,
+    "us": 74470,
+    "needs": [
+     "debt"
+    ]
+   },
+   {
+    "phrase": "how to pay off credit card debt",
+    "searches": 46247,
+    "competition": 44,
+    "us": 15416,
+    "needs": [
+     "debt",
+     "pay off",
+     "payoff"
+    ]
+   },
+   {
+    "phrase": "how to get out of credit card debt",
+    "searches": 19991,
+    "competition": 39,
+    "needs": [
+     "debt"
+    ]
+   },
+   {
+    "phrase": "credit card trap",
+    "searches": 130480,
+    "competition": 43
+   },
+   {
+    "phrase": "how credit card companies make money",
+    "searches": 144768,
+    "competition": 42,
+    "needs": [
+     "interest",
+     "fee",
+     "fees",
+     "bank",
+     "banks",
+     "profit",
+     "company",
+     "companies"
+    ]
+   },
+   {
+    "phrase": "credit card interest",
+    "searches": 120835,
+    "competition": 44,
+    "needs": [
+     "interest",
+     "apr",
+     "minimum"
+    ]
+   },
+   {
+    "phrase": "credit cards explained",
+    "searches": 118679,
+    "competition": 41
+   }
+  ],
+  "saving habits": [
+   {
+    "phrase": "how to save money",
+    "searches": 640556,
+    "competition": 50,
+    "us": 142095
+   },
+   {
+    "phrase": "saving money tips",
+    "searches": 201940,
+    "competition": 30,
+    "us": 26226
+   },
+   {
+    "phrase": "saving money",
+    "searches": 718090,
+    "competition": 35,
+    "us": 115606
+   },
+   {
+    "phrase": "frugal living",
+    "searches": 423370,
+    "competition": 42,
+    "us": 93285
+   },
+   {
+    "phrase": "how to save money with low income",
+    "searches": 31880,
+    "competition": 41,
+    "us": 10627,
+    "needs": [
+     "income",
+     "paycheck",
+     "low"
+    ]
+   },
+   {
+    "phrase": "how to save money as a student",
+    "searches": 40941,
+    "competition": 37,
+    "needs": [
+     "student",
+     "college"
+    ]
+   }
+  ],
+  "compound interest and investing basics": [
+   {
+    "phrase": "compound interest explained",
+    "searches": 84695,
+    "competition": 43,
+    "us": 20444,
+    "needs": [
+     "compound",
+     "interest"
+    ]
+   },
+   {
+    "phrase": "compound interest vs simple interest",
+    "searches": 10630,
+    "competition": 29,
+    "needs": [
+     "simple interest"
+    ]
+   },
+   {
+    "phrase": "investing for beginners",
+    "searches": 539709,
+    "competition": 54,
+    "us": 103790
+   },
+   {
+    "phrase": "wealth building",
+    "searches": 503759,
+    "competition": 37,
+    "us": 65001
+   },
+   {
+    "phrase": "how money works",
+    "searches": 2025567,
+    "competition": 58,
+    "us": 238873
+   },
+   {
+    "phrase": "compound interest",
+    "searches": 498545,
+    "competition": 61,
+    "us": 51014,
+    "needs": [
+     "compound"
+    ]
+   }
+  ],
+  "bank fees and how banks make money": [
+   {
+    "phrase": "hidden bank fees",
+    "searches": 12048,
+    "competition": 23
+   },
+   {
+    "phrase": "overdraft fees",
+    "searches": 33064,
+    "competition": 65,
+    "needs": [
+     "overdraft"
+    ]
+   },
+   {
+    "phrase": "money saving tips",
+    "searches": 201940,
+    "competition": 39,
+    "us": 26226
+   },
+   {
+    "phrase": "financial literacy",
+    "searches": 427623,
+    "competition": 53,
+    "us": 73646
+   }
+  ],
+  "inflation and prices": [
+   {
+    "phrase": "inflation explained",
+    "searches": 264934,
+    "competition": 51,
+    "us": 25232
+   },
+   {
+    "phrase": "how inflation works",
+    "searches": 66120,
+    "competition": 42,
+    "us": 9016
+   },
+   {
+    "phrase": "cost of living",
+    "searches": 954690,
+    "competition": 53,
+    "us": 237602
+   },
+   {
+    "phrase": "hyperinflation explained",
+    "searches": 29615,
+    "competition": 41,
+    "needs": [
+     "hyperinflation"
+    ]
+   },
+   {
+    "phrase": "what is inflation",
+    "searches": 48418,
+    "competition": 49,
+    "us": 9684
+   }
+  ],
+  "budgeting systems": [
+   {
+    "phrase": "budgeting for beginners",
+    "searches": 188890,
+    "competition": 30,
+    "us": 45227
+   },
+   {
+    "phrase": "how to budget",
+    "searches": 821377,
+    "competition": 39,
+    "us": 132902
+   },
+   {
+    "phrase": "budgeting tips",
+    "searches": 87094,
+    "competition": 39,
+    "us": 23225
+   },
+   {
+    "phrase": "how to make a budget",
+    "searches": 85164,
+    "competition": 37,
+    "us": 26430
+   },
+   {
+    "phrase": "financial planning",
+    "searches": 362472,
+    "competition": 28,
+    "us": 62828
+   },
+   {
+    "phrase": "how to budget your money",
+    "searches": 24079,
+    "competition": 35
+   }
+  ],
+  "big purchases (cars, phones, houses)": [
+   {
+    "phrase": "car loan",
+    "searches": 313742,
+    "competition": 59,
+    "us": 32115,
+    "needs": [
+     "car",
+     "auto"
+    ]
+   },
+   {
+    "phrase": "car loans explained",
+    "searches": 3890,
+    "competition": 32,
+    "needs": [
+     "car",
+     "auto"
+    ]
+   },
+   {
+    "phrase": "money mistakes",
+    "searches": 426941,
+    "competition": 55
+   },
+   {
+    "phrase": "financial mistakes",
+    "searches": 167333,
+    "competition": 47
+   },
+   {
+    "phrase": "money saving tips",
+    "searches": 201940,
+    "competition": 39,
+    "us": 26226
+   }
+  ],
+  "money myths": [
+   {
+    "phrase": "money myths",
+    "searches": 47682,
+    "competition": 47,
+    "us": 12715
+   },
+   {
+    "phrase": "financial myths",
+    "searches": 3895,
+    "competition": 41
+   },
+   {
+    "phrase": "money mindset",
+    "searches": 564443,
+    "competition": 41,
+    "us": 47989
+   },
+   {
+    "phrase": "financial education",
+    "searches": 458016,
+    "competition": 41,
+    "us": 110963
+   },
+   {
+    "phrase": "money tips",
+    "searches": 577850,
+    "competition": 41,
+    "us": 79940
+   }
+  ],
+  "subscriptions and hidden costs": [
+   {
+    "phrase": "streaming services",
+    "searches": 174661,
+    "competition": 55,
+    "us": 147790,
+    "needs": [
+     "stream",
+     "streaming",
+     "netflix",
+     "hulu",
+     "spotify"
+    ]
+   },
+   {
+    "phrase": "money saving tips",
+    "searches": 201940,
+    "competition": 39,
+    "us": 26226
+   },
+   {
+    "phrase": "frugal living",
+    "searches": 423370,
+    "competition": 42,
+    "us": 93285
+   },
+   {
+    "phrase": "money mistakes",
+    "searches": 426941,
+    "competition": 55
+   }
+  ],
+  "income and side income basics": [
+   {
+    "phrase": "side hustle ideas",
+    "searches": 134863,
+    "competition": 32,
+    "us": 22018
+   },
+   {
+    "phrase": "online side hustle",
+    "searches": 98696,
+    "competition": 40,
+    "us": 43542,
+    "needs": [
+     "online",
+     "internet",
+     "app"
+    ]
+   },
+   {
+    "phrase": "side hustles for extra money",
+    "searches": 80743,
+    "competition": 35,
+    "us": 11962
+   },
+   {
+    "phrase": "easy side hustles",
+    "searches": 69818,
+    "competition": 49,
+    "us": 15178
+   },
+   {
+    "phrase": "side hustle",
+    "searches": 1810263,
+    "competition": 69,
+    "us": 491919
+   }
+  ],
+  "emergency funds and insurance basics": [
+   {
+    "phrase": "how to build an emergency fund",
+    "searches": 52853,
+    "competition": 42,
+    "us": 6218,
+    "needs": [
+     "emergency"
+    ]
+   },
+   {
+    "phrase": "emergency fund how much",
+    "searches": 24447,
+    "competition": 43,
+    "needs": [
+     "emergency"
+    ]
+   },
+   {
+    "phrase": "emergency fund planning",
+    "searches": 21783,
+    "competition": 39,
+    "needs": [
+     "emergency"
+    ]
+   },
+   {
+    "phrase": "financial planning",
+    "searches": 362472,
+    "competition": 28,
+    "us": 62828
+   },
+   {
+    "phrase": "emergency fund",
+    "searches": 318724,
+    "competition": 64,
+    "us": 59297,
+    "needs": [
+     "emergency"
+    ]
+   }
+  ],
+  "scams and money safety": [
+   {
+    "phrase": "scams",
+    "searches": 1828584,
+    "competition": 65,
+    "us": 574250
+   },
+   {
+    "phrase": "scammers",
+    "searches": 1057423,
+    "competition": 61,
+    "us": 194177
+   },
+   {
+    "phrase": "romance scams",
+    "searches": 35767,
+    "competition": 66,
+    "needs": [
+     "romance",
+     "dating",
+     "love"
+    ]
+   },
+   {
+    "phrase": "credit card scams",
+    "searches": null,
+    "competition": null,
+    "needs": [
+     "card"
+    ]
+   }
+  ],
+  "money history": [
+   {
+    "phrase": "1929 stock market crash",
+    "searches": 97071,
+    "competition": 38,
+    "us": 8565,
+    "needs": [
+     "1929"
+    ]
+   },
+   {
+    "phrase": "stock market crash history",
+    "searches": 55528,
+    "competition": 35,
+    "us": 3085,
+    "needs": [
+     "crash"
+    ]
+   },
+   {
+    "phrase": "financial history",
+    "searches": 334015,
+    "competition": 42,
+    "us": 22104
+   },
+   {
+    "phrase": "history of money",
+    "searches": 450715,
+    "competition": 64,
+    "us": 16518
+   },
+   {
+    "phrase": "finance documentary",
+    "searches": 531791,
+    "competition": 42,
+    "us": 32230
+   },
+   {
+    "phrase": "stock market bubble",
+    "searches": 47391,
+    "competition": 55,
+    "us": 3159,
+    "needs": [
+     "bubble",
+     "mania"
+    ]
+   },
+   {
+    "phrase": "hyperinflation explained",
+    "searches": 29615,
+    "competition": 41,
+    "needs": [
+     "hyperinflation",
+     "weimar",
+     "zimbabwe",
+     "hungary",
+     "inflation"
+    ]
+   },
+   {
+    "phrase": "market crash",
+    "searches": 1238786,
+    "competition": 53,
+    "us": 270920,
+    "needs": [
+     "crash"
+    ]
+   }
+  ]
+ },
+ "general": [
+  {
+   "phrase": "money tips",
+   "searches": 577850,
+   "competition": 41,
+   "us": 79940
+  },
+  {
+   "phrase": "personal finance for beginners",
+   "searches": 374697,
+   "competition": 29
+  },
+  {
+   "phrase": "money management",
+   "searches": 520537,
+   "competition": 41,
+   "us": 30075
+  },
+  {
+   "phrase": "financial literacy",
+   "searches": 427623,
+   "competition": 53,
+   "us": 73646
+  }
+ ]
+}

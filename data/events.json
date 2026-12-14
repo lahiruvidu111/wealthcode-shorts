@@ -1,0 +1,26 @@
+{
+ "cpi": {
+  "source": "https://www.bls.gov/schedule/news_release/cpi.htm (read 2026-12-14; update each December)",
+  "dates": [
+   "2026-11-10",
+   "2026-12-10",
+   "2027-01-13",
+   "2027-02-11",
+   "2027-03-10",
+   "2027-04-13",
+   "2027-05-12",
+   "2027-06-10",
+   "2027-07-14",
+   "2027-08-11",
+   "2027-09-14",
+   "2027-10-14",
+   "2027-11-10",
+   "2027-12-10"
+  ]
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "fetched": null,
+  "dates": []
+ }
+}
