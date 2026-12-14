@@ -51,3 +51,42 @@ def test_check_published_survives_api_errors():
         raise OSError("network down")
     assert facebook.check_published(hist, "tok", now, boom, log=lambda m: None) == []
     assert "fb_status" not in hist[0]  # will be checked again next run
+
+
+def test_fb_draft_env_saves_reels_as_drafts(tmp_path, monkeypatch):
+    from test_writer_daily import APPROVE, ENV, NOW, FakeGem, fake_youtube, good_draft
+    from wcs import daily
+    monkeypatch.chdir(tmp_path)
+
+    def render(raw, out_root, log=print):
+        d = tmp_path / raw["id"]
+        d.mkdir(exist_ok=True)
+        (d / "meta.json").write_text(json.dumps({"title": "T #shorts", "fb_caption": "c"}))
+        (d / "video.mp4").write_bytes(b"x")
+        return str(d)
+
+    posted = []
+
+    def fb_publish(path, meta, pid, tok, publish_at=None, draft=False):
+        posted.append((publish_at, draft))
+        return {"video_id": "FBV", "state": "DRAFT" if draft else "SCHEDULED"}
+
+    yt = fake_youtube(None)
+
+    def req(method, url, headers=None, data=None, timeout=120):
+        if url.startswith(facebook.GRAPH):
+            return 200, {}, b'{"access_token": "PAGETOK", "id": "123"}'
+        return yt(method, url, headers, data, timeout)
+
+    env = dict(ENV, FB_PAGE_ID="123", FB_PAGE_TOKEN="TOK", FB_DRAFT="1")
+    gem = FakeGem([good_draft(), APPROVE])
+    daily.run(fetch_trends=False, gem=gem, env=env, now=NOW, _req=req, render=render, slots=("05:30",),
+              upload=lambda outdir, env, unscheduled: {"video_id": "Y", "url": "u",
+                                                       "publish_at": "2026-11-24T00:00:00Z"},
+              fb_publish=fb_publish, log=lambda m: None)
+    assert posted == [(None, True)]
+    hist = json.load(open(tmp_path / "data" / "history.json"))
+    assert hist[0]["fb_state"] == "DRAFT"
+    # drafts are published by hand, so the publish check leaves them alone
+    later = dt.datetime(2026, 11, 24, 12, 0, tzinfo=dt.timezone.utc)
+    assert facebook.check_published(hist, "tok", later, lambda *a, **k: 1 / 0, log=lambda m: None) == []
