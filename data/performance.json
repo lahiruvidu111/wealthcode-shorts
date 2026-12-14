@@ -1,68 +1,86 @@
 {
- "updated": "2026-12-07T15:51:31.333457+00:00",
+ "updated": "2026-12-14T21:18:32.500728+00:00",
  "groups": {
   "theme": {
-   "paper": {
-    "n": 5,
-    "avg_views": 12.0,
-    "avg_pct": 56.3,
-    "score": 56.35
-   },
-   "navy_gold": {
-    "n": 6,
-    "avg_views": 15.5,
-    "avg_pct": 65.6,
-    "score": 65.64
+   "alert": {
+    "n": 7,
+    "avg_views": 17.4,
+    "avg_pct": 58.0,
+    "score": 58.04
    },
    "mint": {
-    "n": 4,
-    "avg_views": 29.5,
-    "avg_pct": 47.7,
-    "score": 47.71
-   },
-   "alert": {
-    "n": 4,
-    "avg_views": 12.0,
-    "avg_pct": 71.8,
-    "score": 71.8
+    "n": 6,
+    "avg_views": 32.0,
+    "avg_pct": 43.2,
+    "score": 43.22
    },
    "dusk": {
-    "n": 3,
-    "avg_views": 9.3,
-    "avg_pct": 107.5,
-    "score": 107.46
+    "n": 5,
+    "avg_views": 14.4,
+    "avg_pct": 104.6,
+    "score": 104.56
+   },
+   "navy_gold": {
+    "n": 8,
+    "avg_views": 15.5,
+    "avg_pct": 59.7,
+    "score": 59.69
+   },
+   "paper": {
+    "n": 6,
+    "avg_views": 16.2,
+    "avg_pct": 51.5,
+    "score": 51.48
    }
   },
   "category": {
-   "bank fees and how banks make money": {
-    "n": 2,
-    "avg_views": 23.0,
-    "avg_pct": 81.4,
-    "score": 81.44
-   },
    "debt and credit cards": {
+    "n": 4,
+    "avg_views": 18.8,
+    "avg_pct": 41.5,
+    "score": 41.46
+   },
+   "inflation and prices": {
+    "n": 7,
+    "avg_views": 25.3,
+    "avg_pct": 57.1,
+    "score": 57.08
+   },
+   "budgeting systems": {
     "n": 2,
-    "avg_views": 21.5,
-    "avg_pct": 61.5,
-    "score": 61.55
+    "avg_views": 26.5,
+    "avg_pct": 64.0,
+    "score": 63.99
+   },
+   "bank fees and how banks make money": {
+    "n": 4,
+    "avg_views": 23.2,
+    "avg_pct": 66.4,
+    "score": 66.4
+   },
+   "saving habits": {
+    "n": 2,
+    "avg_views": 15.5,
+    "avg_pct": 139.3,
+    "score": 139.27
+   },
+   "spending psychology and marketing tricks": {
+    "n": 5,
+    "avg_views": 11.8,
+    "avg_pct": 45.1,
+    "score": 45.09
+   },
+   "big purchases (cars, phones, houses)": {
+    "n": 2,
+    "avg_views": 11.0,
+    "avg_pct": 40.8,
+    "score": 40.8
    },
    "money myths": {
     "n": 1,
     "avg_views": 11.0,
     "avg_pct": 58.9,
     "score": 58.87
-   },
-   "inflation and prices": {
-    "n": 5,
-    "avg_views": 21.4,
-    "avg_pct": 62.3,
-    "score": 62.26
-   },
-   "spending psychology and marketing tricks": {
-    "n": 4,
-    "avg_views": 6.2,
-    "avg_pct": 42.8,
-    "score": 42.83
    },
    "income and side income basics": {
     "n": 1,
@@ -78,13 +96,13 @@
    },
    "subscriptions and hidden costs": {
     "n": 1,
-    "avg_views": 2.0,
+    "avg_views": 3.0,
     "avg_pct": null,
-    "score": 2.0
+    "score": 3.0
    },
    "scams and money safety": {
     "n": 1,
-    "avg_views": 48.0,
+    "avg_views": 49.0,
     "avg_pct": 64.6,
     "score": 64.64
    },
@@ -93,87 +111,222 @@
     "avg_views": 15.0,
     "avg_pct": 33.2,
     "score": 33.24
-   },
-   "budgeting systems": {
-    "n": 1,
-    "avg_views": 9.0,
-    "avg_pct": 32.1,
-    "score": 32.14
-   },
-   "saving habits": {
-    "n": 1,
-    "avg_views": 5.0,
-    "avg_pct": 236.7,
-    "score": 236.71
-   },
-   "big purchases (cars, phones, houses)": {
-    "n": 1,
-    "avg_views": 17.0,
-    "avg_pct": 49.5,
-    "score": 49.49
    }
   },
   "hook": {
-   "a shocking number on screen in the first second": {
-    "n": 3,
-    "avg_views": 6.3,
-    "avg_pct": 66.5,
-    "score": 66.52
-   },
    "a side-by-side comparison (choice A vs choice B)": {
-    "n": 3,
-    "avg_views": 5.7,
-    "avg_pct": 152.5,
-    "score": 152.49
+    "n": 5,
+    "avg_views": 14.4,
+    "avg_pct": 92.0,
+    "score": 92.04
    },
-   "a hidden cost revealed": {
-    "n": 4,
-    "avg_views": 12.8,
-    "avg_pct": 40.1,
-    "score": 40.11
+   "a 'what happens if...' scenario with a big number": {
+    "n": 1,
+    "avg_views": 69.0,
+    "avg_pct": 36.4,
+    "score": 36.35
+   },
+   "two people, the same money, two different choices - and a big gap at the end": {
+    "n": 1,
+    "avg_views": 44.0,
+    "avg_pct": 95.8,
+    "score": 95.85
    },
    "a myth stated, then busted": {
-    "n": 4,
-    "avg_views": 11.5,
-    "avg_pct": 71.4,
-    "score": 71.45
+    "n": 6,
+    "avg_views": 13.5,
+    "avg_pct": 63.3,
+    "score": 63.26
+   },
+   "a hidden cost revealed": {
+    "n": 5,
+    "avg_views": 16.8,
+    "avg_pct": 42.0,
+    "score": 42.01
    },
    "a direct question the viewer can't ignore": {
-    "n": 3,
-    "avg_views": 44.0,
+    "n": 4,
+    "avg_views": 34.2,
     "avg_pct": 56.4,
     "score": 56.38
    },
    "'what happens if...' scenario": {
-    "n": 3,
-    "avg_views": 21.7,
+    "n": 4,
+    "avg_views": 16.2,
     "avg_pct": 64.6,
     "score": 64.56
    },
    "a quick story about one person and one decision": {
-    "n": 2,
-    "avg_views": 8.5,
-    "avg_pct": 41.4,
-    "score": 41.38
+    "n": 3,
+    "avg_views": 10.3,
+    "avg_pct": 46.1,
+    "score": 46.05
+   },
+   "a shocking number on screen in the first second": {
+    "n": 3,
+    "avg_views": 8.0,
+    "avg_pct": 44.0,
+    "score": 44.03
    }
   }
  },
  "monetization": {
   "youtube": {
-   "subs": 54,
-   "total_views": 8529,
-   "videos": 68,
-   "shorts_90d": 399,
-   "hours_365d": 0.5,
-   "shorts_per_day": 13.8,
-   "hours_per_day": 0.0,
-   "subs_per_day": 0.0
+   "subs": 56,
+   "total_views": 9495,
+   "videos": 78,
+   "shorts_90d": 770,
+   "hours_365d": 0.7,
+   "shorts_per_day": 25.6,
+   "hours_per_day": 0.01,
+   "subs_per_day": 0.07
   },
   "facebook": {
    "followers": 15
   }
  },
  "videos": [
+  {
+   "id": "oMDbbbqzyyA",
+   "title": "8 Money Mistakes You Can Fix This Week",
+   "published": "2026-12-14T13:00:39Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "zuCypRbekzk",
+   "title": "The Bubble That Broke Isaac Newton #shorts",
+   "published": "2026-12-14T08:42:22Z",
+   "privacy": "private",
+   "publish_at": "2026-12-15T14:30:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "eiuPu8-JHEo",
+   "title": "Maya Saved $500 and Still Went into Debt (Emergency Fund) #shorts",
+   "published": "2026-12-14T00:00:42Z",
+   "privacy": "private",
+   "publish_at": "2026-12-15T00:00:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "Wjl1aOleHoM",
+   "title": "Paper statement fee: why mail costs $36 #bankfees #shorts",
+   "published": "2026-12-14T00:00:07Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 5,
+   "likes": 0,
+   "comments": 1
+  },
+  {
+   "id": "FMIotg1ts2I",
+   "title": "A House for ONE Tulip Bulb? The 1637 Tulip Bubble #shorts",
+   "published": "2026-12-14T00:00:06Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 19,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "4jGZor-D934",
+   "title": "Decoy pricing trick: why you buy large #psychology #shorts",
+   "published": "2026-12-13T00:00:26Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 711,
+   "likes": 3,
+   "comments": 1,
+   "avg_pct": 44.62,
+   "avg_sec": 12.0,
+   "subs": 1
+  },
+  {
+   "id": "KgM3z2v2SCA",
+   "title": "Credit card grace period trap: pay in full? 💳 #credit #shorts",
+   "published": "2026-12-12T00:00:39Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 29,
+   "likes": 0,
+   "comments": 1,
+   "avg_pct": 21.38,
+   "avg_sec": 5.0,
+   "subs": 0
+  },
+  {
+   "id": "GPudtCMAKPc",
+   "title": "Bracket Creep: Why Your Pay Raise Feels Fake #inflation #shorts",
+   "published": "2026-12-11T00:00:30Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 69,
+   "likes": 0,
+   "comments": 1,
+   "avg_pct": 36.35,
+   "avg_sec": 10.0,
+   "subs": 0
+  },
+  {
+   "id": "pTWF7SoaVsE",
+   "title": "Zero Based Budgeting vs Traditional 💰 #budgeting #shorts",
+   "published": "2026-12-10T00:00:27Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 44,
+   "likes": 1,
+   "comments": 1,
+   "avg_pct": 95.85,
+   "avg_sec": 26.0,
+   "subs": 1
+  },
+  {
+   "id": "XXImTYzYxek",
+   "title": "ATM Balance Inquiry Fee Myth Busted 🏦 #bankfees #shorts",
+   "published": "2026-12-09T00:00:06Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 29,
+   "likes": 0,
+   "comments": 1,
+   "avg_pct": 69.83,
+   "avg_sec": 18.0,
+   "subs": 0
+  },
+  {
+   "id": "iYaeg18h2m4",
+   "title": "Micro Saving Habit: 1% Rule That Actually Works #savings #shorts",
+   "published": "2026-12-08T00:00:03Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 26,
+   "likes": 0,
+   "comments": 1,
+   "avg_pct": 41.82,
+   "avg_sec": 18.0,
+   "subs": 0
+  },
+  {
+   "id": "2HVCdZHXECY",
+   "title": "Cheap gas trap: why driving for discounts costs more #money #shorts",
+   "published": "2026-12-07T17:00:24Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 33,
+   "likes": 1,
+   "comments": 1,
+   "avg_pct": 49.62,
+   "avg_sec": 21.0,
+   "subs": 0
+  },
   {
    "id": "hmQKGDHxOZE",
    "title": "84 month car loan trap exposed 🚗 #carloan #shorts",
@@ -182,17 +335,10 @@
    "publish_at": null,
    "views": 5,
    "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "iYaeg18h2m4",
-   "title": "Micro Saving Habit: 1% Rule That Actually Works #savings #shorts",
-   "published": "2026-12-06T22:53:13Z",
-   "privacy": "private",
-   "publish_at": "2026-12-08T00:00:00Z",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
+   "comments": 1,
+   "avg_pct": 32.12,
+   "avg_sec": 13.0,
+   "subs": 0
   },
   {
    "id": "s28_rrO9vOE",
@@ -200,9 +346,12 @@
    "published": "2026-12-06T17:00:19Z",
    "privacy": "public",
    "publish_at": null,
-   "views": 0,
+   "views": 3,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "avg_pct": 0.0,
+   "avg_sec": 0.0,
+   "subs": 0
   },
   {
    "id": "8IHJVdv6g5I",
@@ -212,7 +361,10 @@
    "publish_at": null,
    "views": 1,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "avg_pct": 99.19,
+   "avg_sec": 430.0,
+   "subs": 0
   },
   {
    "id": "VD6ZLGkzUPE",
@@ -222,17 +374,10 @@
    "publish_at": null,
    "views": 0,
    "likes": 0,
-   "comments": 1
-  },
-  {
-   "id": "2HVCdZHXECY",
-   "title": "Cheap gas trap: why driving for discounts costs more #money #shorts",
-   "published": "2026-12-05T22:47:24Z",
-   "privacy": "private",
-   "publish_at": "2026-12-07T17:00:00Z",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
+   "comments": 1,
+   "avg_pct": 0.0,
+   "avg_sec": 0.0,
+   "subs": 0
   },
   {
    "id": "mCXIY2pH_Dc",
@@ -240,9 +385,12 @@
    "published": "2026-12-05T17:00:12Z",
    "privacy": "public",
    "publish_at": null,
-   "views": 11,
+   "views": 14,
    "likes": 1,
-   "comments": 1
+   "comments": 1,
+   "avg_pct": 55.39000000000001,
+   "avg_sec": 23.0,
+   "subs": 0
   },
   {
    "id": "JQIcQtA42hk",
@@ -250,11 +398,11 @@
    "published": "2026-12-05T00:00:22Z",
    "privacy": "public",
    "publish_at": null,
-   "views": 15,
+   "views": 19,
    "likes": 0,
    "comments": 1,
-   "avg_pct": 66.52,
-   "avg_sec": 27.0,
+   "avg_pct": 44.03,
+   "avg_sec": 18.0,
    "subs": 0
   },
   {
@@ -289,7 +437,7 @@
    "published": "2026-12-03T17:00:00Z",
    "privacy": "public",
    "publish_at": null,
-   "views": 4,
+   "views": 5,
    "likes": 0,
    "comments": 1,
    "avg_pct": 82.05,
@@ -302,7 +450,7 @@
    "published": "2026-12-02T17:00:12Z",
    "privacy": "public",
    "publish_at": null,
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 1,
    "avg_pct": 0.0,
@@ -367,7 +515,7 @@
    "published": "2026-11-30T00:00:15Z",
    "privacy": "public",
    "publish_at": null,
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 1,
    "avg_pct": 0.0,
@@ -406,7 +554,7 @@
    "published": "2026-11-29T00:00:32Z",
    "privacy": "public",
    "publish_at": null,
-   "views": 48,
+   "views": 49,
    "likes": 0,
    "comments": 1,
    "avg_pct": 64.64,
@@ -663,115 +811,6 @@
    "views": 22,
    "likes": 0,
    "comments": 0
-  },
-  {
-   "id": "phyTOzl09q0",
-   "title": "Why You're Always Broke After Payday (It's Not What You Think) #shorts #usa #money #wealth",
-   "published": "2026-06-01T13:28:30Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 17,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "1Qs6bprcJoE",
-   "title": "Your Phone Is Controlling Your Mind",
-   "published": "2026-05-31T14:43:34Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 9,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "HzQ-jqaLY0U",
-   "title": "What If The United States Never Existed? 🌎 #shorts #usa #whatif",
-   "published": "2026-05-31T12:59:03Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 887,
-   "likes": 33,
-   "comments": 2,
-   "avg_pct": 0.0,
-   "avg_sec": 0.0,
-   "subs": 0
-  },
-  {
-   "id": "XlPib5jLmPo",
-   "title": "The BNPL Trap: Why 'Pay Later' Is Stealing Your Future #shorts #usa #money #wealth",
-   "published": "2026-05-26T13:50:34Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 207,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "B7jGfMR4hl4",
-   "title": "Why Your Brain Can’t Resist Fake Flash Sales #shorts #usa #money #wealth",
-   "published": "2026-05-25T15:38:53Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 17,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "N2HeRn9IEhc",
-   "title": "What If Earth Lost Oxygen For 5 Seconds? #shorts #usa #earthword #atmospherechange #earthnow",
-   "published": "2026-05-25T12:42:05Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 163,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "iFQ96rMafVA",
-   "title": "Your Credit Card Rewards Are Lying To You #shorts #usa #money #wealth",
-   "published": "2026-05-23T14:56:39Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 40,
-   "likes": 2,
-   "comments": 0
-  },
-  {
-   "id": "p1_5XFrod20",
-   "title": "Your Brain Is Being Manipulated By Flash Sales #shorts #usa #money #wealth",
-   "published": "2026-05-22T03:54:46Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 42,
-   "likes": 1,
-   "comments": 0,
-   "avg_pct": 125.95,
-   "avg_sec": 84.0,
-   "subs": 0
-  },
-  {
-   "id": "PmIQkYVP-xs",
-   "title": "How they stole your retirement #financialfreedom #retire #money",
-   "published": "2026-05-18T12:04:52Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 241,
-   "likes": 4,
-   "comments": 0,
-   "avg_pct": 6.58,
-   "avg_sec": 10.0,
-   "subs": 0
-  },
-  {
-   "id": "7JlD1d7TQsk",
-   "title": "How banks quietly drain your net worth #shorts #moneytok #wealthbuilding",
-   "published": "2026-05-17T12:25:12Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 884,
-   "likes": 37,
-   "comments": 4
   }
  ]
 }
