@@ -939,5 +939,30 @@
   "playlist_id": "PLD_bHZ3viAfg",
   "comment_id": "Ugwf0Twfg1LRWnVG7Ox4AaABAg",
   "fb_status": "published"
+ },
+ {
+  "id": "auto_20261216_0530",
+  "date": "2026-12-16",
+  "slot": "05:30",
+  "title": "Maya Spent $500 on Christmas, Alex Paid $900 (Christmas Shopping) #shorts",
+  "topic": "holiday credit card debt",
+  "theme": "mint",
+  "category": "debt and credit cards",
+  "trend": "Christmas (December 25)",
+  "hook": "two named people, the same money, two different choices - and a big gap at the end",
+  "scene_types": [
+   "versus",
+   "flow",
+   "big_number",
+   "statement",
+   "checklist",
+   "cta"
+  ],
+  "video_id": "QKHV5eyurEw",
+  "publish_at": "2026-12-16T00:00:00Z",
+  "fb_video_id": "911055618737537",
+  "fb_state": "DRAFT",
+  "tt_publish_id": null,
+  "playlist_id": "PLKD8Uw0lVp_0"
  }
 ]

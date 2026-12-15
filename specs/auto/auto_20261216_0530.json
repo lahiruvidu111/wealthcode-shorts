@@ -1,0 +1,191 @@
+{
+ "id": "auto_20261216_0530",
+ "theme": "navy_gold",
+ "style": "hybrid",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "five hundred",
+  "nine hundred",
+  "minimum",
+  "twenty percent",
+  "years"
+ ],
+ "publish": {
+  "date": "2026-12-16",
+  "time": "05:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "Maya Spent $500 on Christmas, Alex Paid $900 (Christmas Shopping) #shorts",
+  "description": "Holiday spending often turns into long-term credit card debt when you pay only the minimum balance. Learn how 20% APR inflates Christmas shopping over time and how to stay debt-free. Did your holiday spending turn into a January bill? Comment below 👇\n\n#shorts #money #personalfinance #creditcard #debttrap #holidayspending #financialliteracy #christmasshopping",
+  "tags": [
+   "christmas shopping",
+   "holiday credit card debt",
+   "christmas debt trap",
+   "paying minimum on credit card",
+   "credit card interest explained",
+   "avoid January debt",
+   "holiday spending habits",
+   "personal finance",
+   "money tips",
+   "usa"
+  ],
+  "fb_caption": "Holiday credit card debt trap: why charging $500 for Christmas gifts can end up costing you $900 over a few years. 💳 Paying just the minimum balance leaves high interest piling up. Learn how to avoid January surprise bills. Did your holiday shopping turn into a debt bill? Comment below 👇\n\nNot financial advice.\n\n#personalfinance #creditcard #debttrap #holidayspending #reels",
+  "topic": "holiday credit card debt",
+  "category": "debt and credit cards",
+  "hook": "two named people, the same money, two different choices - and a big gap at the end",
+  "hook_text": "$400 DEBT TRAP",
+  "title_text": "",
+  "trend": "Christmas (December 25)",
+  "search_phrase": "christmas shopping"
+ },
+ "scenes": [
+  {
+   "type": "versus",
+   "emoji": "🎄",
+   "say": "Maya spent $500 on Christmas, but Alex paid $900.",
+   "params": {
+    "left": {
+     "label": "Maya paid",
+     "value": "$500",
+     "sub": "Paid in full",
+     "tone": "good"
+    },
+    "right": {
+     "label": "Alex paid",
+     "value": "$900",
+     "sub": "Minimum pays",
+     "tone": "bad"
+    },
+    "left_at": "@spent",
+    "right_at": "@paid",
+    "highlight": "right",
+    "highlight_at": "@paid",
+    "verdict": {
+     "text": "$400 EXTRA COST",
+     "tone": "bad",
+     "at": "@paid"
+    }
+   }
+  },
+  {
+   "type": "flow",
+   "emoji": "💳",
+   "headline": "Minimum payment trap",
+   "say": "Alex swiped his credit card for gifts and paid only the minimum balance.",
+   "params": {
+    "from": {
+     "label": "Card Debt",
+     "icon": "card"
+    },
+    "to": {
+     "label": "Bank Fees",
+     "icon": "bank"
+    },
+    "coins": 4,
+    "start_at": "@swiped",
+    "end_at": "@minimum",
+    "counter": {
+     "from": 500,
+     "to": 500,
+     "prefix": "$",
+     "label": "Debt balance",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "big_number",
+   "emoji": "📈",
+   "headline": "High interest cost",
+   "say": "At twenty percent interest, that five hundred dollar balance adds compounding interest over years.",
+   "params": {
+    "value": 900,
+    "from": 500,
+    "prefix": "$",
+    "decimals": 0,
+    "count_at": "@twenty",
+    "count_dur": 1.2,
+    "label_bottom": "+$400 Interest over time",
+    "label_bottom_at": "@adds",
+    "tone": "bad",
+    "size": 180,
+    "y": 720
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "20% APR",
+     "tone": "bad",
+     "at": "@percent",
+     "until": "@adds",
+     "x": 540,
+     "y": 1050
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "emoji": "📊",
+   "headline": "The true gift cost",
+   "say": "Paying minimums turns five hundred spent into four hundred extra interest over time.",
+   "params": {
+    "title": "Holiday Debt Bill",
+    "rows": [
+     {
+      "name": "Christmas Gifts",
+      "amount": "$500"
+     },
+     {
+      "name": "Card Interest",
+      "amount": "$400"
+     }
+    ],
+    "highlight": 1,
+    "highlight_at": "@four",
+    "total": {
+     "label": "Total Paid",
+     "amount": "$900",
+     "at": "@interest",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "checklist",
+   "emoji": "💡",
+   "headline": "Smart spending habit",
+   "say": "The fix: save holiday cash early and pay credit card balances in full.",
+   "params": {
+    "items": [
+     {
+      "text": "Save gift cash early",
+      "at": "@save"
+     },
+     {
+      "text": "Pay balance in full",
+      "at": "@full"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "cta",
+   "emoji": "💬",
+   "say": "Did your holiday shopping turn into a January credit card bill? Comment below.",
+   "params": {
+    "line1": "Did holiday debt",
+    "line2": "catch you out?",
+    "sub": "Comment below",
+    "sub_at": "@Comment"
+   }
+  }
+ ]
+}

@@ -13,5 +13,33 @@
    "description: search line/hashtag",
    "tags: 'market crash' first"
   ]
+ },
+ {
+  "at": "2026-12-15T12:42+00:00",
+  "video_id": "zuCypRbekzk",
+  "publish": "2026-12-15",
+  "area": "money history",
+  "phrase": "market crash",
+  "events": [],
+  "old_title": "The Bubble That Broke Isaac Newton (Market Crash) #shorts",
+  "new_title": "The Bubble That Broke Isaac Newton (Market Crash) #shorts",
+  "changes": [
+   "tags: 'market crash' first"
+  ]
+ },
+ {
+  "at": "2026-12-15T12:42+00:00",
+  "video_id": "QKHV5eyurEw",
+  "publish": "2026-12-16",
+  "area": "debt and credit cards",
+  "phrase": "christmas shopping",
+  "events": [
+   "christmas"
+  ],
+  "old_title": "Maya Spent $500 on Christmas, Alex Paid $900 (Christmas Shopping) #shorts",
+  "new_title": "Maya Spent $500 on Christmas, Alex Paid $900 (Christmas Shopping) #shorts",
+  "changes": [
+   "tags: 'christmas shopping' first"
+  ]
  }
 ]
