@@ -885,7 +885,8 @@
   "fb_video_id": "1160783926658224",
   "tt_publish_id": null,
   "playlist_id": "PLYCaBVvUhMGI",
-  "comment_id": "UgyvKydjxLKc95QMBDB4AaABAg"
+  "comment_id": "UgyvKydjxLKc95QMBDB4AaABAg",
+  "fb_status": "published"
  },
  {
   "id": "auto_20261214_0530",
@@ -910,7 +911,8 @@
   "fb_video_id": "1586329530208260",
   "tt_publish_id": null,
   "playlist_id": "PLFLs5l-i0kks",
-  "comment_id": "UgzD8N7o0iZ9qZDANqF4AaABAg"
+  "comment_id": "UgzD8N7o0iZ9qZDANqF4AaABAg",
+  "fb_status": "published"
  },
  {
   "id": "auto_20261215_0530",
@@ -934,6 +936,8 @@
   "publish_at": "2026-12-15T00:00:00Z",
   "fb_video_id": "1517506323597161",
   "tt_publish_id": null,
-  "playlist_id": "PLD_bHZ3viAfg"
+  "playlist_id": "PLD_bHZ3viAfg",
+  "comment_id": "Ugwf0Twfg1LRWnVG7Ox4AaABAg",
+  "fb_status": "published"
  }
 ]
