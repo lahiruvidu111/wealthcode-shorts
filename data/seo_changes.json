@@ -84,5 +84,20 @@
   "changes": [
    "tags: 'market crash' first"
   ]
+ },
+ {
+  "at": "2026-12-16T19:01+00:00",
+  "video_id": "QVfl0DhuaLQ",
+  "publish": "2026-12-17",
+  "area": "inflation and prices",
+  "phrase": "cost of living",
+  "events": [],
+  "old_title": "When A Loaf Of Bread Cost 200 Billion Marks #shorts",
+  "new_title": "When A Loaf Of Bread Cost 200 Billion Marks (Cost of Living) #shorts",
+  "changes": [
+   "title: 'When A Loaf Of Bread Cost 200 Billion Marks #shorts' -> 'When A Loaf Of Bread Cost 200 Billion Marks (Cost of Living) #shorts'",
+   "description: search line/hashtag",
+   "tags: 'cost of living' first"
+  ]
  }
 ]
