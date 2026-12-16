@@ -963,6 +963,32 @@
   "fb_video_id": "911055618737537",
   "fb_state": "DRAFT",
   "tt_publish_id": null,
+  "playlist_id": "PLKD8Uw0lVp_0",
+  "comment_id": "UgzKeKGZKCL9fYhC5DJ4AaABAg"
+ },
+ {
+  "id": "auto_20261217_0530",
+  "date": "2026-12-17",
+  "slot": "05:30",
+  "title": "Liam Spent $800 on Christmas and Paid $1,030 (Christmas Shopping) #shorts",
+  "topic": "holiday debt hangover",
+  "theme": "dusk",
+  "category": "debt and credit cards",
+  "trend": "Christmas (December 25)",
+  "hook": "one named person, one everyday decision, and exactly what it cost them",
+  "scene_types": [
+   "big_number",
+   "statement",
+   "tile_grid",
+   "versus",
+   "checklist",
+   "cta"
+  ],
+  "video_id": "g4A7n8ntlg0",
+  "publish_at": "2026-12-17T00:00:00Z",
+  "fb_video_id": "1955162078974879",
+  "fb_state": "DRAFT",
+  "tt_publish_id": null,
   "playlist_id": "PLKD8Uw0lVp_0"
  }
 ]

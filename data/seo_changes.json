@@ -41,5 +41,35 @@
   "changes": [
    "tags: 'christmas shopping' first"
   ]
+ },
+ {
+  "at": "2026-12-16T03:48+00:00",
+  "video_id": "AMclUbHqHUQ",
+  "publish": "2026-12-16",
+  "area": "money history",
+  "phrase": "market crash",
+  "events": [],
+  "old_title": "When a Gambler Controlled France's Money #shorts",
+  "new_title": "When a Gambler Controlled France's Money (Market Crash) #shorts",
+  "changes": [
+   "title: 'When a Gambler Controlled France's Money #shorts' -> 'When a Gambler Controlled France's Money (Market Crash) #shorts'",
+   "description: search line/hashtag",
+   "tags: 'market crash' first"
+  ]
+ },
+ {
+  "at": "2026-12-16T03:48+00:00",
+  "video_id": "g4A7n8ntlg0",
+  "publish": "2026-12-17",
+  "area": "debt and credit cards",
+  "phrase": "christmas shopping",
+  "events": [
+   "christmas"
+  ],
+  "old_title": "Liam Spent $800 on Christmas and Paid $1,030 (Christmas Shopping) #shorts",
+  "new_title": "Liam Spent $800 on Christmas and Paid $1,030 (Christmas Shopping) #shorts",
+  "changes": [
+   "tags: 'christmas shopping' first"
+  ]
  }
 ]

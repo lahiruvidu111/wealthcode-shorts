@@ -1,0 +1,208 @@
+{
+ "id": "auto_20261217_0530",
+ "theme": "navy_gold",
+ "style": "hybrid",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "Liam",
+  "eight",
+  "hundred",
+  "thirty",
+  "interest",
+  "sinking"
+ ],
+ "publish": {
+  "date": "2026-12-17",
+  "time": "05:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "Liam Spent $800 on Christmas and Paid $1,030 (Christmas Shopping) #shorts",
+  "description": "Christmas shopping in 30 seconds.\nHere is why charging Christmas gifts to a credit card creates a massive debt hangover for US consumers. When you swipe for holiday shopping and make fixed thirty-five dollar payments, double-digit credit card interest quietly drags your balance out for years. Learn the simple sinking fund habit that keeps your next holiday season completely debt-free. Did your holiday gifts end up on a credit card this year? Comment below.\n\n#shorts #money #personalfinance #holidaydebt #creditcarddebt #savingmoney #budgeting #christmasshopping",
+  "tags": [
+   "christmas shopping",
+   "holiday debt hangover",
+   "christmas credit card debt",
+   "holiday debt",
+   "credit card interest trap",
+   "january credit card debt",
+   "how to avoid holiday debt",
+   "sinking fund for christmas",
+   "personal finance",
+   "money tips",
+   "credit card payoff",
+   "holiday spending",
+   "usa"
+  ],
+  "fb_caption": "Holiday credit card debt: why an $800 Christmas shopping spree can easily take 2.5 years and $1,030 to clear. 🎁 When you put holiday shopping on cards at typical 22% rates, fixed $35 payments drag your gifts out. Start an automated sinking fund of $70 monthly instead. Did your holiday gifts end up on credit cards? Comment below. Not financial advice. #holidaydebt #creditcard #budgeting #reels",
+  "topic": "holiday debt hangover",
+  "category": "debt and credit cards",
+  "hook": "one named person, one everyday decision, and exactly what it cost them",
+  "hook_text": "+$230 IN INTEREST",
+  "title_text": "",
+  "trend": "Christmas (December 25)",
+  "search_phrase": "christmas shopping"
+ },
+ "scenes": [
+  {
+   "type": "big_number",
+   "emoji": "🎁",
+   "say": "Liam put $800 of Christmas shopping on his card and paid $1,030.",
+   "params": {
+    "value": 1030,
+    "from": 800,
+    "prefix": "$",
+    "count_at": "@paid",
+    "count_dur": 1.1,
+    "label_top": "Original: $800",
+    "label_bottom": "Total paid: $1,030",
+    "label_bottom_at": "@paid",
+    "tone": "bad",
+    "size": 190,
+    "y": 620
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "+$230 EXTRA",
+     "tone": "bad",
+     "at": "@paid",
+     "x": 540,
+     "y": 920
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "emoji": "💳",
+   "say": "December felt festive, but in January, twenty-two percent interest kicked in.",
+   "headline": "January Bill",
+   "params": {
+    "title": "Holiday Statement",
+    "rows": [
+     {
+      "name": "Family Gifts",
+      "amount": "$450"
+     },
+     {
+      "name": "Holiday Dinner",
+      "amount": "$200"
+     },
+     {
+      "name": "Decorations",
+      "amount": "$150"
+     }
+    ],
+    "highlight": 0,
+    "highlight_at": "@December",
+    "total": {
+     "label": "Card APR",
+     "amount": "22%",
+     "at": "@twenty-two",
+     "tone": "bad"
+    }
+   }
+  },
+  {
+   "type": "tile_grid",
+   "emoji": "⏳",
+   "say": "Paying thirty-five dollars monthly dragged those gifts across thirty brutal months.",
+   "headline": "Payoff Timeline",
+   "params": {
+    "count": 24,
+    "cols": 6,
+    "label_fmt": "M{i}",
+    "tone": "bad",
+    "fill_at": "@dragged",
+    "per_tile": 35,
+    "counter": {
+     "label": "Paid",
+     "prefix": "$"
+    },
+    "total": {
+     "text": "30 MONTHS TO CLEAR",
+     "at": "@thirty#2"
+    }
+   },
+   "overlays": [
+    {
+     "kind": "badge",
+     "text": "+6 MORE MONTHS",
+     "tone": "bad",
+     "at": "@brutal",
+     "x": 540,
+     "y": 1200
+    }
+   ]
+  },
+  {
+   "type": "versus",
+   "emoji": "📊",
+   "say": "That single holiday cost two hundred and thirty dollars in pure interest.",
+   "headline": "The True Cost",
+   "params": {
+    "left": {
+     "label": "Swiped",
+     "value": "$800",
+     "sub": "Gifts",
+     "tone": "neutral"
+    },
+    "right": {
+     "label": "Interest",
+     "value": "+$230",
+     "sub": "Bank profit",
+     "tone": "bad"
+    },
+    "left_at": "@holiday",
+    "right_at": "@interest",
+    "highlight": "right",
+    "highlight_at": "@interest",
+    "verdict": {
+     "text": "29% SURCHARGE",
+     "tone": "bad",
+     "at": "@interest"
+    }
+   }
+  },
+  {
+   "type": "checklist",
+   "emoji": "💡",
+   "say": "The fix: start a seventy-dollar holiday sinking fund automatically every month starting now.",
+   "headline": "The Debt-Free Fix",
+   "params": {
+    "items": [
+     {
+      "text": "Holiday sub-account",
+      "at": "@fix"
+     },
+     {
+      "text": "Save $70 each month",
+      "at": "@seventy-dollar"
+     },
+     {
+      "text": "$0 card debt next year",
+      "at": "@now"
+     }
+    ],
+    "style": "check"
+   }
+  },
+  {
+   "type": "cta",
+   "emoji": "💬",
+   "say": "Did your holiday shopping end up on credit cards this year? Comment below.",
+   "params": {
+    "line1": "Did you swipe",
+    "line2": "for Christmas?",
+    "sub": "Comment below",
+    "sub_at": "@Comment"
+   }
+  }
+ ]
+}
