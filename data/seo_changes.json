@@ -112,5 +112,20 @@
   "changes": [
    "tags: 'cost of living' first"
   ]
+ },
+ {
+  "at": "2026-12-17T15:12+00:00",
+  "video_id": "n0S2rK3-Omw",
+  "publish": "2026-12-18",
+  "area": "money myths",
+  "phrase": "money tips",
+  "events": [],
+  "old_title": "How Charles Ponzi Conned Millions in 1920 #shorts",
+  "new_title": "How Charles Ponzi Conned Millions in 1920 (Money Tips) #shorts",
+  "changes": [
+   "title: 'How Charles Ponzi Conned Millions in 1920 #shorts' -> 'How Charles Ponzi Conned Millions in 1920 (Money Tips) #shorts'",
+   "description: search line/hashtag",
+   "tags: 'money tips' first"
+  ]
  }
 ]
