@@ -54,6 +54,25 @@ def next_topic(history, categories, rng):
     return rng.choice([c for c in categories if last.get(c, -1) == oldest])
 
 
+def gather_with_fallback(history, topic, categories, _req, rng, log, **kw):
+    """Facts for `topic`; if its numbers can't be had (World Bank down and nothing saved for it), use another
+    topic area that already has saved numbers rather than skip the day. -> (facts, topic used)."""
+    cache = countries.load_cache(kw.get("cache_path") or countries.CACHE)
+    saved = lambda t: sum(ind in cache for ind in countries.TOPICS.get(t, []))  # noqa: E731
+    # fallbacks with saved numbers first, so a dead API costs one topic's timeouts, not every topic's
+    order = [topic] + sorted((c for c in categories if c != topic), key=saved, reverse=True)
+    err = None
+    for t in order:
+        try:
+            facts = countries.gather(history, t, _req, rng, log=log, **kw)
+            if t != topic:
+                log(f"'{topic}' has no usable numbers this run ({err}); using '{t}' instead")
+            return facts, t
+        except countries.FactsError as e:
+            err = e
+    raise countries.FactsError(f"no topic area has usable numbers this run: {err}")
+
+
 def ensure_series_playlist(token, ch, _req):
     title = ch.get("playlist") or ch["name"]
     for t, pid in youtube.my_playlists(token, _req).items():
@@ -100,7 +119,7 @@ def run(gem, key, mode="scheduled", tz="Asia/Colombo", days_ahead=1, env=None, n
             facts = None
             if ch["niche"] == "country_vs":
                 topic = next_topic(history, niche["categories"], rng)
-                facts = countries.gather(history, topic, _req, rng, log=say)
+                facts, topic = gather_with_fallback(history, topic, niche["categories"], _req, rng, say)
                 say(f"{facts['pair'][0]} vs {facts['pair'][1]} on {topic}: {len(facts['facts'])} facts")
             raw, p = writer.write(gem, history, spec_id, publish, log=say, niche=niche,
                                   style=ch.get("style", "hybrid"), facts=facts)

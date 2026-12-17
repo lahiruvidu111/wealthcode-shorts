@@ -307,6 +307,9 @@ SCRIPT RULES
   (the stakes or the number), never repeat its words: if scene 1 says "Overdraft protection costs more than you
   think", hook_text is "$35 PER SWIPE", not "OVERDRAFT PROTECTION". No emoji.
 - Plain spoken English, short sentences. Numbers must be correct; show simple maths so a viewer can check it.
+- Interest maths (the reviewer rejects unrealistic figures): one month of card interest = balance x APR / 12
+  (e.g. $1,000 at 24% APR = about $20 a month, not $60). Minimum payments on a card take years, not 12 months.
+  Keep every figure consistent from scene to scene: who paid, who received, and what is still owed.
 {K["safety"]}- Last scene is type "cta" with a question that invites comments.
 - Use varied scene types; no two consecutive scenes of the same type.
 
@@ -633,8 +636,31 @@ def review(gem, raw_spec, subject="personal finance"):
 
 
 # ---------------------------------------------------------------- main entry
+EVENT_REST = 3  # a live event (Christmas, CPI day...) leads at most one of the last 3 videos, else it repeats daily
+
+
+def fresh_events(events, history):
+    """Drop live events that one of the last EVENT_REST videos already covered (by label in its trend or title,
+    or by the event's own angle as the recorded trend)."""
+    recent = [f"{h.get('trend') or ''} {h.get('title') or ''}".casefold() for h in history[-EVENT_REST:]]
+    keep = []
+    for e in events or []:
+        label = (e.get("label") or "").casefold()
+        angle = (e.get("angle") or "").casefold()[:60]
+        if any((label and label in r) or (angle and angle in r) for r in recent):
+            continue
+        keep.append(e)
+    return keep
+
+
 def write(gem, history, spec_id, publish=None, attempts=4, rng=None, slot_index=0, log=print, performance=None,
           trends=None, sequel=None, style="classic", niche=None, facts=None, events=None):
+    if events:
+        rested = fresh_events(events, history)
+        if len(rested) < len(events):
+            log("events resting (covered by a recent video): "
+                + ", ".join(e.get("label") or e.get("kind", "?") for e in events if e not in rested))
+        events = rested
     p = plan(history, rng, slot_index, performance, categories=(niche or {}).get("categories"),
              hooks=None if niche else PERSON_HOOKS)
     p["style"] = style
@@ -701,5 +727,8 @@ def write(gem, history, spec_id, publish=None, attempts=4, rng=None, slot_index=
                 raw["meta"]["description"] = link_line(q["video_id"], q["part"]) + "\n\n" + raw["meta"]["description"]
             return raw, p
         log(f"attempt {n}: {len(issues)} problem(s) at {stage}: " + " | ".join(issues[:6]))
+        if p.get("trend_options") and any(i.startswith("too similar to a past video") for i in issues):
+            p.pop("trend_options")  # the timely topic keeps landing on an angle already made: write an evergreen one
+            log("dropping the timely topic for the next attempt: it keeps matching a past video")
         feedback = {"json": json.dumps(draft, ensure_ascii=False), "issues": issues}
     raise WriterError(f"no script passed the checks after {attempts} attempts; nothing published")

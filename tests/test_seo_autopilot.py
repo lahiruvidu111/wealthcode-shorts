@@ -1,3 +1,4 @@
+import pytest
 import datetime as dt
 import json
 
@@ -164,3 +165,38 @@ def test_writer_uses_event_angle_on_first_slot():
     except Exception:  # noqa: BLE001
         pass
     assert any("timely (1 trends)" in m and "debt and credit cards" in m for m in logs)
+
+
+def test_event_rests_after_a_recent_video_covered_it():
+    """16-17 Dec 2026: Christmas was forced as the timely angle every day, every draft was 'too similar' to the
+    last Christmas video, and two days were skipped. An event now rests while the last 3 videos covered it."""
+    xmas = {"kind": "christmas", "label": "Christmas", "angle": "Christmas (December 25): how holiday spending...",
+            "areas": ["saving habits"]}
+    cpi = {"kind": "cpi", "label": "CPI inflation report", "angle": "The new US inflation (CPI) numbers ...",
+           "areas": ["saving habits"]}
+    hist = [{"title": "Rent vs buy"}, {"title": "Liam Spent $800 on Christmas (Christmas Shopping) #shorts",
+                                       "trend": "Christmas (December 25)"}]
+    assert writer.fresh_events([xmas, cpi], hist) == [cpi]
+    old = [{"title": "Christmas gifts"}] + [{"title": f"t{i}"} for i in range(writer.EVENT_REST)]
+    assert writer.fresh_events([xmas], old) == [xmas]  # covered longer ago than the rest window
+
+
+def test_timely_topic_is_dropped_when_it_keeps_matching_a_past_video(monkeypatch):
+    prompts, logs = [], []
+
+    class G:
+        usage = {}
+
+        def ask(self, prompt):
+            prompts.append(prompt)
+            return "{}"
+    monkeypatch.setattr(writer, "extract_json", lambda t: {})
+    monkeypatch.setattr(writer, "to_spec", lambda d, p, i, pub: {"meta": {"title": "T"}, "scenes": []})
+    monkeypatch.setattr(writer, "fix_cues", lambda raw, log: None)
+    monkeypatch.setattr(writer, "fill_emoji", lambda raw: 0)
+    monkeypatch.setattr(writer, "check", lambda raw, h: ["too similar to a past video: 'X'; choose a different angle"])
+    p_events = [{"kind": "fomc", "label": "Fed", "angle": "The Fed decides on Jan 27", "areas": ["debt and credit cards"]}]
+    with pytest.raises(writer.WriterError):
+        writer.write(G(), [], "x", attempts=2, log=logs.append, events=p_events)
+    assert "TIMELY" in prompts[0] and "TIMELY" not in prompts[1]
+    assert any("dropping the timely topic" in m for m in logs)

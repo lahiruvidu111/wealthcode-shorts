@@ -335,3 +335,39 @@ print("OK")
     env = {k: v for k, v in __import__("os").environ.items() if k != "GITHUB_STEP_SUMMARY"}
     r = subprocess.run([sys.executable, str(script)], capture_output=True, text=True, env=env)
     assert r.returncode == 0 and "OK" in r.stdout, r.stderr[-800:]
+
+
+def test_dead_world_bank_falls_back_to_a_topic_with_saved_numbers(tmp_path):
+    """17 Dec 2026: World Bank timed out and 'money and income' had nothing saved, so the whole day was skipped.
+    Now another topic area with saved numbers is used instead, and saved topics are tried first."""
+    import datetime as dt
+    import random
+    import shutil
+    calls = []
+
+    def down(method, url, headers=None, data=None, timeout=None):
+        calls.append(url)
+        raise TimeoutError("The read operation timed out")
+
+    path = tmp_path / "wb.json"
+    shutil.copy("data/worldbank_cache.json", path)
+    logs = []
+    cats = list(countries.TOPICS)
+    facts, used = channels.gather_with_fallback([], "money and income", cats, down, random.Random(1), logs.append,
+                                                cache_path=str(path), today=dt.date(2026, 12, 15))
+    assert used != "money and income" and facts["topic"] == used and len(facts["facts"]) >= countries.MIN_FACTS
+    assert any("using '" in m for m in logs)
+    assert len(calls) <= 3  # only the first topic touched the dead API; the fallback came from saved numbers
+
+
+def test_no_topic_with_numbers_is_still_a_clear_error(tmp_path):
+    import datetime as dt
+    import random
+
+    def down(method, url, headers=None, data=None, timeout=None):
+        raise OSError("network unreachable")
+
+    with pytest.raises(countries.FactsError):
+        channels.gather_with_fallback([], "money and income", list(countries.TOPICS), down, random.Random(1),
+                                      lambda m: None, cache_path=str(tmp_path / "none.json"),
+                                      today=dt.date(2026, 12, 15))
