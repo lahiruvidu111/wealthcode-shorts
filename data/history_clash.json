@@ -42,5 +42,27 @@
   "video_id": "sdqcIYmrOSQ",
   "publish_at": "2026-12-15T13:30:00Z",
   "playlist_id": "PLLzjFqZCcmGQ"
+ },
+ {
+  "id": "clash_20261218_1900",
+  "date": "2026-12-18",
+  "slot": "19:00",
+  "title": "UAE vs Bangladesh Population Clash 🇦🇪🇧🇩 #worldfacts #shorts",
+  "topic": "UAE vs Bangladesh: size and people",
+  "theme": "mint",
+  "category": "size and people",
+  "hook": "a 'what happens if...' scenario with a big number",
+  "pair": "ARE-BGD",
+  "scene_types": [
+   "versus",
+   "bar_chart",
+   "big_number",
+   "checklist",
+   "story_text",
+   "cta"
+  ],
+  "video_id": "6BM6_5OdEO4",
+  "publish_at": "2026-12-18T13:30:00Z",
+  "playlist_id": "PLLzjFqZCcmGQ"
  }
 ]
