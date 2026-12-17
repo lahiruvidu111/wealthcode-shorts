@@ -127,5 +127,33 @@
    "description: search line/hashtag",
    "tags: 'money tips' first"
   ]
+ },
+ {
+  "at": "2026-12-17T20:36+00:00",
+  "video_id": "n0S2rK3-Omw",
+  "publish": "2026-12-18",
+  "area": "money myths",
+  "phrase": "money tips",
+  "events": [],
+  "old_title": "How Charles Ponzi Conned Millions in 1920 (Money Tips) #shorts",
+  "new_title": "How Charles Ponzi Conned Millions in 1920 (Money Tips) #shorts",
+  "changes": [
+   "tags: 'money tips' first"
+  ]
+ },
+ {
+  "at": "2026-12-17T20:36+00:00",
+  "video_id": "41XMTy7HLL4",
+  "publish": "2026-12-19",
+  "area": "saving habits",
+  "phrase": "saving money",
+  "events": [
+   "christmas"
+  ],
+  "old_title": "Emma and Noah Both Made $3,000: Who Got Richer? (Saving Money) #shorts",
+  "new_title": "Emma and Noah Both Made $3,000: Who Got Richer? (Saving Money) #shorts",
+  "changes": [
+   "tags: 'saving money' first"
+  ]
  }
 ]

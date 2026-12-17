@@ -1,0 +1,200 @@
+{
+ "id": "auto_20261219_0530",
+ "theme": "navy_gold",
+ "style": "hybrid",
+ "voice": {
+  "google": {
+   "name": "en-US-Chirp3-HD-Charon",
+   "gap": 0.25
+  }
+ },
+ "tail": 1.6,
+ "emphasis": [
+  "three thousand",
+  "ten dollars",
+  "morning",
+  "Noah",
+  "Emma",
+  "nothing"
+ ],
+ "publish": {
+  "date": "2026-12-19",
+  "time": "05:30",
+  "tz": "Asia/Colombo"
+ },
+ "meta": {
+  "title": "Emma and Noah Both Made $3,000: Who Got Richer? (Saving Money) #shorts",
+  "description": "Saving money in 30 seconds.\nLearn how automated daily micro-savings beat saving once a month on the exact same $3,000 paycheck. Emma moves $10 every morning, while Noah tries to save $300 at the end of the month. See who ends up with cash in the bank and how tiny automated habits beat willpower every time for US savers. Could you save $10 every morning? Let us know below!\n\n#shorts #money #personalfinance #savinghabits #savingsgoals #financialfreedom #smartmoney #savingmoney",
+  "tags": [
+   "saving money",
+   "saving habits",
+   "daily savings trick",
+   "how to save money fast",
+   "pay yourself first",
+   "automate savings",
+   "micro saving habit",
+   "personal finance",
+   "money tips",
+   "wealth code",
+   "budgeting tips",
+   "usa",
+   "young adult finance"
+  ],
+  "fb_caption": "Daily saving vs monthly saving: two people with the same $3,000 paycheck get wildly different balances. 💰 Emma automates $10 every single morning, while Noah waits for leftovers at month-end. Watch what happens after twelve months. How often do you move money to savings? Comment below!\n\nNot financial advice.\n\n#savingmoney #personalfinance #moneytips #savingsgoals #reels",
+  "topic": "frequency of saving: daily micro-transfers vs monthly lump sums",
+  "category": "saving habits",
+  "hook": "the same paycheck, two named people: who ends up richer?",
+  "hook_text": "$3,000 PAYCHECK TWIST",
+  "title_text": "",
+  "trend": "",
+  "search_phrase": "saving money"
+ },
+ "scenes": [
+  {
+   "type": "versus",
+   "emoji": "👥",
+   "say": "Emma and Noah both earned $3,000, but Emma ended up far richer.",
+   "params": {
+    "left": {
+     "label": "Emma",
+     "value": "$3,000",
+     "sub": "Daily saver",
+     "tone": "accent"
+    },
+    "right": {
+     "label": "Noah",
+     "value": "$3,000",
+     "sub": "Monthly saver",
+     "tone": "neutral"
+    },
+    "left_at": 0,
+    "right_at": "@Noah",
+    "highlight": "left",
+    "highlight_at": "@richer"
+   }
+  },
+  {
+   "type": "flow",
+   "emoji": "📱",
+   "say": "Emma automates ten dollars to savings every single morning.",
+   "headline": "Daily Micro-Transfer",
+   "tag": "EMMA'S RULE",
+   "params": {
+    "from": {
+     "label": "Checking",
+     "icon": "wallet"
+    },
+    "to": {
+     "label": "Savings",
+     "icon": "piggy"
+    },
+    "coins": 5,
+    "start_at": "@ten",
+    "end_at": "@morning",
+    "counter": {
+     "from": 0,
+     "to": 10,
+     "prefix": "$",
+     "label": "Daily transfer",
+     "tone": "good"
+    }
+   }
+  },
+  {
+   "type": "story_text",
+   "emoji": "📉",
+   "say": "Noah waits until day thirty to transfer three hundred leftover dollars.",
+   "headline": "Month-End Trap",
+   "tag": "NOAH'S PLAN",
+   "params": {
+    "lines": [
+     {
+      "text": "Noah waits 30 days...",
+      "size": 75
+     },
+     {
+      "text": "Leftover cash vanishes.",
+      "tone": "bad",
+      "size": 75,
+      "at": "@leftover"
+     }
+    ],
+    "y": 680
+   },
+   "overlays": [
+    {
+     "kind": "stamp",
+     "text": "ALMOST $0 LEFT",
+     "tone": "bad",
+     "at": "@leftover",
+     "x": 540,
+     "y": 1020
+    }
+   ]
+  },
+  {
+   "type": "versus",
+   "emoji": "🏆",
+   "say": "After twelve months, Emma banked thirty-six fifty. Noah saved nothing.",
+   "headline": "1 Year Results",
+   "tag": "THE SCORE",
+   "params": {
+    "left": {
+     "label": "Emma",
+     "value": "$3,650",
+     "sub": "$10/day auto",
+     "tone": "good"
+    },
+    "right": {
+     "label": "Noah",
+     "value": "$0",
+     "sub": "Spent leftovers",
+     "tone": "bad"
+    },
+    "left_at": "@Emma",
+    "right_at": "@Noah",
+    "highlight": "left",
+    "highlight_at": "@nothing",
+    "verdict": {
+     "text": "EMMA WINS",
+     "tone": "good",
+     "at": "@nothing"
+    }
+   }
+  },
+  {
+   "type": "checklist",
+   "emoji": "💡",
+   "say": "Daily transfers bypass your willpower because you never notice ten dollars leaving.",
+   "headline": "The Daily Hack",
+   "tag": "WHY IT WORKS",
+   "params": {
+    "style": "check",
+    "items": [
+     {
+      "text": "Automate $10 daily",
+      "at": "@transfers"
+     },
+     {
+      "text": "Zero willpower needed",
+      "at": "@willpower"
+     },
+     {
+      "text": "Pain-free savings",
+      "at": "@notice"
+     }
+    ]
+   }
+  },
+  {
+   "type": "cta",
+   "emoji": "💬",
+   "say": "Could you save ten dollars every morning? Comment below.",
+   "params": {
+    "line1": "Save $10 daily",
+    "line2": "or wait a month?",
+    "sub_at": "@below"
+   }
+  }
+ ]
+}

@@ -991,5 +991,30 @@
   "tt_publish_id": null,
   "playlist_id": "PLKD8Uw0lVp_0",
   "comment_id": "UgxXN63KJO-EJjbe2a54AaABAg"
+ },
+ {
+  "id": "auto_20261219_0530",
+  "date": "2026-12-19",
+  "slot": "05:30",
+  "title": "Emma and Noah Both Made $3,000: Who Got Richer? (Saving Money) #shorts",
+  "topic": "frequency of saving: daily micro-transfers vs monthly lump sums",
+  "theme": "navy_gold",
+  "category": "saving habits",
+  "trend": "",
+  "hook": "the same paycheck, two named people: who ends up richer?",
+  "scene_types": [
+   "versus",
+   "flow",
+   "story_text",
+   "versus",
+   "checklist",
+   "cta"
+  ],
+  "video_id": "41XMTy7HLL4",
+  "publish_at": "2026-12-19T00:00:00Z",
+  "fb_video_id": "1207718435532837",
+  "fb_state": "DRAFT",
+  "tt_publish_id": null,
+  "playlist_id": "PLKvJgcMyI2nU"
  }
 ]
