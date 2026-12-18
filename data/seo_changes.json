@@ -170,5 +170,37 @@
   "changes": [
    "tags: 'saving money' first"
   ]
+ },
+ {
+  "at": "2026-12-18T20:32+00:00",
+  "video_id": "41XMTy7HLL4",
+  "publish": "2026-12-19",
+  "area": "saving habits",
+  "phrase": "christmas shopping",
+  "events": [
+   "christmas"
+  ],
+  "old_title": "Emma and Noah Both Made $3,000: Who Got Richer? (Saving Money) #shorts",
+  "new_title": "Emma and Noah Both Made $3,000: Who Got Richer? (Christmas Shopping) #shorts",
+  "changes": [
+   "title: 'Emma and Noah Both Made $3,000: Who Got Richer? (Saving Money) #shorts' -> 'Emma and Noah Both Made $3,000: Who Got Richer? (Christmas Shopping) #shorts'",
+   "description: search line/hashtag",
+   "tags: 'christmas shopping' first"
+  ]
+ },
+ {
+  "at": "2026-12-18T20:32+00:00",
+  "video_id": "bhNV9GnENgQ",
+  "publish": "2026-12-19",
+  "area": "money history",
+  "phrase": "market crash",
+  "events": [],
+  "old_title": "The 1929 Crash That Took 25 Years to Recover #shorts",
+  "new_title": "The 1929 Crash That Took 25 Years to Recover (Market Crash) #shorts",
+  "changes": [
+   "title: 'The 1929 Crash That Took 25 Years to Recover #shorts' -> 'The 1929 Crash That Took 25 Years to Recover (Market Crash) #shorts'",
+   "description: search line/hashtag",
+   "tags: 'market crash' first"
+  ]
  }
 ]
