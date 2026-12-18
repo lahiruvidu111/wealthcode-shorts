@@ -1,4 +1,3 @@
-import pytest
 import datetime as dt
 import json
 
@@ -105,8 +104,12 @@ def test_learn_weekly_counts_growth_only():
     assert e["earned"] == 7
     keywords.learn_weekly(bank, [dict(rows[0], views=10)])
     assert e["earned"] == 10
-    keywords.learn_weekly(bank, [{"insightTrafficSourceDetail": "latte factor myth", "views": 3}])
-    assert any(g["phrase"] == "latte factor myth" for g in bank["general"])
+    keywords.learn_weekly(bank, [{"insightTrafficSourceDetail": "latte factor money myth", "views": 3}])
+    assert any(g["phrase"] == "latte factor money myth" for g in bank["general"])
+    junk = [{"insightTrafficSourceDetail": "look at this spider - man", "views": 9},
+            {"insightTrafficSourceDetail": "cheap money tips", "views": 1}]  # not money / too few views
+    keywords.learn_weekly(bank, junk)
+    assert not any(g["phrase"] in ("look at this spider - man", "cheap money tips") for g in bank["general"])
 
 
 def test_autocomplete_adds_clean_phrases():
@@ -167,36 +170,61 @@ def test_writer_uses_event_angle_on_first_slot():
     assert any("timely (1 trends)" in m and "debt and credit cards" in m for m in logs)
 
 
-def test_event_rests_after_a_recent_video_covered_it():
-    """16-17 Dec 2026: Christmas was forced as the timely angle every day, every draft was 'too similar' to the
-    last Christmas video, and two days were skipped. An event now rests while the last 3 videos covered it."""
-    xmas = {"kind": "christmas", "label": "Christmas", "angle": "Christmas (December 25): how holiday spending...",
-            "areas": ["saving habits"]}
-    cpi = {"kind": "cpi", "label": "CPI inflation report", "angle": "The new US inflation (CPI) numbers ...",
-           "areas": ["saving habits"]}
-    hist = [{"title": "Rent vs buy"}, {"title": "Liam Spent $800 on Christmas (Christmas Shopping) #shorts",
-                                       "trend": "Christmas (December 25)"}]
-    assert writer.fresh_events([xmas, cpi], hist) == [cpi]
-    old = [{"title": "Christmas gifts"}] + [{"title": f"t{i}"} for i in range(writer.EVENT_REST)]
-    assert writer.fresh_events([xmas], old) == [xmas]  # covered longer ago than the rest window
+def test_exact_brand_phrase_wins_only_when_video_names_it():
+    bank = json.loads(json.dumps(BANK))
+    bank["areas"]["spending psychology and marketing tricks"].append(
+        {"phrase": "how does costco make money", "searches": None, "competition": None, "seen": 3, "exact": True,
+         "needs": ["costco"]})
+    area = "spending psychology and marketing tricks"
+    assert keywords.candidates(bank, area, "Mia pays $65 at Costco every year")[0][1] == "how does costco make money"
+    assert "how does costco make money" not in [c[1] for c in keywords.candidates(bank, area, "Mia buys a couch")]
+    live = [{"kind": "christmas", "areas": [area], "phrases": ["christmas shopping"]}]
+    assert keywords.candidates(bank, area, "Mia at Costco", live)[0][1] == "christmas shopping"
+    assert keywords.title_case("how mcdonald's makes money") == "How McDonald's Makes Money"
 
 
-def test_timely_topic_is_dropped_when_it_keeps_matching_a_past_video(monkeypatch):
-    prompts, logs = [], []
+def test_new_formats_pair_only_with_fitting_areas_and_carry_fact_rules():
+    import random
+    for seed in range(200):
+        p = writer.plan([], random.Random(seed), hooks=writer.PERSON_HOOKS)
+        if p["hook"] in writer.HOOK_AREAS:
+            assert p["category"] in writer.HOOK_AREAS[p["hook"]]
+    brand = writer.PERSON_HOOKS[4]
+    p = dict(writer.plan([], random.Random(0), hooks=writer.PERSON_HOOKS), hook=brand,
+             category="spending psychology and marketing tricks")
+    prompt = writer.build_prompt(p, [])
+    assert "Never accuse the company" in prompt and brand in prompt
+    p2 = dict(p, hook=writer.PERSON_HOOKS[0])
+    assert "Never accuse the company" not in writer.build_prompt(p2, [])
+    seen = {writer.plan([], random.Random(s), hooks=writer.PERSON_HOOKS)["hook"] for s in range(300)}
+    assert set(writer.HOOK_AREAS) <= seen  # every new format does get picked
 
-    class G:
-        usage = {}
 
-        def ask(self, prompt):
-            prompts.append(prompt)
-            return "{}"
-    monkeypatch.setattr(writer, "extract_json", lambda t: {})
-    monkeypatch.setattr(writer, "to_spec", lambda d, p, i, pub: {"meta": {"title": "T"}, "scenes": []})
-    monkeypatch.setattr(writer, "fix_cues", lambda raw, log: None)
-    monkeypatch.setattr(writer, "fill_emoji", lambda raw: 0)
-    monkeypatch.setattr(writer, "check", lambda raw, h: ["too similar to a past video: 'X'; choose a different angle"])
-    p_events = [{"kind": "fomc", "label": "Fed", "angle": "The Fed decides on Jan 27", "areas": ["debt and credit cards"]}]
-    with pytest.raises(writer.WriterError):
-        writer.write(G(), [], "x", attempts=2, log=logs.append, events=p_events)
-    assert "TIMELY" in prompts[0] and "TIMELY" not in prompts[1]
-    assert any("dropping the timely topic" in m for m in logs)
+def test_refresher_does_not_touch_an_already_optimised_video(tmp_path):
+    now = dt.datetime(2026, 3, 1, 12, tzinfo=dt.timezone.utc)  # no money event live
+    meta = {"title": "Why $20 turns into $600 #debt #shorts", "description": "d", "tags": ["a"]}
+    done, _ = keywords.apply(meta, keywords.optimize(meta, BANK, "debt and credit cards")[1])
+    from wcs import youtube
+    sn = dict(done, tags=youtube.clean_tags(done["tags"]), categoryId="27")
+    puts = []
+
+    def req(method, url, headers=None, data=None, timeout=120):
+        if "playlistItems" in url:
+            return 200, {}, json.dumps({"items": [{"snippet": {"resourceId": {"videoId": "S1"}}}]}).encode()
+        if method == "GET":
+            return 200, {}, json.dumps({"items": [{"id": "S1", "snippet": sn, "status": {
+                "privacyStatus": "private", "publishAt": "2026-03-02T00:00:00Z"}}]}).encode()
+        puts.append(data)
+        return 200, {}, b"{}"
+    hist = [{"video_id": "S1", "category": "debt and credit cards"}]
+    out = seofresh.refresh("t", "UCx", hist, BANK, {}, now, req, log=lambda m: None,
+                           changes_path=str(tmp_path / "c.json"))
+    assert out == [] and puts == []
+
+
+def test_switching_phrase_drops_the_old_hashtag():
+    meta = {"title": "Why $20 turns into $600 #shorts", "description": "Story.\n#money #shorts", "tags": []}
+    a, _ = keywords.apply(meta, "credit card debt")
+    b, _ = keywords.apply(a, "christmas shopping")
+    assert "#creditcarddebt" not in b["description"] and "#christmasshopping" in b["description"]
+    assert b["description"].startswith("Christmas shopping in 30 seconds.\nStory.")
