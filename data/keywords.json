@@ -82,6 +82,29 @@
      "frugal",
      "living"
     ]
+   },
+   {
+    "phrase": "how does costco make money",
+    "searches": null,
+    "competition": null,
+    "seen": 3,
+    "exact": true,
+    "needs": [
+     "costco"
+    ],
+    "source": "YouTube US autocomplete via Apify, 2026-12-16 (formats from competitor Shorts research)"
+   },
+   {
+    "phrase": "how mcdonald's makes money",
+    "searches": null,
+    "competition": null,
+    "seen": 3,
+    "exact": true,
+    "needs": [
+     "mcdonald",
+     "mcdonalds"
+    ],
+    "source": "YouTube US autocomplete via Apify, 2026-12-16 (formats from competitor Shorts research)"
    }
   ],
   "debt and credit cards": [
@@ -162,29 +185,7 @@
     ]
    },
    {
-    "phrase": "credit cards explained with bananas",
-    "searches": null,
-    "competition": null,
-    "seen": 1,
-    "source": "autocomplete",
-    "needs": [
-     "credit",
-     "cards"
-    ]
-   },
-   {
     "phrase": "credit cards explained for students",
-    "searches": null,
-    "competition": null,
-    "seen": 1,
-    "source": "autocomplete",
-    "needs": [
-     "credit",
-     "cards"
-    ]
-   },
-   {
-    "phrase": "credit cards explained netflix",
     "searches": null,
     "competition": null,
     "seen": 1,
@@ -285,6 +286,17 @@
      "saving",
      "money"
     ]
+   },
+   {
+    "phrase": "net worth by age",
+    "searches": null,
+    "competition": null,
+    "seen": 3,
+    "exact": true,
+    "needs": [
+     "net worth"
+    ],
+    "source": "YouTube US autocomplete via Apify, 2026-12-16 (formats from competitor Shorts research)"
    }
   ],
   "compound interest and investing basics": [
@@ -378,6 +390,17 @@
      "wealth",
      "building"
     ]
+   },
+   {
+    "phrase": "net worth by age",
+    "searches": null,
+    "competition": null,
+    "seen": 3,
+    "exact": true,
+    "needs": [
+     "net worth"
+    ],
+    "source": "YouTube US autocomplete via Apify, 2026-12-16 (formats from competitor Shorts research)"
    }
   ],
   "bank fees and how banks make money": [
@@ -410,17 +433,6 @@
    },
    {
     "phrase": "money saving tips for teens",
-    "searches": null,
-    "competition": null,
-    "seen": 1,
-    "source": "autocomplete",
-    "needs": [
-     "money",
-     "saving"
-    ]
-   },
-   {
-    "phrase": "money saving tips telugu",
     "searches": null,
     "competition": null,
     "seen": 1,
@@ -511,26 +523,53 @@
     ]
    },
    {
-    "phrase": "cost of living in thailand",
+    "phrase": "prices then vs now",
     "searches": null,
     "competition": null,
-    "seen": 1,
-    "source": "autocomplete",
+    "seen": 3,
+    "exact": true,
     "needs": [
-     "cost",
-     "living"
-    ]
+     "then vs now",
+     "then and now",
+     "back then",
+     "years ago"
+    ],
+    "source": "YouTube US autocomplete via Apify, 2026-12-16 (formats from competitor Shorts research)"
    },
    {
-    "phrase": "cost of living ronnie dunn",
+    "phrase": "mcdonald's prices then vs now",
     "searches": null,
     "competition": null,
-    "seen": 1,
-    "source": "autocomplete",
+    "seen": 3,
+    "exact": true,
     "needs": [
-     "cost",
-     "living"
-    ]
+     "mcdonald",
+     "mcdonalds"
+    ],
+    "source": "YouTube US autocomplete via Apify, 2026-12-16 (formats from competitor Shorts research)"
+   },
+   {
+    "phrase": "grocery prices then vs now",
+    "searches": null,
+    "competition": null,
+    "seen": 3,
+    "exact": true,
+    "needs": [
+     "grocery",
+     "groceries"
+    ],
+    "source": "YouTube US autocomplete via Apify, 2026-12-16 (formats from competitor Shorts research)"
+   },
+   {
+    "phrase": "fast food prices then vs now",
+    "searches": null,
+    "competition": null,
+    "seen": 3,
+    "exact": true,
+    "needs": [
+     "fast food"
+    ],
+    "source": "YouTube US autocomplete via Apify, 2026-12-16 (formats from competitor Shorts research)"
    }
   ],
   "budgeting systems": [
@@ -572,40 +611,7 @@
     "competition": 35
    },
    {
-    "phrase": "financial planning and analysis",
-    "searches": null,
-    "competition": null,
-    "seen": 1,
-    "source": "autocomplete",
-    "needs": [
-     "financial",
-     "planning"
-    ]
-   },
-   {
-    "phrase": "financial planning career",
-    "searches": null,
-    "competition": null,
-    "seen": 1,
-    "source": "autocomplete",
-    "needs": [
-     "financial",
-     "planning"
-    ]
-   },
-   {
     "phrase": "financial planning for early retirement",
-    "searches": null,
-    "competition": null,
-    "seen": 1,
-    "source": "autocomplete",
-    "needs": [
-     "financial",
-     "planning"
-    ]
-   },
-   {
-    "phrase": "financial planning podcast",
     "searches": null,
     "competition": null,
     "seen": 1,
@@ -666,17 +672,6 @@
     ]
    },
    {
-    "phrase": "money saving tips telugu",
-    "searches": null,
-    "competition": null,
-    "seen": 1,
-    "source": "autocomplete",
-    "needs": [
-     "money",
-     "saving"
-    ]
-   },
-   {
     "phrase": "money saving tips dave ramsey",
     "searches": null,
     "competition": null,
@@ -697,6 +692,19 @@
      "money",
      "saving"
     ]
+   },
+   {
+    "phrase": "house prices then vs now",
+    "searches": null,
+    "competition": null,
+    "seen": 3,
+    "exact": true,
+    "needs": [
+     "house price",
+     "home price",
+     "house cost"
+    ],
+    "source": "YouTube US autocomplete via Apify, 2026-12-16 (formats from competitor Shorts research)"
    }
   ],
   "money myths": [
@@ -765,15 +773,15 @@
     ]
    },
    {
-    "phrase": "money tips subliminal",
+    "phrase": "net worth by age",
     "searches": null,
     "competition": null,
-    "seen": 1,
-    "source": "autocomplete",
+    "seen": 3,
+    "exact": true,
     "needs": [
-     "money",
-     "tips"
-    ]
+     "net worth"
+    ],
+    "source": "YouTube US autocomplete via Apify, 2026-12-16 (formats from competitor Shorts research)"
    }
   ],
   "subscriptions and hidden costs": [
@@ -981,40 +989,7 @@
     ]
    },
    {
-    "phrase": "financial planning and analysis",
-    "searches": null,
-    "competition": null,
-    "seen": 1,
-    "source": "autocomplete",
-    "needs": [
-     "financial",
-     "planning"
-    ]
-   },
-   {
-    "phrase": "financial planning career",
-    "searches": null,
-    "competition": null,
-    "seen": 1,
-    "source": "autocomplete",
-    "needs": [
-     "financial",
-     "planning"
-    ]
-   },
-   {
     "phrase": "financial planning for early retirement",
-    "searches": null,
-    "competition": null,
-    "seen": 1,
-    "source": "autocomplete",
-    "needs": [
-     "financial",
-     "planning"
-    ]
-   },
-   {
-    "phrase": "financial planning podcast",
     "searches": null,
     "competition": null,
     "seen": 1,
@@ -1078,17 +1053,6 @@
     "needs": [
      "scammers",
      "scammed"
-    ]
-   },
-   {
-    "phrase": "scammers in paris",
-    "searches": null,
-    "competition": null,
-    "seen": 1,
-    "source": "autocomplete",
-    "needs": [
-     "scammers",
-     "paris"
     ]
    },
    {
@@ -1264,28 +1228,6 @@
     "fake",
     "bank"
    ]
-  },
-  {
-   "phrase": "look at this spider - man",
-   "searches": null,
-   "competition": null,
-   "earned": 1,
-   "source": "our search traffic",
-   "needs": [
-    "look",
-    "this"
-   ]
-  },
-  {
-   "phrase": "what if you",
-   "searches": null,
-   "competition": null,
-   "earned": 1,
-   "source": "our search traffic",
-   "needs": [
-    "what",
-    "if"
-   ]
   }
  ],
  "autocomplete_checked": "2026-12-14",
@@ -1307,16 +1249,6 @@
   [
    "fake bank account",
    "fake bank account",
-   1
-  ],
-  [
-   "look at this spider - man",
-   "look at this spider - man",
-   1
-  ],
-  [
-   "what if you",
-   "what if you",
    1
   ]
  ]
