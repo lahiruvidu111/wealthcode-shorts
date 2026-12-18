@@ -44,7 +44,44 @@ PERSON_HOOKS = [
     "two named people, the same money, two different choices - and a big gap at the end",
     "the same paycheck, two named people: who ends up richer?",
     "one named person, one everyday decision, and exactly what it cost them",
+    # formats breaking out on big finance Shorts channels (Apify research, Dec 2026): a famous brand, then-vs-now
+    # prices, cost-vs-price and "where do you rank" benchmarks. Each still opens on a person and a number.
+    "BRAND STORY: one named person at a famous brand everyone knows (e.g. Costco, McDonald's, Starbucks, Netflix,"
+    " Amazon), their money number, then how that business really makes its money",
+    "THEN vs NOW: one named person and what an everyday item cost back then vs now (say the year), and what that"
+    " gap means for their money",
+    "COST vs PRICE: one named person pays $X for an everyday item, then roughly what it costs to make and where the"
+    " rest of their money goes",
+    "WHERE DO YOU RANK: one named person's net worth or income at their age, roughly where that ranks (top 50, 25 or"
+    " 10 percent), and the one habit that moves them up",
 ]
+_MONEY_AREAS = ["saving habits", "compound interest and investing basics", "income and side income basics",
+                "emergency funds and insurance basics", "debt and credit cards", "budgeting systems", "money myths"]
+# the formats above only make sense in some topic areas (plan() pairs them only there)
+HOOK_AREAS = {
+    PERSON_HOOKS[4]: ["spending psychology and marketing tricks", "subscriptions and hidden costs",
+                      "bank fees and how banks make money", "big purchases (cars, phones, houses)", "money myths",
+                      "inflation and prices"],
+    PERSON_HOOKS[5]: ["inflation and prices", "big purchases (cars, phones, houses)", "saving habits",
+                      "compound interest and investing basics", "money myths"],
+    PERSON_HOOKS[6]: ["spending psychology and marketing tricks", "inflation and prices",
+                      "subscriptions and hidden costs", "big purchases (cars, phones, houses)"],
+    PERSON_HOOKS[7]: _MONEY_AREAS,
+}
+# fact rules for those formats: real brands and real history need care
+HOOK_RULES = {
+    PERSON_HOOKS[4]: "Name ONE real, widely known brand in the hook and the title. Use only well-known, widely "
+                     "reported facts about how it makes money (e.g. membership fees, the drinks are the profitable "
+                     "item) and say 'roughly' for any number. Never accuse the company of wrongdoing and never state "
+                     "its current prices as fact.",
+    PERSON_HOOKS[5]: "Use well-known approximate past prices with the year and say 'about' (e.g. 'about $1 in "
+                     "1990'). Say 'back then' or 'years ago' once. If you are not sure of a real figure, pick a "
+                     "different everyday item.",
+    PERSON_HOOKS[6]: "Use rough, widely cited cost splits and say 'roughly' or 'about'. The item can be generic (a "
+                     "coffee, a bottle of water) or famous; never claim a company's exact margins.",
+    PERSON_HOOKS[7]: "Use rough, widely cited US benchmarks and say they are approximate ('about', 'roughly'). Say "
+                     "'net worth' or 'income' and the person's age in the first sentence.",
+}
 PERSON_RE = re.compile(r"\b(I|I'm|I've|my|me|you|your|you're|he|she|his|her|him|they|their)\b", re.I)
 NOT_NAMES = {"the", "a", "an", "this", "that", "these", "those", "what", "why", "how", "when", "if", "every", "most",
              "some", "most", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "it", "there",
@@ -174,6 +211,10 @@ class WriterError(RuntimeError):
 
 # ---------------------------------------------------------------- planning
 MIN_GAP = {"theme": 2, "category": 4, "hook": 2}  # don't reuse within this many of our recent videos
+# vidIQ, Dec 2026: "Wealth Psychology" Shorts average 223 views vs 133-143 for the rest, and the channel's two best
+# Shorts (decoy pricing 718, restaurant menu trick 84) are spending-psychology stories - so about half the main
+# channel's videos go there (never two in a row; the writer's repeat check keeps the angles fresh).
+FOCUS, FOCUS_SHARE = "spending psychology and marketing tricks", 0.5
 EXPLOIT = 0.6  # chance of picking the best-performing fresh option (else rotate: least recently used)
 
 
@@ -205,8 +246,12 @@ def plan(history, rng=None, slot_index=0, performance=None, categories=None, hoo
         best = max(age(o) for o in fresh)
         return rng.choice([o for o in fresh if age(o) == best])
 
-    return {"theme": pick(sorted(THEMES), "theme"), "category": pick(categories or CATEGORIES, "category"),
-            "hook": pick(hooks or HOOKS, "hook"), "slot_index": slot_index}
+    theme = pick(sorted(THEMES), "theme")
+    category = pick(categories or CATEGORIES, "category")
+    if not categories and FOCUS not in [h.get("category") for h in recent[-1:]] and rng.random() < FOCUS_SHARE:
+        category = FOCUS
+    hook_opts = [h for h in (hooks or HOOKS) if h not in HOOK_AREAS or category in HOOK_AREAS[h]]
+    return {"theme": theme, "category": category, "hook": pick(hook_opts, "hook"), "slot_index": slot_index}
 
 
 def _example():
@@ -291,7 +336,7 @@ def build_prompt(p, history, feedback=None):
 
 Write ONE new Short.
 {topic_block}- Opening style: {p['hook']}.
-- Must NOT repeat or closely resemble any past video:
+{("- " + HOOK_RULES[p['hook']] + chr(10)) if p['hook'] in HOOK_RULES else ""}- Must NOT repeat or closely resemble any past video:
 {past}
 
 SCRIPT RULES

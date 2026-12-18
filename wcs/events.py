@@ -71,7 +71,7 @@ KINDS = {
                      angle="New Year ({date}): one money habit to start in January, shown with a person and the "
                            "number it changes"),
 }
-FIXED_PHRASE_SCORE = 4.6  # an event's phrase beats an evergreen one while the event is live
+FIXED_PHRASE_SCORE = 6.0  # an event's phrase beats evergreen and exact-match ones while the event is live
 
 
 def _nth_weekday(year, month, weekday, n):

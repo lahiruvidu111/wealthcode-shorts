@@ -28,10 +28,19 @@ SMALL = {"a", "an", "the", "to", "of", "for", "in", "on", "and", "or", "vs", "wi
 UPPER = {"cpi", "apr", "us", "usa", "ira", "401k", "etf"}
 NOISE = re.compile(r"\b(singapore|india|hindi|urdu|kaise|song|songs|family guy|wand|meme|minecraft|roblox|gta|"
                    r"fortnite|lyrics|tier list|prank|asmr|sbi|hdfc|icici|axis|phonepe|paytm|nigeria|pakistan|"
-                   r"philippines|uk|canada|australia|20\d\d)\b", re.I)
+                   r"philippines|uk|canada|australia|20\d\d|subliminal|telugu|tamil|ronnie dunn|paris|thailand|"
+                   r"career|podcast|bananas|analysis)\b", re.I)
+# a search term we did not know is only added when it is clearly about money (Analytics also reports stray searches)
+MONEY = re.compile(r"\b(money|cash|pay|paid|price|prices|cost|costs|save|saving|savings|budget|debt|credit|loan|"
+                   r"bank|banks|interest|invest|investing|stock|stocks|tax|taxes|income|salary|rich|wealth|"
+                   r"millionaire|insurance|inflation|scam|scams|fee|fees|rent|mortgage|retire|retirement|"
+                   r"net worth|spend|spending|bubble|crash)\b", re.I)
+NEW_MIN_VIEWS = 3
 OUR_LINE = re.compile(r"^.{3,60} in 30 seconds\.\s*$")
 MAX_TITLE = 100  # YouTube's limit; the phrase sits at the end so the story still shows first
 SHORT_TITLE = 75
+EXACT_SCORE = 5.0  # an exact-match phrase beats every evergreen one (those top out near 4.8), but not a live event (6)
+CASE = {"mcdonald's": "McDonald's", "mcdonalds": "McDonald's", "costco": "Costco", "starbucks": "Starbucks"}
 
 
 # ------------------------------------------------------------------ bank
@@ -94,7 +103,10 @@ def candidates(bank, area, text, live_events=()):
     for e in (bank.get("areas") or {}).get(area, []):
         fits, specific = relevant(e, tw, text)
         if fits:
-            add(score(e) * (1.15 if specific else 1.0), e["phrase"], area)
+            v = score(e) * (1.15 if specific else 1.0)
+            if specific and e.get("exact"):  # names exactly what the video is about (a brand, "then vs now")
+                v = max(v, EXACT_SCORE + 0.01 * len(e["phrase"].split()))  # more specific wins
+            add(v, e["phrase"], area)
     for e in bank.get("general") or []:
         fits, _ = relevant(e, tw, text)
         if fits:
@@ -134,7 +146,9 @@ def title_case(phrase):
     out = []
     for i, w in enumerate(phrase.split()):
         lw = w.lower()
-        if lw in UPPER:
+        if lw in CASE:
+            out.append(CASE[lw])
+        elif lw in UPPER:
             out.append(lw.upper())
         elif i and lw in SMALL:
             out.append(lw)
@@ -189,7 +203,10 @@ def apply(meta, phrase):
     line = f"{phrase[:1].upper()}{phrase[1:]} in 30 seconds."
     if lines and OUR_LINE.match(lines[0]):
         if lines[0] != line:
+            old_h = hashtag(lines[0][: -len(" in 30 seconds.")].strip())
             lines[0] = line
+            if old_h and old_h != hashtag(phrase):  # the old phrase's hashtag goes with it
+                lines = [re.sub(r"(?i)\s*" + re.escape(old_h) + r"\b", "", ln) for ln in lines]
     elif phrase.lower() not in desc[:200].lower():
         lines = [line] + lines
     h = hashtag(phrase)
@@ -292,7 +309,8 @@ def learn_search_terms(bank, rows, min_views=2):
         if hit:
             hit[1]["earned"] = int(hit[1].get("earned") or 0) + views
             credited.append((term, hit[1]["phrase"], views))
-        elif 2 <= len(term.split()) <= 6 and not NOISE.search(term):
+        elif (2 <= len(term.split()) <= 6 and views >= NEW_MIN_VIEWS and term.isascii() and MONEY.search(term)
+              and not NOISE.search(term)):
             bank.setdefault("general", []).append({"phrase": term, "searches": None, "competition": None,
                                                    "earned": views, "source": "our search traffic",
                                                    "needs": [w for w in term.split() if w not in SMALL][:2]})

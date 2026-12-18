@@ -67,7 +67,11 @@ def refresh(token, channel_id, history, bank, ev_data, now, _req=youtube._reques
         day = v["when"].astimezone(ZoneInfo(tz)).date()
         live = evmod.active(day, ev_data)
         new, phrase, changes = keywords.optimize(meta, bank, area, live)
-        if not changes:
+        new["tags"] = youtube.clean_tags(new["tags"])  # compare what YouTube would really store
+        if new["tags"] == list(meta["tags"]):
+            changes = [c for c in changes if not c.startswith("tags:")]
+        if not changes or (new["title"], new["description"], new["tags"]) == (
+                meta["title"], meta["description"], list(meta["tags"])):
             continue
         rec = {"at": now.isoformat(timespec="minutes"), "video_id": vid, "publish": day.isoformat(), "area": area,
                "phrase": phrase, "events": [e["kind"] for e in live if area in e["areas"]],
