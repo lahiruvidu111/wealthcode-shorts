@@ -64,7 +64,7 @@ def test_tracker_survives_missing_analytics():
 
 
 def test_facebook_stats_followers_and_minutes():
-    env = {"FB_PAGE_ID": "123", "FB_PAGE_TOKEN": "SYS"}
+    env = {"FB_ENABLED": "1", "FB_PAGE_ID": "123", "FB_PAGE_TOKEN": "SYS"}
 
     def req(method, url, headers=None, data=None, timeout=120):
         if "fields=access_token" in url:

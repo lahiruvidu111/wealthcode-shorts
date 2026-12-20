@@ -82,7 +82,7 @@ def test_daily_posts_to_facebook_and_failure_does_not_undo_youtube(tmp_path, mon
             raise facebook.FacebookError("boom")
         return {"video_id": "FBV", "state": "SCHEDULED"}
 
-    env = dict(ENV, FB_PAGE_ID=" 123 ", FB_PAGE_TOKEN="TOK\n")
+    env = dict(ENV, FB_ENABLED="1", FB_PAGE_ID=" 123 ", FB_PAGE_TOKEN="TOK\n")
     second = good_draft("Another Title", "rent vs buy")
     second["scenes"][1], second["scenes"][2] = second["scenes"][2], second["scenes"][1]  # new scene order
     gem = FakeGem([good_draft(), APPROVE, second, APPROVE])

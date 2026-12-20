@@ -173,8 +173,13 @@ def page_token(page_id, token, _req=None):
     raise FacebookError(f"FB_PAGE_TOKEN can't access page {page_id}: {_err(data)}")
 
 
+def switched_on(env):
+    """Master switch: Facebook is OFF unless FB_ENABLED=1 (paused 20 Dec 2026)."""
+    return str(env.get("FB_ENABLED", "")).strip() == "1"
+
+
 def enabled(env):
-    return bool(env.get("FB_PAGE_ID") and env.get("FB_PAGE_TOKEN"))
+    return switched_on(env) and bool(env.get("FB_PAGE_ID") and env.get("FB_PAGE_TOKEN"))
 
 
 def env_creds(env):

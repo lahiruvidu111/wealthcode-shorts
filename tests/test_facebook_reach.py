@@ -78,7 +78,7 @@ def test_fb_draft_env_saves_reels_as_drafts(tmp_path, monkeypatch):
             return 200, {}, b'{"access_token": "PAGETOK", "id": "123"}'
         return yt(method, url, headers, data, timeout)
 
-    env = dict(ENV, FB_PAGE_ID="123", FB_PAGE_TOKEN="TOK", FB_DRAFT="1")
+    env = dict(ENV, FB_ENABLED="1", FB_PAGE_ID="123", FB_PAGE_TOKEN="TOK", FB_DRAFT="1")
     gem = FakeGem([good_draft(), APPROVE])
     daily.run(fetch_trends=False, gem=gem, env=env, now=NOW, _req=req, render=render, slots=("05:30",),
               upload=lambda outdir, env, unscheduled: {"video_id": "Y", "url": "u",

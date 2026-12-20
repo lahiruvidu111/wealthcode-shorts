@@ -87,7 +87,7 @@ run at 16:17 UTC (21:47 Sri Lanka) fills any slot the first run couldn't:
    (GitHub emails you).
 5. **Voice, render, upload**: Google TTS → video → scheduled upload (channel
    safety check + duplicate-title guard).
-6. **Facebook**: if `FB_PAGE_ID` + `FB_PAGE_TOKEN` are set, the same video is uploaded as a
+6. **Facebook** (PAUSED 20 Dec 2026 - off unless `FB_ENABLED=1`): if `FB_ENABLED=1` and `FB_PAGE_ID` + `FB_PAGE_TOKEN` are set, the same video is uploaded as a
    Facebook Page Reel scheduled for the same minute (test mode: saved as a draft). A Facebook
    failure never undoes the YouTube upload; it marks the run failed so you get an email.
 7. **Remember**: the script goes to `specs/auto/`, the topic to `data/history.json`.

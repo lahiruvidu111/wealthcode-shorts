@@ -41,6 +41,10 @@ def run(gem, pages=None, mode="scheduled", tz="Asia/Colombo", days_ahead=1, only
     day = now.astimezone(ZoneInfo(tz)).date() + dt.timedelta(days=days_ahead)
     ptok_root = "".join((env.get("FB_PAGE_TOKEN") or "").split())
     results = []
+    if not facebook.switched_on(env):
+        log("Facebook is switched off (set FB_ENABLED=1 to turn it back on) - no Reels made")
+        return [{"page": pg.get("name") or pg.get("key") or f"page{k}", "key": pg.get("key") or f"page{k}",
+                 "status": "skipped", "reason": "Facebook switched off (FB_ENABLED)"} for k, pg in enumerate(pages)]
     for k, pg in enumerate(pages):
         key = pg.get("key") or f"page{k}"
         if only and key != only:

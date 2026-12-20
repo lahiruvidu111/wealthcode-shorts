@@ -8,7 +8,7 @@ PAGES = [
     {"key": "what-if", "name": "What If Facts", "niche": "what_if", "page_id": "", "time": "20:00"},
     {"key": "bad", "name": "Bad", "niche": "nope", "page_id": "9"},
 ]
-ENV = {"FB_PAGE_TOKEN": "SYS"}
+ENV = {"FB_ENABLED": "1", "FB_PAGE_TOKEN": "SYS"}
 
 
 def fb_req(method, url, headers=None, data=None, timeout=120):
@@ -78,7 +78,7 @@ def test_facebook_caption_disclaimer_per_page():
 
 def test_missing_token_is_reported(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
-    res = pages.run(FakeGem([]), PAGES[:1], env={}, now=NOW, _req=fb_req, render=render, log=lambda m: None)
+    res = pages.run(FakeGem([]), PAGES[:1], env={"FB_ENABLED": "1"}, now=NOW, _req=fb_req, render=render, log=lambda m: None)
     assert res[0]["status"] == "failed" and "FB_PAGE_TOKEN" in res[0]["reason"]
 
 
@@ -97,3 +97,10 @@ def test_what_if_titles_may_start_with_what_if():
     p2 = dict(p, niche=None)
     raw2 = writer.to_spec(d2, p2, "t2")
     assert any("lead with" in i for i in writer.check(raw2, [], layout=False))
+
+
+def test_switched_off_by_default_makes_nothing():
+    from wcs import facebook
+    assert not facebook.enabled({"FB_PAGE_ID": "1", "FB_PAGE_TOKEN": "T"})
+    res = pages.run(FakeGem([]), PAGES, env={"FB_PAGE_TOKEN": "SYS"}, now=NOW, log=lambda m: None)
+    assert res and all(r["status"] == "skipped" for r in res)
