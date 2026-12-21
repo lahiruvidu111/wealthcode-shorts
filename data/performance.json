@@ -1,44 +1,68 @@
 {
- "updated": "2026-12-14T21:18:32.500728+00:00",
+ "updated": "2026-12-21T12:05:22.500632+00:00",
  "groups": {
   "theme": {
-   "alert": {
-    "n": 7,
-    "avg_views": 17.4,
-    "avg_pct": 58.0,
-    "score": 58.04
-   },
-   "mint": {
-    "n": 6,
-    "avg_views": 32.0,
-    "avg_pct": 43.2,
-    "score": 43.22
+   "navy_gold": {
+    "n": 10,
+    "avg_views": 13.1,
+    "avg_pct": 57.7,
+    "score": 57.71
    },
    "dusk": {
-    "n": 5,
-    "avg_views": 14.4,
-    "avg_pct": 104.6,
-    "score": 104.56
+    "n": 7,
+    "avg_views": 11.6,
+    "avg_pct": 221.1,
+    "score": 221.12
    },
-   "navy_gold": {
-    "n": 8,
-    "avg_views": 15.5,
-    "avg_pct": 59.7,
-    "score": 59.69
+   "mint": {
+    "n": 7,
+    "avg_views": 28.0,
+    "avg_pct": 44.8,
+    "score": 44.81
    },
    "paper": {
-    "n": 6,
-    "avg_views": 16.2,
-    "avg_pct": 51.5,
-    "score": 51.48
+    "n": 7,
+    "avg_views": 116.6,
+    "avg_pct": 50.8,
+    "score": 50.78
+   },
+   "alert": {
+    "n": 7,
+    "avg_views": 18.3,
+    "avg_pct": 57.0,
+    "score": 56.97
    }
   },
   "category": {
+   "saving habits": {
+    "n": 3,
+    "avg_views": 10.3,
+    "avg_pct": 154.4,
+    "score": 154.37
+   },
    "debt and credit cards": {
-    "n": 4,
-    "avg_views": 18.8,
-    "avg_pct": 41.5,
-    "score": 41.46
+    "n": 6,
+    "avg_views": 14.2,
+    "avg_pct": 46.0,
+    "score": 45.96
+   },
+   "emergency funds and insurance basics": {
+    "n": 2,
+    "avg_views": 11.0,
+    "avg_pct": 26.4,
+    "score": 26.41
+   },
+   "bank fees and how banks make money": {
+    "n": 5,
+    "avg_views": 20.2,
+    "avg_pct": 191.4,
+    "score": 191.36
+   },
+   "spending psychology and marketing tricks": {
+    "n": 6,
+    "avg_views": 129.7,
+    "avg_pct": 45.5,
+    "score": 45.46
    },
    "inflation and prices": {
     "n": 7,
@@ -49,26 +73,8 @@
    "budgeting systems": {
     "n": 2,
     "avg_views": 26.5,
-    "avg_pct": 64.0,
-    "score": 63.99
-   },
-   "bank fees and how banks make money": {
-    "n": 4,
-    "avg_views": 23.2,
-    "avg_pct": 66.4,
-    "score": 66.4
-   },
-   "saving habits": {
-    "n": 2,
-    "avg_views": 15.5,
-    "avg_pct": 139.3,
-    "score": 139.27
-   },
-   "spending psychology and marketing tricks": {
-    "n": 5,
-    "avg_views": 11.8,
-    "avg_pct": 45.1,
-    "score": 45.09
+    "avg_pct": 59.1,
+    "score": 59.09
    },
    "big purchases (cars, phones, houses)": {
     "n": 2,
@@ -96,29 +102,59 @@
    },
    "subscriptions and hidden costs": {
     "n": 1,
-    "avg_views": 3.0,
+    "avg_views": 4.0,
     "avg_pct": null,
-    "score": 3.0
+    "score": 4.0
    },
    "scams and money safety": {
     "n": 1,
     "avg_views": 49.0,
     "avg_pct": 64.6,
     "score": 64.64
-   },
-   "emergency funds and insurance basics": {
-    "n": 1,
-    "avg_views": 15.0,
-    "avg_pct": 33.2,
-    "score": 33.24
    }
   },
   "hook": {
+   "the same paycheck, two named people: who ends up richer?": {
+    "n": 1,
+    "avg_views": 0.0,
+    "avg_pct": null,
+    "score": 0.0
+   },
+   "one named person, one everyday decision, and exactly what it cost them": {
+    "n": 1,
+    "avg_views": 4.0,
+    "avg_pct": null,
+    "score": 4.0
+   },
+   "two named people, the same money, two different choices - and a big gap at the end": {
+    "n": 1,
+    "avg_views": 4.0,
+    "avg_pct": 54.3,
+    "score": 54.33
+   },
+   "one named person and their money number in the first sentence, then the twist (e.g. 'Sam got a $5,000 raise and lost money.')": {
+    "n": 1,
+    "avg_views": 7.0,
+    "avg_pct": 19.6,
+    "score": 19.58
+   },
+   "a shocking number on screen in the first second": {
+    "n": 4,
+    "avg_views": 7.5,
+    "avg_pct": 370.6,
+    "score": 370.6
+   },
+   "a myth stated, then busted": {
+    "n": 7,
+    "avg_views": 114.6,
+    "avg_pct": 59.5,
+    "score": 59.48
+   },
    "a side-by-side comparison (choice A vs choice B)": {
     "n": 5,
-    "avg_views": 14.4,
-    "avg_pct": 92.0,
-    "score": 92.04
+    "avg_views": 14.8,
+    "avg_pct": 99.7,
+    "score": 99.75
    },
    "a 'what happens if...' scenario with a big number": {
     "n": 1,
@@ -129,14 +165,8 @@
    "two people, the same money, two different choices - and a big gap at the end": {
     "n": 1,
     "avg_views": 44.0,
-    "avg_pct": 95.8,
-    "score": 95.85
-   },
-   "a myth stated, then busted": {
-    "n": 6,
-    "avg_views": 13.5,
-    "avg_pct": 63.3,
-    "score": 63.26
+    "avg_pct": 86.0,
+    "score": 86.05
    },
    "a hidden cost revealed": {
     "n": 5,
@@ -158,38 +188,63 @@
    },
    "a quick story about one person and one decision": {
     "n": 3,
-    "avg_views": 10.3,
+    "avg_views": 10.7,
     "avg_pct": 46.1,
     "score": 46.05
-   },
-   "a shocking number on screen in the first second": {
-    "n": 3,
-    "avg_views": 8.0,
-    "avg_pct": 44.0,
-    "score": 44.03
    }
   }
  },
  "monetization": {
   "youtube": {
    "subs": 56,
-   "total_views": 9495,
-   "videos": 78,
-   "shorts_90d": 770,
+   "total_views": 9607,
+   "videos": 88,
+   "shorts_90d": 1497,
    "hours_365d": 0.7,
-   "shorts_per_day": 25.6,
+   "shorts_per_day": 51.6,
    "hours_per_day": 0.01,
    "subs_per_day": 0.07
   },
-  "facebook": {
-   "followers": 15
-  }
+  "facebook": {}
  },
  "videos": [
   {
-   "id": "oMDbbbqzyyA",
-   "title": "8 Money Mistakes You Can Fix This Week",
-   "published": "2026-12-14T13:00:39Z",
+   "id": "UI25Yj8cAlo",
+   "title": "The Fake Price That Made Everyone Pay More #shorts",
+   "published": "2026-12-20T14:30:30Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 2,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "Bnv0-Wbjocw",
+   "title": "Why a $39 Dress Outsold a $34 Dress #shorts",
+   "published": "2026-12-20T09:47:17Z",
+   "privacy": "private",
+   "publish_at": "2026-12-21T14:30:00Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "bhNV9GnENgQ",
+   "title": "The 1929 Crash That Took 25 Years to Recover (Market Crash) #shorts",
+   "published": "2026-12-19T14:30:35Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 7,
+   "likes": 0,
+   "comments": 0,
+   "avg_pct": 22.92,
+   "avg_sec": 11.0,
+   "subs": 0
+  },
+  {
+   "id": "41XMTy7HLL4",
+   "title": "Emma and Noah Both Made $3,000: Who Got Richer? (Christmas Shopping) #shorts",
+   "published": "2026-12-19T00:00:16Z",
    "privacy": "public",
    "publish_at": null,
    "views": 0,
@@ -197,21 +252,102 @@
    "comments": 0
   },
   {
-   "id": "zuCypRbekzk",
-   "title": "The Bubble That Broke Isaac Newton #shorts",
-   "published": "2026-12-14T08:42:22Z",
-   "privacy": "private",
-   "publish_at": "2026-12-15T14:30:00Z",
-   "views": 0,
+   "id": "n0S2rK3-Omw",
+   "title": "How Charles Ponzi Conned Millions in 1920 (Money Tips) #shorts",
+   "published": "2026-12-18T14:30:25Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 2,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "avg_pct": 22.33,
+   "avg_sec": 10.0,
+   "subs": 0
+  },
+  {
+   "id": "QVfl0DhuaLQ",
+   "title": "When A Loaf Of Bread Cost 200 Billion Marks (Cost of Living) #shorts",
+   "published": "2026-12-17T14:30:07Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 16,
+   "likes": 0,
+   "comments": 0,
+   "avg_pct": 65.37,
+   "avg_sec": 26.0,
+   "subs": 0
+  },
+  {
+   "id": "g4A7n8ntlg0",
+   "title": "Liam Spent $800 on Christmas and Paid $1,030 (Christmas Shopping) #shorts",
+   "published": "2026-12-17T00:00:18Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 4,
+   "likes": 0,
+   "comments": 1,
+   "avg_pct": 0.0,
+   "avg_sec": 0.0,
+   "subs": 0
+  },
+  {
+   "id": "AMclUbHqHUQ",
+   "title": "When a Gambler Controlled France's Money (Market Crash) #shorts",
+   "published": "2026-12-16T14:30:24Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 22,
+   "likes": 0,
+   "comments": 0,
+   "avg_pct": 70.85,
+   "avg_sec": 33.0,
+   "subs": 0
+  },
+  {
+   "id": "QKHV5eyurEw",
+   "title": "Maya Spent $500 on Christmas, Alex Paid $900 (Christmas Shopping) #shorts",
+   "published": "2026-12-16T00:00:24Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 4,
+   "likes": 0,
+   "comments": 1,
+   "avg_pct": 54.33,
+   "avg_sec": 24.0,
+   "subs": 0
+  },
+  {
+   "id": "zuCypRbekzk",
+   "title": "The Bubble That Broke Isaac Newton (Market Crash) #shorts",
+   "published": "2026-12-15T14:30:33Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 11,
+   "likes": 1,
+   "comments": 0,
+   "avg_pct": 62.36000000000001,
+   "avg_sec": 31.0,
+   "subs": 0
   },
   {
    "id": "eiuPu8-JHEo",
    "title": "Maya Saved $500 and Still Went into Debt (Emergency Fund) #shorts",
-   "published": "2026-12-14T00:00:42Z",
-   "privacy": "private",
-   "publish_at": "2026-12-15T00:00:00Z",
+   "published": "2026-12-15T00:00:09Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 7,
+   "likes": 0,
+   "comments": 1,
+   "avg_pct": 19.58,
+   "avg_sec": 8.0,
+   "subs": 0
+  },
+  {
+   "id": "oMDbbbqzyyA",
+   "title": "8 Money Mistakes You Can Fix This Week",
+   "published": "2026-12-14T13:00:39Z",
+   "privacy": "public",
+   "publish_at": null,
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -224,7 +360,10 @@
    "publish_at": null,
    "views": 5,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "avg_pct": 697.17,
+   "avg_sec": 181.0,
+   "subs": 0
   },
   {
    "id": "FMIotg1ts2I",
@@ -232,9 +371,12 @@
    "published": "2026-12-14T00:00:06Z",
    "privacy": "public",
    "publish_at": null,
-   "views": 19,
+   "views": 21,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "avg_pct": 78.66,
+   "avg_sec": 40.0,
+   "subs": 0
   },
   {
    "id": "4jGZor-D934",
@@ -242,12 +384,12 @@
    "published": "2026-12-13T00:00:26Z",
    "privacy": "public",
    "publish_at": null,
-   "views": 711,
+   "views": 719,
    "likes": 3,
    "comments": 1,
-   "avg_pct": 44.62,
+   "avg_pct": 46.57,
    "avg_sec": 12.0,
-   "subs": 1
+   "subs": 2
   },
   {
    "id": "KgM3z2v2SCA",
@@ -255,11 +397,11 @@
    "published": "2026-12-12T00:00:39Z",
    "privacy": "public",
    "publish_at": null,
-   "views": 29,
+   "views": 31,
    "likes": 0,
    "comments": 1,
-   "avg_pct": 21.38,
-   "avg_sec": 5.0,
+   "avg_pct": 22.0,
+   "avg_sec": 6.0,
    "subs": 0
   },
   {
@@ -284,8 +426,8 @@
    "views": 44,
    "likes": 1,
    "comments": 1,
-   "avg_pct": 95.85,
-   "avg_sec": 26.0,
+   "avg_pct": 86.05,
+   "avg_sec": 24.0,
    "subs": 1
   },
   {
@@ -294,11 +436,11 @@
    "published": "2026-12-09T00:00:06Z",
    "privacy": "public",
    "publish_at": null,
-   "views": 29,
+   "views": 31,
    "likes": 0,
    "comments": 1,
-   "avg_pct": 69.83,
-   "avg_sec": 18.0,
+   "avg_pct": 63.85999999999999,
+   "avg_sec": 17.0,
    "subs": 0
   },
   {
@@ -310,8 +452,8 @@
    "views": 26,
    "likes": 0,
    "comments": 1,
-   "avg_pct": 41.82,
-   "avg_sec": 18.0,
+   "avg_pct": 72.02,
+   "avg_sec": 32.0,
    "subs": 0
   },
   {
@@ -385,7 +527,7 @@
    "published": "2026-12-05T17:00:12Z",
    "privacy": "public",
    "publish_at": null,
-   "views": 14,
+   "views": 15,
    "likes": 1,
    "comments": 1,
    "avg_pct": 55.39000000000001,
@@ -511,11 +653,11 @@
   },
   {
    "id": "P2HdPzk4odI",
-   "title": "Forgotten Subscriptions: How Free Trials Steal $384 💸",
+   "title": "How to stop auto-pay subscription theft 💸 #money #hacks",
    "published": "2026-11-30T00:00:15Z",
    "privacy": "public",
    "publish_at": null,
-   "views": 3,
+   "views": 4,
    "likes": 0,
    "comments": 1,
    "avg_pct": 0.0,
@@ -703,114 +845,6 @@
    "avg_pct": 0.0,
    "avg_sec": 0.0,
    "subs": 0
-  },
-  {
-   "id": "RMNId9Jq--I",
-   "title": "Social Media Is Why You're Broke 📱",
-   "published": "2026-11-16T00:00:01Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 19,
-   "likes": 0,
-   "comments": 0,
-   "avg_pct": 93.43,
-   "avg_sec": 44.0,
-   "subs": 0
-  },
-  {
-   "id": "8U_7oh2X_Wo",
-   "title": "What If Everyone Paid Off Their Credit Cards? 💳",
-   "published": "2026-11-15T00:00:27Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "l7lxxBliNSA",
-   "title": "The \"Free Shipping Over $50\" Trick 📦",
-   "published": "2026-11-14T00:00:00Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 7,
-   "likes": 0,
-   "comments": 0,
-   "avg_pct": 0.0,
-   "avg_sec": 0.0,
-   "subs": 0
-  },
-  {
-   "id": "lXHueofV_Vk",
-   "title": "Your Bank Earns More When You're Broke 🏦",
-   "published": "2026-11-13T00:00:35Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 1,
-   "likes": 0,
-   "comments": 0,
-   "avg_pct": 0.0,
-   "avg_sec": 0.0,
-   "subs": 0
-  },
-  {
-   "id": "9hReqeHBCy8",
-   "title": "The Supermarket Is Designed To Drain You 🛒",
-   "published": "2026-11-12T00:00:23Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 10,
-   "likes": 0,
-   "comments": 0,
-   "avg_pct": 15.53,
-   "avg_sec": 7.0,
-   "subs": 0
-  },
-  {
-   "id": "TcivNGgbyhA",
-   "title": "Why Your Savings Account Is Losing You Money 😳 #shorts",
-   "published": "2026-11-04T13:02:44Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "yJT-as-q-p4",
-   "title": "This $5 Coffee Costs You $220,000 ☕💰 #shorts #usa #money",
-   "published": "2026-11-03T16:29:28Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 1,
-   "likes": 0,
-   "comments": 0,
-   "avg_pct": 0.0,
-   "avg_sec": 0.0,
-   "subs": 0
-  },
-  {
-   "id": "7T5InGItap8",
-   "title": "What If Nobody Could Die? 💀 #shorts #usa #death",
-   "published": "2026-06-03T12:41:38Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 44,
-   "likes": 1,
-   "comments": 0,
-   "avg_pct": 69.36,
-   "avg_sec": 63.0,
-   "subs": 0
-  },
-  {
-   "id": "uCs1jjhsdvQ",
-   "title": "What If Humans Never Needed Sleep? 😴 #shorts #usa #sleep",
-   "published": "2026-06-02T15:08:32Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 22,
-   "likes": 0,
-   "comments": 0
   }
  ]
 }

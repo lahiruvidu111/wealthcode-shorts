@@ -20,7 +20,7 @@
  },
  "fomc": {
   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-  "fetched": "2026-12-14",
+  "fetched": "2026-12-21",
   "dates": [
    "2021-01-27",
    "2021-03-17",
