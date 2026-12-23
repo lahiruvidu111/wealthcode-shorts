@@ -303,7 +303,7 @@ def test_run_writes_with_facts_uploads_with_channel_login_and_records_pair(tmp_p
     assert "FACT SHEET" in gem.prompts[0]
     h = json.loads(hist.read_text())
     assert h[0]["pair"] == "CAN-USA" and h[0]["category"] == "health and lifespan"
-    assert h[0]["video_id"] == "vid1" and h[0]["playlist_id"] == "PL1" and h[0]["slot"] == "19:00"
+    assert h[0]["video_id"] == "vid1" and h[0]["playlist_id"] == "PL1" and h[0]["slot"] == "05:30"
     # a second run for the same day does nothing
     res2 = channels.run(FakeGem([]), "clash", env=ENV, now=now, _req=req, render=render, upload=upload,
                         log=lambda m: None, hist_path=str(hist))

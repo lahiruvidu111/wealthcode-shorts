@@ -276,4 +276,4 @@ checked against it; flags are drawn crisp from `fonts/flags` (flag-icons, MIT).
 Setup, once: run the **Country Clash** workflow with task `signin` (paste the address from the Google consent
 page after choosing the Country Clash channel). It saves `CLASH_YT_REFRESH_TOKEN` and `CLASH_YT_CHANNEL_ID`
 and sets the channel description. Then run task `shorts`, mode `test` for one private test upload. After that
-it schedules one Short a day at 19:00 Sri Lanka time.
+it schedules one Short a day at 05:30 Sri Lanka time (7:00 PM US Eastern the evening before).
