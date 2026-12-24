@@ -454,13 +454,14 @@ def render_video(spec, timeline, out_mp4, audio=None, workers=2, loudness=-14, b
     comp = Composer(spec, timeline)
     work = tempfile.mkdtemp(prefix="wcs_")
     jobs = [(i, f0, f1, os.path.join(work, f"s{i:02d}.mp4")) for i, f0, f1 in comp.frame_ranges() if f1 > f0]
-    ctx = mp.get_context("fork")
+    # Linux: fork (fast start); Windows has no fork -> spawn (each worker rebuilds the Composer from spec + timeline)
+    ctx = mp.get_context("fork" if "fork" in mp.get_all_start_methods() else "spawn")
     with ctx.Pool(workers, initializer=_init_worker, initargs=(spec, timeline)) as pool:
         parts = pool.map(_render_range, jobs)
     lst = os.path.join(work, "list.txt")
-    with open(lst, "w") as f:
+    with open(lst, "w", encoding="utf-8") as f:
         for pth in parts:
-            f.write(f"file '{pth}'\n")
+            f.write(f"file '{pth.replace(os.sep, '/')}'\n")
     joined = os.path.join(work, "joined.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy",
                     joined], check=True)

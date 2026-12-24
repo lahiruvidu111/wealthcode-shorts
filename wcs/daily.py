@@ -81,6 +81,28 @@ def save_history(history, path=HISTORY):
         json.dump(history, f, indent=1, ensure_ascii=False)
 
 
+def local_voice(speed=1.0):
+    """say(text) -> WAV bytes from an offline voice program, or None. WCS_SAY_CMD is a JSON list (program + arguments);
+    the text comes on stdin, the last two arguments added here are the speed and the .wav file to write."""
+    cmd = os.environ.get("WCS_SAY_CMD")
+    if not cmd:
+        return None
+    base = json.loads(cmd)
+
+    def say(text):
+        import subprocess
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            wav = os.path.join(tmp, "say.wav")
+            r = subprocess.run(base + [str(speed), wav], input=text.encode("utf-8"), stdout=subprocess.PIPE,
+                               stderr=subprocess.STDOUT)
+            if r.returncode != 0 or not os.path.exists(wav):
+                raise RuntimeError(f"offline voice failed: {r.stdout.decode('utf-8', 'replace')[-300:]}")
+            with open(wav, "rb") as f:
+                return f.read()
+    return say
+
+
 def render_spec(raw, out_root="out", workers=4, log=print):
     """Google voice + render + QA. Returns the output folder."""
     from . import qa, spec as specmod, tts_google
@@ -112,6 +134,18 @@ def render_spec(raw, out_root="out", workers=4, log=print):
         except Exception as e:  # noqa: BLE001 - never lose the video over the voice: fall back
             log(f"Gemini voice failed ({e}) - using Google voice")
             tl = None
+    say_local = local_voice()
+    if tl is None and key and (os.environ.get("VOICE_ENGINE") or "").strip().lower() != "local":
+        try:
+            tl = tts_google.google_tts(sp, key, mp3)
+        except tts_google.TTSError as e:
+            if not say_local:
+                raise
+            log(f"Google voice failed ({e}) - using the offline voice")
+    if tl is None and say_local:
+        log("voice: offline (Kokoro)")
+        tl = tts_google.google_tts(sp, "", mp3, synth=say_local, source="local")
+        key = ""  # a re-voicing below must stay on this voice
     if tl is None:
         tl = tts_google.google_tts(sp, key, mp3)
     if tl.duration > MAX_SECONDS:  # a bit long: speak slightly faster instead of failing the slot
@@ -120,7 +154,10 @@ def render_spec(raw, out_root="out", workers=4, log=print):
         log(f"{sp.id}: {tl.duration:.1f}s is over {MAX_SECONDS}s - re-voicing at speed {rate}")
         g["rate"] = rate
         raw.setdefault("voice", {}).setdefault("google", {})["rate"] = rate
-        tl = tts_google.google_tts(sp, key, mp3)
+        if tl.source == "local":
+            tl = tts_google.google_tts(sp, "", mp3, synth=local_voice(rate), source="local")
+        else:
+            tl = tts_google.google_tts(sp, key, mp3)
     with open(os.path.join(outdir, "timeline.json"), "w") as f:
         json.dump(tl.to_json(), f, indent=1)
     comp = Composer(sp, tl)

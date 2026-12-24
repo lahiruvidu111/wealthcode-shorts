@@ -184,7 +184,7 @@ def active(day, data):
         k = KINDS[kind]
         if d - dt.timedelta(days=k["before"]) <= day <= d + dt.timedelta(days=k["after"]):
             res.append({"kind": kind, "date": d.isoformat(), "label": k["label"], "phrases": list(k["phrases"]),
-                        "areas": list(k["areas"]), "angle": k["angle"].format(date=d.strftime("%B %-d"))})
+                        "areas": list(k["areas"]), "angle": k["angle"].format(date=f"{d:%B} {d.day}")})
     res.sort(key=lambda e: abs((dt.date.fromisoformat(e["date"]) - day).days))
     return res
 

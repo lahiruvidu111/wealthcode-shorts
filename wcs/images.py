@@ -71,11 +71,10 @@ def _flag_glyph(ch, size):
     path = os.path.join(FLAGS_DIR, f"{cc}.svg") if cc else None
     if not path or not os.path.exists(path):
         return None
-    import io
-    import cairosvg
     from PIL import Image, ImageDraw
+    from . import svg
     w, h = int(size), int(size * 3 / 4)
-    im = Image.open(io.BytesIO(cairosvg.svg2png(url=path, output_width=w, output_height=h))).convert("RGBA")
+    im = svg.rasterize(w, h, path=path)
     r = max(2, w // 14)
     mask = Image.new("L", (w, h), 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, w - 1, h - 1), r, fill=255)
@@ -94,7 +93,9 @@ def _vector_map():
             import json
             with gzip.open(VECTOR_EMOJI, "rt", encoding="utf-8") as f:
                 _VEC["m"] = json.load(f)
-            import cairosvg  # noqa: F401 - the renderer must be importable too
+            from . import svg
+            if not svg.engine():  # the renderer must be there too
+                raise RuntimeError("no SVG renderer")
         except Exception:  # noqa: BLE001 - no vector set -> the bitmap font is used instead
             _VEC["m"] = {}
     return _VEC["m"]
@@ -106,15 +107,12 @@ def _vector_glyph(ch, size):
     ic = _vector_map().get((ch or "").replace("\ufe0f", ""))
     if not ic:
         return None
-    import io
-    import cairosvg
-    from PIL import Image
+    from . import svg
     w, h = ic["w"], ic["h"]
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+    src = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
            f'viewBox="0 0 {w} {h}">{ic["b"]}</svg>')
     k = size / max(w, h)
-    im = Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode(), output_width=int(w * k),
-                                                output_height=int(h * k)))).convert("RGBA")
+    im = svg.rasterize(int(w * k), int(h * k), svg=src)
     box = im.getbbox()
     return im.crop(box) if box else None
 

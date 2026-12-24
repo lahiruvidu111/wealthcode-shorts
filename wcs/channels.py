@@ -81,6 +81,19 @@ def ensure_series_playlist(token, ch, _req):
     return youtube.create_playlist(token, title, ch.get("playlist_description", ""), _req)
 
 
+def already_scheduled(cenv, day, tz, _req, log):
+    """True if YouTube already holds a Short scheduled for `day` on this channel - whoever made it (this PC or GitHub),
+    so two places running the same channel never post twice."""
+    try:
+        token = youtube.access_token(*("".join(cenv[x].split()) for x in
+                                       ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")), _req)
+        ids = [v for v, _ in youtube.recent_uploads(token, "".join(cenv["YT_CHANNEL_ID"].split()), _req)]
+        return any(t.astimezone(ZoneInfo(tz)).date() == day for t in youtube.scheduled_times(token, ids, _req))
+    except youtube.YouTubeError as e:  # the upload step checks the sign-in and the title again
+        log(f"could not check what is already scheduled ({e}) - going on")
+        return False
+
+
 def run(gem, key, mode="scheduled", tz="Asia/Colombo", days_ahead=1, env=None, now=None, _req=None,
         render=daily.render_spec, upload=youtube.publish_dir, out_root="out", log=print, rng=None,
         hist_path=None, channels_path=CHANNELS):
@@ -91,15 +104,16 @@ def run(gem, key, mode="scheduled", tz="Asia/Colombo", days_ahead=1, env=None, n
     ch = get_channel(key, channels_path)
     niche = niches.NICHES[ch["niche"]]
     cenv = channel_env(ch, env)
-    missing = [ch["env_prefix"] + k for k in ("YT_REFRESH_TOKEN", "YT_CHANNEL_ID") if not cenv.get(k)]
-    missing += [k for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET") if not cenv.get(k)]
+    local = mode == "local"  # write + render only: no sign-in needed, nothing uploaded or recorded
+    missing = [] if local else [ch["env_prefix"] + k for k in ("YT_REFRESH_TOKEN", "YT_CHANNEL_ID") if not cenv.get(k)]
+    missing += [] if local else [k for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET") if not cenv.get(k)]
     if missing and mode == "scheduled" and all(m.startswith(ch["env_prefix"]) for m in missing):
         log(f"{ch['name']} is not connected yet ({', '.join(missing)} missing) - run the sign-in; nothing to do")
         return [{"slot": "-", "status": "skipped", "reason": "channel not connected yet - run the sign-in"}]
     if missing:
         raise youtube.YouTubeError(f"missing secrets: {', '.join(missing)} (run the sign-in for {ch['name']} first)")
     main = "".join((env.get("YT_CHANNEL_ID") or "").split())
-    if main and "".join(cenv["YT_CHANNEL_ID"].split()) == main:
+    if not local and main and "".join(cenv["YT_CHANNEL_ID"].split()) == main:
         raise youtube.YouTubeError(f"SAFETY STOP: {ch['env_prefix']}YT_CHANNEL_ID is the main channel")
 
     hpath = hist_path or history_path(ch)
@@ -107,6 +121,9 @@ def run(gem, key, mode="scheduled", tz="Asia/Colombo", days_ahead=1, env=None, n
     day = now.astimezone(ZoneInfo(tz)).date() + dt.timedelta(days=days_ahead)
     results = []
     slots = ch.get("slots") or ["19:00"]
+    if mode == "scheduled" and len(slots) == 1 and already_scheduled(cenv, day, tz, _req, log):
+        log(f"{ch['name']}: YouTube already has a Short scheduled for {day} - nothing to do")
+        return [{"slot": f"{day} {slots[0]} {tz}", "status": "skipped", "reason": "already scheduled"}]
     for k, slot in enumerate(slots if mode == "scheduled" else slots[:1]):
         res = {"slot": f"{day} {slot} {tz}"}
         say = lambda m, s=res["slot"]: log(f"[{ch['name']} {s}] {m}")  # noqa: E731
@@ -126,6 +143,9 @@ def run(gem, key, mode="scheduled", tz="Asia/Colombo", days_ahead=1, env=None, n
             for i, sc in enumerate(raw["scenes"], 1):
                 say(f"  {i}. [{sc['type']}] {sc['say']}")
             outdir = render(raw, out_root, log=say)
+            if local:
+                results.append(dict(res, status="ok", title=raw["meta"]["title"], url=None, outdir=outdir))
+                continue
             up = upload(outdir, env=cenv, unscheduled=(mode != "scheduled"))
             say(f"uploaded {up.get('url')} publish_at={up.get('publish_at')}")
             playlist = None
@@ -146,7 +166,8 @@ def run(gem, key, mode="scheduled", tz="Asia/Colombo", days_ahead=1, env=None, n
                                 "video_id": up.get("video_id"), "publish_at": up.get("publish_at"),
                                 "playlist_id": playlist})
                 daily.save_history(history, hpath)
-            results.append(dict(res, status="ok", title=raw["meta"]["title"], url=up.get("url")))
+            results.append(dict(res, status="ok", title=raw["meta"]["title"], url=up.get("url"), outdir=outdir,
+                                video_id=up.get("video_id"), publish_at=up.get("publish_at"), channel=up.get("channel")))
         except Exception as e:  # noqa: BLE001 - report the slot, keep going
             say(f"FAILED: {type(e).__name__}: {e}")
             results.append(dict(res, status="failed", reason=f"{type(e).__name__}: {e}"))

@@ -378,3 +378,40 @@ def test_no_topic_with_numbers_is_still_a_clear_error(tmp_path):
         channels.gather_with_fallback([], "money and income", list(countries.TOPICS), down, random.Random(1),
                                       lambda m: None, cache_path=str(tmp_path / "none.json"),
                                       today=dt.date(2026, 12, 15))
+
+
+def test_a_day_already_scheduled_on_youtube_is_skipped():
+    """The PC studio and GitHub run the same channel: whoever comes second sees the scheduled Short and stops."""
+    import datetime as dt
+    j = lambda o: (200, {}, json.dumps(o).encode())  # noqa: E731
+
+    def req(method, url, headers=None, data=None, timeout=None):
+        if "oauth2" in url:
+            return j({"access_token": "A"})
+        if "playlistItems" in url:
+            return j({"items": [{"snippet": {"title": "x", "resourceId": {"videoId": "v"}}}]})
+        assert "/videos?part=status" in url, url
+        return j({"items": [{"id": "v", "status": {"publishAt": "2026-12-26T00:00:00Z"}}]})  # 05:30 on the 26th in Colombo
+
+    env = {"YT_CLIENT_ID": "c", "YT_CLIENT_SECRET": "s", "CLASH_YT_REFRESH_TOKEN": "R", "CLASH_YT_CHANNEL_ID": "UCclash"}
+    now = dt.datetime(2026, 12, 25, 12, tzinfo=dt.timezone.utc)
+    res = channels.run(FakeGem([]), "clash", env=env, now=now, _req=req, log=lambda m: None)
+    assert res[0]["status"] == "skipped" and res[0]["reason"] == "already scheduled"
+    day = dt.date(2026, 12, 27)
+    cenv = channels.channel_env(channels.get_channel("clash"), env)
+    assert not channels.already_scheduled(cenv, day, "Asia/Colombo", req, lambda m: None)
+
+
+def test_windows_svg_renderer_draws_the_same_flag():
+    pytest.importorskip("resvg_py")
+    from PIL import ImageChops, ImageStat
+    from wcs import svg
+    if svg.engine() != "cairo":
+        pytest.skip("cairo not here")
+    try:
+        a = svg.rasterize(400, 300, path="fonts/flags/us.svg").convert("RGB")
+        svg._ENGINE["e"] = "resvg"
+        b = svg.rasterize(400, 300, path="fonts/flags/us.svg").convert("RGB")
+    finally:
+        svg._ENGINE["e"] = "cairo"
+    assert max(ImageStat.Stat(ImageChops.difference(a, b)).mean) < 6

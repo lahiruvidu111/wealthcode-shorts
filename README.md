@@ -266,6 +266,9 @@ Themes: `navy_gold`, `paper`, `mint`, `alert`, `dusk`. Tones: accent, good, bad,
 
 ## Extra YouTube channels (Country Clash)
 
+The PC studio runs this same code (Windows: `resvg_py` draws the flags, workers start with `spawn`). Whichever runs second,
+the PC or this workflow, finds the Short already scheduled on YouTube and stops, so the workflow is a backup for missed days.
+
 `data/channels.json` lists extra YouTube channels that reuse the pipeline with their own topic, sign-in, history
 (`data/history_<key>.json`) and series playlist. Nothing there touches the main channel, Facebook or TikTok.
 

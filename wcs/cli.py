@@ -121,8 +121,9 @@ def main(argv=None):
     pf.add_argument("--channel", default="", help="key in data/channels.json: sign in an extra channel instead")
     pc = sub.add_parser("channel-daily", help="write, render and schedule Shorts for an extra channel (data/channels.json)")
     pc.add_argument("channel", help="channel key, e.g. clash")
-    pc.add_argument("--mode", choices=["scheduled", "test"], default="scheduled",
-                    help="test = one private, unscheduled upload; nothing recorded")
+    pc.add_argument("--mode", choices=["scheduled", "test", "local"], default="scheduled",
+                    help="test = one private, unscheduled upload, nothing recorded; local = make the video only, no upload")
+    pc.add_argument("--result", help="also write the result list to this JSON file (used by the PC studio)")
     pc.add_argument("--model", default=os.environ.get("GEMINI_MODEL", ""))
     pl = sub.add_parser("signin-link", help="print the Google consent link for the YouTube sign-in")
     pl.add_argument("client_id")
@@ -263,6 +264,9 @@ def main(argv=None):
         models = [m.strip() for m in args.model.split(",") if m.strip()] or None
         res = channels.run(gemini.Gemini(key, models), args.channel, mode=args.mode)
         print(json.dumps(res, indent=1, ensure_ascii=False))
+        if args.result:
+            with open(args.result, "w", encoding="utf-8") as f:
+                json.dump(res, f, ensure_ascii=False)
         summary = os.environ.get("GITHUB_STEP_SUMMARY")
         if summary:
             with open(summary, "a", encoding="utf-8") as f:
