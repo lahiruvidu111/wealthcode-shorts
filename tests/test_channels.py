@@ -351,6 +351,13 @@ def test_dead_world_bank_falls_back_to_a_topic_with_saved_numbers(tmp_path):
 
     path = tmp_path / "wb.json"
     shutil.copy("data/worldbank_cache.json", path)
+    # the real cache fills up over time (it gained 'money and income' on 20 Dec and this test broke every run after):
+    # build the 17 Dec situation explicitly - nothing saved for 'money and income'
+    import json
+    cache = json.loads(path.read_text())
+    for ind in countries.TOPICS["money and income"]:
+        cache.pop(ind, None)
+    path.write_text(json.dumps(cache))
     logs = []
     cats = list(countries.TOPICS)
     facts, used = channels.gather_with_fallback([], "money and income", cats, down, random.Random(1), logs.append,
