@@ -108,5 +108,27 @@
   "video_id": "jHyFGfDEdD0",
   "publish_at": "2026-12-20T13:30:00Z",
   "playlist_id": "PLLzjFqZCcmGQ"
+ },
+ {
+  "id": "clash_20261225_0530",
+  "date": "2026-12-25",
+  "slot": "05:30",
+  "title": "Kenya vs Netherlands Life Expectancy #health #shorts",
+  "topic": "Kenya vs Netherlands: health and lifespan",
+  "theme": "alert",
+  "category": "health and lifespan",
+  "hook": "a quick story about one person and one decision",
+  "pair": "KEN-NLD",
+  "scene_types": [
+   "versus",
+   "bar_chart",
+   "checklist",
+   "big_number",
+   "story_text",
+   "cta"
+  ],
+  "video_id": "b-Eak4vIlFw",
+  "publish_at": "2026-12-25T00:00:00Z",
+  "playlist_id": "PLLzjFqZCcmGQ"
  }
 ]
