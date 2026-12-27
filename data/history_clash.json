@@ -130,5 +130,28 @@
   "video_id": "b-Eak4vIlFw",
   "publish_at": "2026-12-25T00:00:00Z",
   "playlist_id": "PLLzjFqZCcmGQ"
+ },
+ {
+  "id": "clash_20261228_0530",
+  "date": "2026-12-28",
+  "slot": "05:30",
+  "title": "Australia vs Canada Income: Who Is Richer? 💰 #economy #shorts",
+  "topic": "Australia vs Canada: income and economy",
+  "theme": "dusk",
+  "category": "money and income",
+  "hook": "a myth stated, then busted",
+  "pair": "AUS-CAN",
+  "scene_types": [
+   "versus",
+   "story_text",
+   "bar_chart",
+   "versus",
+   "statement",
+   "checklist",
+   "cta"
+  ],
+  "video_id": "J2hvWFGvP2k",
+  "publish_at": "2026-12-28T00:00:00Z",
+  "playlist_id": "PLLzjFqZCcmGQ"
  }
 ]
