@@ -1,36 +1,36 @@
 {
- "updated": "2026-12-21T12:05:22.500632+00:00",
+ "updated": "2026-12-28T13:30:06.062033+00:00",
  "groups": {
   "theme": {
    "navy_gold": {
-    "n": 10,
-    "avg_views": 13.1,
-    "avg_pct": 57.7,
-    "score": 57.71
+    "n": 9,
+    "avg_views": 11.1,
+    "avg_pct": 48.0,
+    "score": 48.04
    },
    "dusk": {
     "n": 7,
-    "avg_views": 11.6,
+    "avg_views": 11.9,
     "avg_pct": 221.1,
     "score": 221.12
    },
    "mint": {
-    "n": 7,
-    "avg_views": 28.0,
-    "avg_pct": 44.8,
-    "score": 44.81
+    "n": 6,
+    "avg_views": 18.7,
+    "avg_pct": 44.3,
+    "score": 44.25
    },
    "paper": {
-    "n": 7,
-    "avg_views": 116.6,
-    "avg_pct": 50.8,
-    "score": 50.78
+    "n": 6,
+    "avg_views": 133.2,
+    "avg_pct": 51.0,
+    "score": 50.99
    },
    "alert": {
-    "n": 7,
-    "avg_views": 18.3,
-    "avg_pct": 57.0,
-    "score": 56.97
+    "n": 6,
+    "avg_views": 14.7,
+    "avg_pct": 55.8,
+    "score": 55.83
    }
   },
   "category": {
@@ -41,10 +41,10 @@
     "score": 154.37
    },
    "debt and credit cards": {
-    "n": 6,
-    "avg_views": 14.2,
-    "avg_pct": 46.0,
-    "score": 45.96
+    "n": 5,
+    "avg_views": 9.4,
+    "avg_pct": 38.2,
+    "score": 38.16
    },
    "emergency funds and insurance basics": {
     "n": 2,
@@ -53,10 +53,10 @@
     "score": 26.41
    },
    "bank fees and how banks make money": {
-    "n": 5,
-    "avg_views": 20.2,
-    "avg_pct": 191.4,
-    "score": 191.36
+    "n": 4,
+    "avg_views": 17.5,
+    "avg_pct": 215.1,
+    "score": 215.11
    },
    "spending psychology and marketing tricks": {
     "n": 6,
@@ -65,10 +65,10 @@
     "score": 45.46
    },
    "inflation and prices": {
-    "n": 7,
-    "avg_views": 25.3,
-    "avg_pct": 57.1,
-    "score": 57.08
+    "n": 6,
+    "avg_views": 15.5,
+    "avg_pct": 59.3,
+    "score": 59.32
    },
    "budgeting systems": {
     "n": 2,
@@ -77,10 +77,10 @@
     "score": 59.09
    },
    "big purchases (cars, phones, houses)": {
-    "n": 2,
-    "avg_views": 11.0,
-    "avg_pct": 40.8,
-    "score": 40.8
+    "n": 1,
+    "avg_views": 5.0,
+    "avg_pct": 32.1,
+    "score": 32.12
    },
    "money myths": {
     "n": 1,
@@ -122,9 +122,9 @@
    },
    "one named person, one everyday decision, and exactly what it cost them": {
     "n": 1,
-    "avg_views": 4.0,
+    "avg_views": 6.0,
     "avg_pct": null,
-    "score": 4.0
+    "score": 6.0
    },
    "two named people, the same money, two different choices - and a big gap at the end": {
     "n": 1,
@@ -145,10 +145,10 @@
     "score": 370.6
    },
    "a myth stated, then busted": {
-    "n": 7,
-    "avg_views": 114.6,
-    "avg_pct": 59.5,
-    "score": 59.48
+    "n": 6,
+    "avg_views": 128.5,
+    "avg_pct": 52.1,
+    "score": 52.11
    },
    "a side-by-side comparison (choice A vs choice B)": {
     "n": 5,
@@ -169,22 +169,22 @@
     "score": 86.05
    },
    "a hidden cost revealed": {
-    "n": 5,
+    "n": 4,
     "avg_views": 16.8,
-    "avg_pct": 42.0,
-    "score": 42.01
+    "avg_pct": 40.1,
+    "score": 40.14
    },
    "a direct question the viewer can't ignore": {
-    "n": 4,
-    "avg_views": 34.2,
-    "avg_pct": 56.4,
-    "score": 56.38
+    "n": 3,
+    "avg_views": 17.7,
+    "avg_pct": 64.6,
+    "score": 64.64
    },
    "'what happens if...' scenario": {
-    "n": 4,
-    "avg_views": 16.2,
-    "avg_pct": 64.6,
-    "score": 64.56
+    "n": 3,
+    "avg_views": 8.3,
+    "avg_pct": 66.1,
+    "score": 66.06
    },
    "a quick story about one person and one decision": {
     "n": 3,
@@ -197,17 +197,95 @@
  "monetization": {
   "youtube": {
    "subs": 56,
-   "total_views": 9607,
-   "videos": 88,
-   "shorts_90d": 1497,
+   "total_views": 9643,
+   "videos": 94,
+   "shorts_90d": 1537,
    "hours_365d": 0.7,
-   "shorts_per_day": 51.6,
-   "hours_per_day": 0.01,
+   "shorts_per_day": 43.8,
+   "hours_per_day": 0.0,
    "subs_per_day": 0.07
   },
   "facebook": {}
  },
  "videos": [
+  {
+   "id": "gq39XBe_AiM",
+   "title": "How Two Brothers Tried to Corner All the Silver #shorts",
+   "published": "2026-12-26T00:00:08Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 2,
+   "likes": 0,
+   "comments": 0,
+   "avg_pct": 8.97,
+   "avg_sec": 4.0,
+   "subs": 0
+  },
+  {
+   "id": "kHP5pH_JvPg",
+   "title": "Why You Pay $17 for a $10 Gym Workout #shorts",
+   "published": "2026-12-25T00:00:28Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 5,
+   "likes": 0,
+   "comments": 0,
+   "avg_pct": 186.89,
+   "avg_sec": 84.0,
+   "subs": 0
+  },
+  {
+   "id": "0gLacggp5zQ",
+   "title": "The 10,000 Bitcoin Pizza Disaster #shorts",
+   "published": "2026-12-24T00:00:33Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 6,
+   "likes": 1,
+   "comments": 0,
+   "avg_pct": 51.629999999999995,
+   "avg_sec": 23.0,
+   "subs": 0
+  },
+  {
+   "id": "gdV_3bxuEFc",
+   "title": "How Supermarkets Control You With Music #shorts",
+   "published": "2026-12-23T14:30:17Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 6,
+   "likes": 0,
+   "comments": 0,
+   "avg_pct": 16.48,
+   "avg_sec": 8.0,
+   "subs": 0
+  },
+  {
+   "id": "xEe8Nx57vBg",
+   "title": "When the Internet Bubble Burst: Dot-Com Crash of 2000 #shorts",
+   "published": "2026-12-22T14:30:04Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 7,
+   "likes": 0,
+   "comments": 0,
+   "avg_pct": 11.16,
+   "avg_sec": 5.0,
+   "subs": 0
+  },
+  {
+   "id": "Bnv0-Wbjocw",
+   "title": "Why a $39 Dress Outsold a $34 Dress #shorts",
+   "published": "2026-12-21T14:30:04Z",
+   "privacy": "public",
+   "publish_at": null,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "avg_pct": 0.0,
+   "avg_sec": 0.0,
+   "subs": 0
+  },
   {
    "id": "UI25Yj8cAlo",
    "title": "The Fake Price That Made Everyone Pay More #shorts",
@@ -216,17 +294,10 @@
    "publish_at": null,
    "views": 2,
    "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "Bnv0-Wbjocw",
-   "title": "Why a $39 Dress Outsold a $34 Dress #shorts",
-   "published": "2026-12-20T09:47:17Z",
-   "privacy": "private",
-   "publish_at": "2026-12-21T14:30:00Z",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "avg_pct": 0.0,
+   "avg_sec": 0.0,
+   "subs": 0
   },
   {
    "id": "bhNV9GnENgQ",
@@ -234,11 +305,11 @@
    "published": "2026-12-19T14:30:35Z",
    "privacy": "public",
    "publish_at": null,
-   "views": 7,
+   "views": 10,
    "likes": 0,
    "comments": 0,
-   "avg_pct": 22.92,
-   "avg_sec": 11.0,
+   "avg_pct": 92.35,
+   "avg_sec": 44.0,
    "subs": 0
   },
   {
@@ -283,7 +354,7 @@
    "published": "2026-12-17T00:00:18Z",
    "privacy": "public",
    "publish_at": null,
-   "views": 4,
+   "views": 6,
    "likes": 0,
    "comments": 1,
    "avg_pct": 0.0,
@@ -296,11 +367,11 @@
    "published": "2026-12-16T14:30:24Z",
    "privacy": "public",
    "publish_at": null,
-   "views": 22,
+   "views": 23,
    "likes": 0,
    "comments": 0,
-   "avg_pct": 70.85,
-   "avg_sec": 33.0,
+   "avg_pct": 47.94,
+   "avg_sec": 22.0,
    "subs": 0
   },
   {
@@ -371,7 +442,7 @@
    "published": "2026-12-14T00:00:06Z",
    "privacy": "public",
    "publish_at": null,
-   "views": 21,
+   "views": 22,
    "likes": 0,
    "comments": 0,
    "avg_pct": 78.66,
@@ -779,71 +850,6 @@
    "comments": 1,
    "avg_pct": 236.71,
    "avg_sec": 99.0,
-   "subs": 0
-  },
-  {
-   "id": "Td70uWFA2OA",
-   "title": "The Restaurant Menu Trick Hiding Inflation 🍽️",
-   "published": "2026-11-25T17:00:37Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 84,
-   "likes": 0,
-   "comments": 1,
-   "avg_pct": 48.12,
-   "avg_sec": 17.0,
-   "subs": 0
-  },
-  {
-   "id": "qY5F1KZc5mI",
-   "title": "What Happens If You Only Pay The Minimum? 💳",
-   "published": "2026-11-25T00:00:01Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 40,
-   "likes": 0,
-   "comments": 1,
-   "avg_pct": 61.55,
-   "avg_sec": 26.0,
-   "subs": 0
-  },
-  {
-   "id": "32REwbm2ixI",
-   "title": "The True Cost of Your New Phone 📱",
-   "published": "2026-11-24T17:00:28Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 17,
-   "likes": 0,
-   "comments": 1,
-   "avg_pct": 49.49,
-   "avg_sec": 20.0,
-   "subs": 0
-  },
-  {
-   "id": "Lv_sbmk232k",
-   "title": "The Hidden Cost of Leaving $50 in an Old Bank Account 🏦",
-   "published": "2026-11-24T00:00:10Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 31,
-   "likes": 0,
-   "comments": 1,
-   "avg_pct": 96.36,
-   "avg_sec": 41.0,
-   "subs": 0
-  },
-  {
-   "id": "dW5DArpAKJc",
-   "title": "3 Subscriptions = $67,000 💸",
-   "published": "2026-11-17T00:00:23Z",
-   "privacy": "public",
-   "publish_at": null,
-   "views": 1,
-   "likes": 0,
-   "comments": 0,
-   "avg_pct": 0.0,
-   "avg_sec": 0.0,
    "subs": 0
   }
  ]

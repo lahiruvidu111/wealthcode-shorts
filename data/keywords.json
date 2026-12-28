@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "source": "vidIQ keyword research (US), seeded 2026-12-14; refreshed weekly from YouTube autocomplete and our own search traffic",
  "areas": {
   "spending psychology and marketing tricks": [
@@ -24,14 +24,14 @@
     "searches": 423370,
     "competition": 42,
     "us": 93285,
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "money saving tips",
     "searches": 201940,
     "competition": 39,
     "us": 26226,
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "financial discipline",
@@ -43,7 +43,7 @@
     "phrase": "frugal living tips",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "frugal",
@@ -54,7 +54,7 @@
     "phrase": "frugal living and minimalism",
     "searches": null,
     "competition": null,
-    "seen": 0,
+    "seen": 1,
     "source": "autocomplete",
     "needs": [
      "frugal",
@@ -65,7 +65,7 @@
     "phrase": "frugal living hacks",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "frugal",
@@ -76,7 +76,7 @@
     "phrase": "frugal living to save money",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "frugal",
@@ -87,7 +87,7 @@
     "phrase": "how does costco make money",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 1,
     "exact": true,
     "needs": [
      "costco"
@@ -98,7 +98,7 @@
     "phrase": "how mcdonald's makes money",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 1,
     "exact": true,
     "needs": [
      "mcdonald",
@@ -110,7 +110,7 @@
     "phrase": "frugal living family",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "frugal",
@@ -121,7 +121,7 @@
     "phrase": "frugal living in retirement",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "frugal",
@@ -132,7 +132,7 @@
     "phrase": "frugal living nyc",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "frugal",
@@ -143,11 +143,55 @@
     "phrase": "frugal living japan",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 0,
     "source": "autocomplete",
     "needs": [
      "frugal",
      "living"
+    ]
+   },
+   {
+    "phrase": "money saving tips for teens",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "money",
+     "saving"
+    ]
+   },
+   {
+    "phrase": "money saving tips dave ramsey",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "money",
+     "saving"
+    ]
+   },
+   {
+    "phrase": "money saving tips groceries",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "money",
+     "saving"
+    ]
+   },
+   {
+    "phrase": "money saving tips for women",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "money",
+     "saving"
     ]
    }
   ],
@@ -199,7 +243,7 @@
      "company",
      "companies"
     ],
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "credit card interest",
@@ -215,13 +259,13 @@
     "phrase": "credit cards explained",
     "searches": 118679,
     "competition": 41,
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "credit cards explained for beginners",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "credit",
@@ -232,7 +276,7 @@
     "phrase": "credit cards explained for students",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "credit",
@@ -243,7 +287,7 @@
     "phrase": "credit cards explained netflix",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "credit",
@@ -254,7 +298,7 @@
     "phrase": "credit card guide for beginners",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "credit",
@@ -274,14 +318,14 @@
     "searches": 201940,
     "competition": 30,
     "us": 26226,
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "saving money",
     "searches": 718090,
     "competition": 35,
     "us": 115606,
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "frugal living",
@@ -313,7 +357,7 @@
     "phrase": "saving money challenge",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "saving",
@@ -324,7 +368,7 @@
     "phrase": "saving money on low income",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "saving",
@@ -335,7 +379,7 @@
     "phrase": "saving money motivation",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "saving",
@@ -346,7 +390,7 @@
     "phrase": "saving money on food",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "saving",
@@ -357,7 +401,7 @@
     "phrase": "net worth by age",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 1,
     "exact": true,
     "needs": [
      "net worth"
@@ -368,7 +412,7 @@
     "phrase": "saving money for kids",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "saving",
@@ -379,7 +423,7 @@
     "phrase": "saving money on groceries",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "saving",
@@ -390,7 +434,7 @@
     "phrase": "saving money tips for beginners",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "saving",
@@ -399,6 +443,50 @@
    },
    {
     "phrase": "saving money tips for teens",
+    "searches": null,
+    "competition": null,
+    "seen": 2,
+    "source": "autocomplete",
+    "needs": [
+     "saving",
+     "money"
+    ]
+   },
+   {
+    "phrase": "saving money tips for moms",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "saving",
+     "money"
+    ]
+   },
+   {
+    "phrase": "saving money tips and tricks",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "saving",
+     "money"
+    ]
+   },
+   {
+    "phrase": "saving money tips for girls",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "saving",
+     "money"
+    ]
+   },
+   {
+    "phrase": "saving money tips for teenagers",
     "searches": null,
     "competition": null,
     "seen": 1,
@@ -439,14 +527,14 @@
     "searches": 503759,
     "competition": 37,
     "us": 65001,
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "how money works",
     "searches": 2025567,
     "competition": 58,
     "us": 238873,
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "compound interest",
@@ -461,7 +549,7 @@
     "phrase": "wealth building strategies",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "wealth",
@@ -472,7 +560,7 @@
     "phrase": "wealth building blueprint",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "wealth",
@@ -483,7 +571,7 @@
     "phrase": "wealth building mindset",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "wealth",
@@ -494,7 +582,7 @@
     "phrase": "wealth building habits",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "wealth",
@@ -505,7 +593,7 @@
     "phrase": "net worth by age",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 1,
     "exact": true,
     "needs": [
      "net worth"
@@ -516,7 +604,7 @@
     "phrase": "wealth building tips",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "wealth",
@@ -527,7 +615,7 @@
     "phrase": "wealth building 101",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "wealth",
@@ -538,7 +626,7 @@
     "phrase": "wealth building audiobook",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "wealth",
@@ -549,11 +637,55 @@
     "phrase": "wealth building assets",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "wealth",
      "building"
+    ]
+   },
+   {
+    "phrase": "how money works uncut",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "money",
+     "works"
+    ]
+   },
+   {
+    "phrase": "how money works youtube channel",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "money",
+     "works"
+    ]
+   },
+   {
+    "phrase": "how money works ai",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "money",
+     "works"
+    ]
+   },
+   {
+    "phrase": "how money works housing",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "money",
+     "works"
     ]
    }
   ],
@@ -576,20 +708,20 @@
     "searches": 201940,
     "competition": 39,
     "us": 26226,
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "financial literacy",
     "searches": 427623,
     "competition": 53,
     "us": 73646,
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "money saving tips for teens",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "money",
@@ -600,7 +732,7 @@
     "phrase": "money saving tips dave ramsey",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "money",
@@ -611,7 +743,7 @@
     "phrase": "money saving tips for women",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "money",
@@ -622,7 +754,7 @@
     "phrase": "money saving tips shorts",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "money",
@@ -633,7 +765,7 @@
     "phrase": "money saving tips groceries",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "money",
@@ -644,7 +776,7 @@
     "phrase": "financial literacy for beginners",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "financial",
@@ -653,6 +785,50 @@
    },
    {
     "phrase": "financial literacy for kids",
+    "searches": null,
+    "competition": null,
+    "seen": 2,
+    "source": "autocomplete",
+    "needs": [
+     "financial",
+     "literacy"
+    ]
+   },
+   {
+    "phrase": "financial literacy 101",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "financial",
+     "literacy"
+    ]
+   },
+   {
+    "phrase": "financial literacy for teens",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "financial",
+     "literacy"
+    ]
+   },
+   {
+    "phrase": "financial literacy course",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "financial",
+     "literacy"
+    ]
+   },
+   {
+    "phrase": "financial literacy for dummies",
     "searches": null,
     "competition": null,
     "seen": 1,
@@ -669,7 +845,7 @@
     "searches": 264934,
     "competition": 51,
     "us": 25232,
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "how inflation works",
@@ -682,7 +858,7 @@
     "searches": 954690,
     "competition": 53,
     "us": 237602,
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "hyperinflation explained",
@@ -702,7 +878,7 @@
     "phrase": "cost of living crisis",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "cost",
@@ -713,7 +889,7 @@
     "phrase": "cost of living high",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "cost",
@@ -724,7 +900,7 @@
     "phrase": "prices then vs now",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 1,
     "exact": true,
     "needs": [
      "then vs now",
@@ -738,7 +914,7 @@
     "phrase": "mcdonald's prices then vs now",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 1,
     "exact": true,
     "needs": [
      "mcdonald",
@@ -750,7 +926,7 @@
     "phrase": "grocery prices then vs now",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 1,
     "exact": true,
     "needs": [
      "grocery",
@@ -762,7 +938,7 @@
     "phrase": "fast food prices then vs now",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 1,
     "exact": true,
     "needs": [
      "fast food"
@@ -773,7 +949,7 @@
     "phrase": "cost of living in vietnam",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "cost",
@@ -784,7 +960,7 @@
     "phrase": "cost of living in japan",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "cost",
@@ -795,7 +971,7 @@
     "phrase": "cost of living in bangkok",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "cost",
@@ -806,11 +982,55 @@
     "phrase": "cost of living in america",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "cost",
      "living"
+    ]
+   },
+   {
+    "phrase": "inflation explained for dummies",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "inflation",
+     "explained"
+    ]
+   },
+   {
+    "phrase": "inflation explained simply",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "inflation",
+     "explained"
+    ]
+   },
+   {
+    "phrase": "inflation explained in rocket league",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "inflation",
+     "explained"
+    ]
+   },
+   {
+    "phrase": "inflation explained in one minute",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "inflation",
+     "explained"
     ]
    }
   ],
@@ -845,19 +1065,19 @@
     "searches": 362472,
     "competition": 28,
     "us": 62828,
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "how to budget your money",
     "searches": 24079,
     "competition": 35,
-    "seen": 1
+    "seen": 2
    },
    {
     "phrase": "financial planning for early retirement",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 1,
     "source": "autocomplete",
     "needs": [
      "financial",
@@ -868,7 +1088,7 @@
     "phrase": "financial planning for couples",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "financial",
@@ -879,7 +1099,7 @@
     "phrase": "financial planning for caregiving",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "financial",
@@ -890,7 +1110,7 @@
     "phrase": "financial planning for married couples",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "financial",
@@ -901,11 +1121,55 @@
     "phrase": "financial planning case study",
     "searches": null,
     "competition": null,
+    "seen": 2,
+    "source": "autocomplete",
+    "needs": [
+     "financial",
+     "planning"
+    ]
+   },
+   {
+    "phrase": "financial planning for single woman",
+    "searches": null,
+    "competition": null,
     "seen": 1,
     "source": "autocomplete",
     "needs": [
      "financial",
      "planning"
+    ]
+   },
+   {
+    "phrase": "how to budget for beginners",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "budget",
+     "beginners"
+    ]
+   },
+   {
+    "phrase": "how to budget money",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "budget",
+     "money"
+    ]
+   },
+   {
+    "phrase": "how to budget weekly paycheck",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "budget",
+     "weekly"
     ]
    }
   ],
@@ -928,7 +1192,7 @@
      "car",
      "auto"
     ],
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "money mistakes",
@@ -945,13 +1209,13 @@
     "searches": 201940,
     "competition": 39,
     "us": 26226,
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "money saving tips for teens",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "money",
@@ -962,7 +1226,7 @@
     "phrase": "money saving tips dave ramsey",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "money",
@@ -973,7 +1237,7 @@
     "phrase": "money saving tips for women",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "money",
@@ -984,7 +1248,7 @@
     "phrase": "house prices then vs now",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 1,
     "exact": true,
     "needs": [
      "house price",
@@ -997,7 +1261,7 @@
     "phrase": "money saving tips shorts",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "money",
@@ -1008,7 +1272,7 @@
     "phrase": "money saving tips groceries",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "money",
@@ -1019,7 +1283,7 @@
     "phrase": "car loans",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "loans"
@@ -1029,11 +1293,55 @@
     "phrase": "car loans for bad credit",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "loans",
      "credit"
+    ]
+   },
+   {
+    "phrase": "car loan crisis",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "loan",
+     "crisis"
+    ]
+   },
+   {
+    "phrase": "car loan debt",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "loan",
+     "debt"
+    ]
+   },
+   {
+    "phrase": "car loan trap",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "loan",
+     "trap"
+    ]
+   },
+   {
+    "phrase": "car loan negative equity",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "loan",
+     "negative"
     ]
    }
   ],
@@ -1054,7 +1362,7 @@
     "searches": 564443,
     "competition": 41,
     "us": 47989,
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "financial education",
@@ -1067,13 +1375,13 @@
     "searches": 577850,
     "competition": 41,
     "us": 79940,
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "money tips for teens",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "money",
@@ -1084,7 +1392,7 @@
     "phrase": "money tips for young adults",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "money",
@@ -1095,7 +1403,7 @@
     "phrase": "money tips and tricks",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "money",
@@ -1106,7 +1414,7 @@
     "phrase": "net worth by age",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 1,
     "exact": true,
     "needs": [
      "net worth"
@@ -1117,7 +1425,7 @@
     "phrase": "money tips shorts",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "money",
@@ -1128,7 +1436,7 @@
     "phrase": "money tips for women",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "money",
@@ -1139,7 +1447,7 @@
     "phrase": "money mindset meditation",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "money",
@@ -1148,6 +1456,50 @@
    },
    {
     "phrase": "money mindset motivation",
+    "searches": null,
+    "competition": null,
+    "seen": 2,
+    "source": "autocomplete",
+    "needs": [
+     "money",
+     "mindset"
+    ]
+   },
+   {
+    "phrase": "money mindset shift",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "money",
+     "mindset"
+    ]
+   },
+   {
+    "phrase": "money mindset stories",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "money",
+     "mindset"
+    ]
+   },
+   {
+    "phrase": "money mindset books",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "money",
+     "mindset"
+    ]
+   },
+   {
+    "phrase": "money mindset mastery",
     "searches": null,
     "competition": null,
     "seen": 1,
@@ -1177,14 +1529,14 @@
     "searches": 201940,
     "competition": 39,
     "us": 26226,
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "frugal living",
     "searches": 423370,
     "competition": 42,
     "us": 93285,
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "money mistakes",
@@ -1195,7 +1547,7 @@
     "phrase": "frugal living tips",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "frugal",
@@ -1206,7 +1558,7 @@
     "phrase": "frugal living and minimalism",
     "searches": null,
     "competition": null,
-    "seen": 0,
+    "seen": 1,
     "source": "autocomplete",
     "needs": [
      "frugal",
@@ -1217,7 +1569,7 @@
     "phrase": "frugal living hacks",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "frugal",
@@ -1228,7 +1580,7 @@
     "phrase": "frugal living to save money",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "frugal",
@@ -1239,7 +1591,7 @@
     "phrase": "frugal living family",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "frugal",
@@ -1250,7 +1602,7 @@
     "phrase": "frugal living in retirement",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "frugal",
@@ -1261,7 +1613,7 @@
     "phrase": "frugal living nyc",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "frugal",
@@ -1272,11 +1624,55 @@
     "phrase": "frugal living japan",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 0,
     "source": "autocomplete",
     "needs": [
      "frugal",
      "living"
+    ]
+   },
+   {
+    "phrase": "money saving tips for teens",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "money",
+     "saving"
+    ]
+   },
+   {
+    "phrase": "money saving tips dave ramsey",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "money",
+     "saving"
+    ]
+   },
+   {
+    "phrase": "money saving tips groceries",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "money",
+     "saving"
+    ]
+   },
+   {
+    "phrase": "money saving tips for women",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "money",
+     "saving"
     ]
    }
   ],
@@ -1286,7 +1682,7 @@
     "searches": 134863,
     "competition": 32,
     "us": 22018,
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "online side hustle",
@@ -1304,7 +1700,7 @@
     "searches": 80743,
     "competition": 35,
     "us": 11962,
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "easy side hustles",
@@ -1322,7 +1718,7 @@
     "phrase": "side hustle ideas shorts",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "side",
@@ -1333,7 +1729,7 @@
     "phrase": "side hustle ideas for teens",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "side",
@@ -1344,7 +1740,7 @@
     "phrase": "side hustle ideas for women",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "side",
@@ -1355,7 +1751,7 @@
     "phrase": "side hustle ideas from home",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "side",
@@ -1366,7 +1762,7 @@
     "phrase": "side hustle ideas for beginners",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "side",
@@ -1377,7 +1773,7 @@
     "phrase": "side hustle ideas online",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "side",
@@ -1394,7 +1790,7 @@
     "needs": [
      "emergency"
     ],
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "emergency fund how much",
@@ -1417,7 +1813,7 @@
     "searches": 362472,
     "competition": 28,
     "us": 62828,
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "emergency fund",
@@ -1432,7 +1828,7 @@
     "phrase": "financial planning for early retirement",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 1,
     "source": "autocomplete",
     "needs": [
      "financial",
@@ -1443,7 +1839,7 @@
     "phrase": "financial planning for couples",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "financial",
@@ -1454,7 +1850,7 @@
     "phrase": "financial planning for caregiving",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "financial",
@@ -1465,7 +1861,7 @@
     "phrase": "financial planning for married couples",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "financial",
@@ -1474,6 +1870,17 @@
    },
    {
     "phrase": "financial planning case study",
+    "searches": null,
+    "competition": null,
+    "seen": 2,
+    "source": "autocomplete",
+    "needs": [
+     "financial",
+     "planning"
+    ]
+   },
+   {
+    "phrase": "financial planning for single woman",
     "searches": null,
     "competition": null,
     "seen": 1,
@@ -1490,14 +1897,14 @@
     "searches": 1828584,
     "competition": 65,
     "us": 574250,
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "scammers",
     "searches": 1057423,
     "competition": 61,
     "us": 194177,
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "romance scams",
@@ -1521,7 +1928,7 @@
     "phrase": "scammers getting caught",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "scammers",
@@ -1532,7 +1939,7 @@
     "phrase": "scammers get scammed",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 1,
     "source": "autocomplete",
     "needs": [
      "scammers",
@@ -1543,7 +1950,7 @@
     "phrase": "scammers and hackers",
     "searches": null,
     "competition": null,
-    "seen": 0,
+    "seen": 1,
     "source": "autocomplete",
     "needs": [
      "scammers",
@@ -1554,7 +1961,7 @@
     "phrase": "scammers arrested",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "scammers",
@@ -1565,7 +1972,7 @@
     "phrase": "scammers in new york",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "scammers",
@@ -1576,7 +1983,7 @@
     "phrase": "scammers caught in the act",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "scammers",
@@ -1587,11 +1994,55 @@
     "phrase": "scammers are getting smarter",
     "searches": null,
     "competition": null,
+    "seen": 0,
+    "source": "autocomplete",
+    "needs": [
+     "scammers",
+     "getting"
+    ]
+   },
+   {
+    "phrase": "scammers getting scammed",
+    "searches": null,
+    "competition": null,
     "seen": 1,
     "source": "autocomplete",
     "needs": [
      "scammers",
      "getting"
+    ]
+   },
+   {
+    "phrase": "scammers getting arrested",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "scammers",
+     "getting"
+    ]
+   },
+   {
+    "phrase": "scams and grams",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "scams",
+     "grams"
+    ]
+   },
+   {
+    "phrase": "scams in new york",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "scams",
+     "york"
     ]
    }
   ],
@@ -1619,7 +2070,7 @@
     "searches": 334015,
     "competition": 42,
     "us": 22104,
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "history of money",
@@ -1632,7 +2083,7 @@
     "searches": 531791,
     "competition": 42,
     "us": 32230,
-    "seen": 2
+    "seen": 3
    },
    {
     "phrase": "stock market bubble",
@@ -1669,7 +2120,7 @@
     "phrase": "finance documentary channel",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "finance",
@@ -1680,7 +2131,7 @@
     "phrase": "finance documentary films",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "finance",
@@ -1691,7 +2142,7 @@
     "phrase": "finance documentary ai",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "finance",
@@ -1702,7 +2153,7 @@
     "phrase": "finance documentary niche",
     "searches": null,
     "competition": null,
-    "seen": 2,
+    "seen": 3,
     "source": "autocomplete",
     "needs": [
      "finance",
@@ -1713,7 +2164,7 @@
     "phrase": "finance documentary video",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "finance",
@@ -1724,7 +2175,7 @@
     "phrase": "finance documentary usa",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "finance",
@@ -1735,7 +2186,7 @@
     "phrase": "financial history documentary",
     "searches": null,
     "competition": null,
-    "seen": 1,
+    "seen": 2,
     "source": "autocomplete",
     "needs": [
      "financial",
@@ -1744,6 +2195,50 @@
    },
    {
     "phrase": "financial history of the world",
+    "searches": null,
+    "competition": null,
+    "seen": 2,
+    "source": "autocomplete",
+    "needs": [
+     "financial",
+     "history"
+    ]
+   },
+   {
+    "phrase": "financial history stories",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "financial",
+     "history"
+    ]
+   },
+   {
+    "phrase": "financial history lab",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "financial",
+     "history"
+    ]
+   },
+   {
+    "phrase": "financial history explained",
+    "searches": null,
+    "competition": null,
+    "seen": 1,
+    "source": "autocomplete",
+    "needs": [
+     "financial",
+     "history"
+    ]
+   },
+   {
+    "phrase": "financial history chronicles",
     "searches": null,
     "competition": null,
     "seen": 1,
@@ -1802,8 +2297,8 @@
    ]
   }
  ],
- "autocomplete_checked": "2026-12-21",
- "last_added": 52,
+ "autocomplete_checked": "2026-12-28",
+ "last_added": 45,
  "search_seen": {
   "how to manage your money like the 1": 2,
   "cheap insurance": 1,
@@ -1816,7 +2311,8 @@
   "juminocore": 1,
   "malle": 1,
   "society": 1,
-  "wonder of u": 1
+  "wonder of u": 1,
+  "bitcoin history": 3
  },
  "last_learned": [
   [
