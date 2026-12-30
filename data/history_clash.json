@@ -153,5 +153,27 @@
   "video_id": "J2hvWFGvP2k",
   "publish_at": "2026-12-28T00:00:00Z",
   "playlist_id": "PLLzjFqZCcmGQ"
+ },
+ {
+  "id": "clash_20261231_0530",
+  "date": "2026-12-31",
+  "slot": "05:30",
+  "title": "India vs Bangladesh: Women Workforce Share 💼 #jobs #shorts",
+  "topic": "Bangladesh vs India: female workforce share",
+  "theme": "mint",
+  "category": "work and jobs",
+  "hook": "a direct question the viewer can't ignore",
+  "pair": "BGD-IND",
+  "scene_types": [
+   "versus",
+   "bar_chart",
+   "versus",
+   "checklist",
+   "story_text",
+   "cta"
+  ],
+  "video_id": "vidsC4KHmAI",
+  "publish_at": "2026-12-31T00:00:00Z",
+  "playlist_id": "PLLzjFqZCcmGQ"
  }
 ]
