@@ -175,5 +175,27 @@
   "video_id": "vidsC4KHmAI",
   "publish_at": "2026-12-31T00:00:00Z",
   "playlist_id": "PLLzjFqZCcmGQ"
+ },
+ {
+  "id": "clash_20270101_0530",
+  "date": "2027-01-01",
+  "slot": "05:30",
+  "title": "Finland vs Norway: Nordic Trade Clash 🇳🇴🇫🇮 #economy #shorts",
+  "topic": "Finland vs Norway: trade and GDP power",
+  "theme": "navy_gold",
+  "category": "economy and trade",
+  "hook": "a shocking number on screen in the first second",
+  "pair": "FIN-NOR",
+  "scene_types": [
+   "versus",
+   "bar_chart",
+   "checklist",
+   "story_text",
+   "versus",
+   "cta"
+  ],
+  "video_id": "_rslXdeCtQw",
+  "publish_at": "2027-01-01T00:00:00Z",
+  "playlist_id": "PLLzjFqZCcmGQ"
  }
 ]
