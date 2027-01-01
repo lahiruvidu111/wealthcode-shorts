@@ -197,5 +197,27 @@
   "video_id": "_rslXdeCtQw",
   "publish_at": "2027-01-01T00:00:00Z",
   "playlist_id": "PLLzjFqZCcmGQ"
+ },
+ {
+  "id": "clash_20270103_0530",
+  "date": "2027-01-03",
+  "slot": "05:30",
+  "title": "Singapore vs Malaysia: Forest & Green Power 🇸🇬🇲🇾 #nature #shorts",
+  "topic": "Singapore vs Malaysia: nature and energy",
+  "theme": "paper",
+  "category": "nature and energy",
+  "hook": "a 'what happens if...' scenario with a big number",
+  "pair": "MYS-SGP",
+  "scene_types": [
+   "versus",
+   "big_number",
+   "bar_chart",
+   "story_text",
+   "versus",
+   "cta"
+  ],
+  "video_id": "lmaeHqtMYFw",
+  "publish_at": "2027-01-03T00:00:00Z",
+  "playlist_id": "PLLzjFqZCcmGQ"
  }
 ]
